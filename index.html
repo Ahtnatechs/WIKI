@@ -492,9 +492,136 @@ td:last-child { border-right: 0; }
   .wrap { animation: none; }
   button { transition: none; }
 }
+
+/* ===== DASHBOARD LAYER (added; prefix dash-) ===== */
+:root{
+  --dash-blue-bg:#e4edff;--dash-blue-fg:#1f3a8a;--dash-blue-bd:#bfd2ff;
+  --dash-pink-bg:#fde8f1;--dash-pink-fg:#9d2255;--dash-pink-bd:#f7c3d9;
+  --dash-yellow-bg:#fff4cf;--dash-yellow-fg:#7a5600;--dash-yellow-bd:#f2dc8c;
+  --dash-gray-bg:#ececf0;--dash-gray-fg:#4b5160;--dash-gray-bd:#d4d6de;
+  --dash-hero-bg:#eaf0ff;--dash-hero-bd:#c9d7ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --dash-blue-bg:#222d4d;--dash-blue-fg:#b4c3ff;--dash-blue-bd:#34437a;
+    --dash-pink-bg:#3d2433;--dash-pink-fg:#f2b0cb;--dash-pink-bd:#5c3550;
+    --dash-yellow-bg:#3a3422;--dash-yellow-fg:#f0d78f;--dash-yellow-bd:#5a4f2e;
+    --dash-gray-bg:#2a2d36;--dash-gray-fg:#c4c9d8;--dash-gray-bd:#3d4150;
+    --dash-hero-bg:#232a44;--dash-hero-bd:#35407a;
+  }
+}
+:root[data-theme="dark"]{
+  --dash-blue-bg:#222d4d;--dash-blue-fg:#b4c3ff;--dash-blue-bd:#34437a;
+  --dash-pink-bg:#3d2433;--dash-pink-fg:#f2b0cb;--dash-pink-bd:#5c3550;
+  --dash-yellow-bg:#3a3422;--dash-yellow-fg:#f0d78f;--dash-yellow-bd:#5a4f2e;
+  --dash-gray-bg:#2a2d36;--dash-gray-fg:#c4c9d8;--dash-gray-bd:#3d4150;
+  --dash-hero-bg:#232a44;--dash-hero-bd:#35407a;
+}
+#dash-root{width:min(860px,100%);margin-inline:auto;padding-block:20px 8px;display:flex;flex-direction:column;gap:24px}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dash-kicker{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.dash-hero{background:var(--dash-hero-bg);border:1px solid var(--dash-hero-bd);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:16px}
+.dash-hero-title{margin:0;font-size:clamp(22px,5vw,30px);line-height:1.25;font-weight:700;color:var(--fg)}
+.dash-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.dash-info li{background:var(--sheet-strong);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 12px;min-width:0}
+.dash-info span{display:block;font-size:12px;color:var(--mut);line-height:1.4}
+.dash-info b{display:block;font-size:15px;font-weight:600;color:var(--fg);overflow-wrap:anywhere}
+.dash-cta{align-self:flex-start;min-height:48px;padding:0 22px;border:0;border-radius:var(--radius-sm);background:var(--acc);color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+.dash-cta:hover{background:var(--acc-strong)}
+.dash-sec{display:flex;flex-direction:column;gap:12px}
+.dash-sec-h{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:15px;font-weight:700;color:var(--fg)}
+.dash-sec-h small{font-size:12px;font-weight:400;color:var(--mut)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.dash-lesson{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;width:100%;min-height:150px;padding:18px;border:1px solid var(--dash-gray-bd);border-radius:var(--radius-md);background:var(--dash-gray-bg);color:var(--dash-gray-fg);font:inherit;cursor:pointer}
+.dash-lesson:hover{box-shadow:var(--shadow)}
+.dash-lesson[data-tone="blue"]{background:var(--dash-blue-bg);color:var(--dash-blue-fg);border-color:var(--dash-blue-bd)}
+.dash-lesson[data-tone="pink"]{background:var(--dash-pink-bg);color:var(--dash-pink-fg);border-color:var(--dash-pink-bd)}
+.dash-lesson[data-tone="yellow"]{background:var(--dash-yellow-bg);color:var(--dash-yellow-fg);border-color:var(--dash-yellow-bd)}
+.dash-badge{font-size:11px;font-weight:600;letter-spacing:.03em;padding:2px 8px;border-radius:99px;border:1px solid currentColor;opacity:.85}
+.dash-zh{font-family:var(--zh);font-size:28px;font-weight:700;line-height:1.2}
+.dash-th{font-size:15px;font-weight:600}
+.dash-desc{font-size:13px;line-height:1.5;opacity:.9}
+.dash-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:dstep}
+.dash-road li{counter-increment:dstep;position:relative;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 12px 12px 44px;font-size:14px;line-height:1.45;display:flex;align-items:center;min-height:56px}
+.dash-road li::before{content:counter(dstep);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--on);font-size:13px;font-weight:700;display:grid;place-items:center}
+#dash-viewer{width:100%}
+.dash-bar{width:min(1160px,100%);margin:12px auto;display:flex;flex-direction:column;gap:10px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px 14px}
+.dash-bar-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dash-back{padding:0 16px;font-weight:600}
+.dash-cat{font-size:12px;color:var(--mut)}
+.dash-ttl{font-size:18px;font-weight:700;color:var(--fg);font-family:var(--zh)}
+.dash-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
+.dash-shortcuts button{padding:0 14px;font-size:14px}
+.dash-note{margin:0;font-size:12px;color:var(--mut);line-height:1.5}
+@media (max-width:760px){
+  .dash-road{grid-template-columns:1fr}
+  .dash-hero{padding:18px}
+  .dash-cta{width:100%;align-self:stretch}
+}
+@media (min-width:761px) and (max-width:900px){
+  .dash-road{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ===== END DASHBOARD LAYER ===== */
 </style>
 </head>
 <body>
+<div id="dash-root">
+  <div class="dash-top">
+    <span class="dash-kicker">Chinese Grammar · Quiz 1</span>
+    <button id="dash-theme" class="theme-button" type="button" aria-label="สลับโหมดสี" title="สลับโหมดสี">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
+    </button>
+  </div>
+  <section class="dash-hero" aria-label="ข้อมูลการสอบ">
+    <h2 class="dash-hero-title">สอบย่อยครั้งที่ 1 · ไวยากรณ์จีน</h2>
+    <ul class="dash-info">
+      <li><span>การสอบ</span><b>Chinese Grammar Quiz 1</b></li>
+      <li><span>วันที่</span><b>วันจันทร์ที่ 21 ธันวาคม</b></li>
+      <li><span>เวลา</span><b>13:20–14:00</b></li>
+      <li><span>สถานที่</span><b>ศร.3-301</b></li>
+      <li><span>รูปแบบ</span><b>ปรนัย (Multiple-choice)</b></li>
+      <li><span>จำนวนข้อ</span><b>40 ข้อ</b></li>
+      <li><span>ระยะเวลา</span><b>40 นาที</b></li>
+    </ul>
+    <button type="button" class="dash-cta" data-dash-open="A">เริ่มอ่านบทที่ 1: 动词 →</button>
+  </section>
+  <section class="dash-sec" aria-label="Exam Scope">
+    <h2 class="dash-sec-h">EXAM SCOPE <small>ออกสอบ</small></h2>
+    <div class="dash-grid">
+      <button type="button" class="dash-lesson" data-tone="blue" data-dash-open="A"><span class="dash-badge">บทที่ 1 · ออกสอบ · สำคัญสุด</span><span class="dash-zh">动词</span><span class="dash-th">คำกริยา</span><span class="dash-desc">4 ประเภท · ซ้ำคำ · 能/会 · 离合词</span></button>
+      <button type="button" class="dash-lesson" data-tone="pink" data-dash-open="B"><span class="dash-badge">บทที่ 2 · ออกสอบ</span><span class="dash-zh">形容词</span><span class="dash-th">คำคุณศัพท์</span><span class="dash-desc">性质/状态 · 的/地 · ซ้ำคำ</span></button>
+      <button type="button" class="dash-lesson" data-tone="yellow" data-dash-open="C"><span class="dash-badge">บทที่ 3 · ออกสอบ</span><span class="dash-zh">量词</span><span class="dash-th">ลักษณนาม</span><span class="dash-desc">名量词 · 动量词 · 次/遍/回/趟</span></button>
+    </div>
+  </section>
+  <section class="dash-sec" aria-label="Extra / Reference">
+    <h2 class="dash-sec-h">EXTRA / REFERENCE <small>เสริม · นอกขอบเขตหลัก</small></h2>
+    <div class="dash-grid">
+      <button type="button" class="dash-lesson" data-tone="gray" data-dash-open="D"><span class="dash-badge">เสริม</span><span class="dash-zh">补充</span><span class="dash-th">ไวยากรณ์เสริม</span><span class="dash-desc">实词 6 ประเภท · กฎจำนวนและลักษณนาม</span></button>
+      <button type="button" class="dash-lesson" data-tone="gray" data-dash-open="E"><span class="dash-badge">อ้างอิง · นอกขอบเขตสอบหลัก</span><span class="dash-zh">代词</span><span class="dash-th">สรรพนาม</span><span class="dash-desc">3 ประเภท · 人家 · 任指 · 虚指</span></button>
+    </div>
+  </section>
+  <section class="dash-sec" aria-label="แผนการอ่าน">
+    <h2 class="dash-sec-h">แผนการเรียน 4 ขั้น</h2>
+    <ol class="dash-road">
+      <li>อ่านกฎ</li>
+      <li>ท่องแฟลชการ์ด</li>
+      <li>ฝึกข้อสอบทีละหมวด</li>
+      <li>สอบจำลองจับเวลา</li>
+    </ol>
+  </section>
+</div>
+<div id="dash-viewer" hidden>
+  <div class="dash-bar">
+    <div class="dash-bar-row">
+      <button type="button" class="dash-back" id="dash-back">← กลับ Dashboard</button>
+      <div><div class="dash-cat" id="dash-cat"></div><div class="dash-ttl" id="dash-ttl"></div></div>
+    </div>
+    <div class="dash-shortcuts" id="dash-shortcuts" hidden>
+      <button type="button" id="dash-sc-flash">ไปแฟลชการ์ด</button>
+      <button type="button" id="dash-sc-quiz">ฝึกข้อสอบหมวดนี้</button>
+    </div>
+    <p class="dash-note">หมายเหตุ: สอบจำลองในเว็บใช้ชุดฝึก 47 ข้อ / 47 นาที (ข้อสอบจริง 40 ข้อ / 40 นาที) · แฟลชการ์ดเป็นชุดรวมทุกหมวด</p>
+  </div>
 <div class="page-layout">
 <aside class="memory-guide" aria-label="วิธีอ่านและวิธีจำ">
   <details open>
@@ -551,6 +678,7 @@ td:last-child { border-right: 0; }
 <section id="s2" class="col" role="tabpanel" aria-labelledby="tab-2" hidden></section>
 </div>
 </div>
+</div><!-- /#dash-viewer -->
 <script>
 const P=[
 ["动词 · หน้า 1",[["动词","คำกริยา"],["动作、行为、生理或心理状态","การกระทำ พฤติกรรม สภาพทางร่างกายหรือจิตใจ"]]],
@@ -736,5 +864,58 @@ s.append(btn('กลับหน้าเลือก',menu,'on'))}
 show()}
 menu()}
 </script>
+<script>
+/* ===== DASHBOARD LAYER (added; separate from data/logic) ===== */
+(function(){
+  const g=id=>document.getElementById(id);
+  const LES={
+    A:{zh:'动词',th:'คำกริยา',cat:'EXAM SCOPE · บทที่ 1',quiz:'动词'},
+    B:{zh:'形容词',th:'คำคุณศัพท์',cat:'EXAM SCOPE · บทที่ 2',quiz:'形容词'},
+    C:{zh:'量词',th:'ลักษณนาม',cat:'EXAM SCOPE · บทที่ 3',quiz:'量词'},
+    D:{zh:'补充',th:'ไวยากรณ์เสริม',cat:'EXTRA / REFERENCE'},
+    E:{zh:'代词',th:'สรรพนาม',cat:'EXTRA / REFERENCE · นอกขอบเขตสอบหลัก'}
+  };
+  let cur=null;
+  const s2=()=>g('s2');
+  const examRunning=()=>{const m=s2().querySelector('.mut');return !!(m&&m.textContent.indexOf('\u23F1')>-1)};
+  const exitBtn=()=>[...s2().querySelectorAll('button')].find(b=>b.textContent.trim()==='ออก');
+  function leaveQuiz(){
+    if(examRunning()){
+      if(!confirm('กำลังสอบจำลองอยู่ ออกตอนนี้จะยกเลิกการสอบและไม่นับคะแนน ต้องการออกหรือไม่?'))return false;
+    }
+    const b=exitBtn(); if(b)b.click();
+    return true;
+  }
+  function open(k){
+    const d=LES[k]; if(!d)return;
+    cur=k;
+    g('dash-root').hidden=true; g('dash-viewer').hidden=false;
+    g('tab-0').click();
+    const kb=document.querySelector('#s0 [data-k="'+k+'"]'); if(kb)kb.click();
+    g('dash-cat').textContent=d.cat;
+    g('dash-ttl').textContent=d.zh+' · '+d.th;
+    g('dash-shortcuts').hidden=!d.quiz;
+    window.scrollTo(0,0);
+  }
+  function back(){
+    if(!leaveQuiz())return;
+    g('dash-viewer').hidden=true; g('dash-root').hidden=false; cur=null;
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-dash-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.dashOpen)));
+  g('dash-back').addEventListener('click',back);
+  g('dash-theme').addEventListener('click',()=>g('theme').click());
+  g('dash-sc-flash').addEventListener('click',()=>g('tab-1').click());
+  g('dash-sc-quiz').addEventListener('click',()=>{
+    const d=LES[cur]; if(!d||!d.quiz)return;
+    g('tab-2').click();
+    const e=exitBtn(); if(e){ if(!leaveQuiz())return; }
+    const pb=[...s2().querySelectorAll('button')].find(b=>b.textContent.indexOf('ฝึก '+d.quiz)===0);
+    if(pb)pb.click();
+  });
+  window.dash_openLesson=open; window.dash_backToDashboard=back;
+})();
+</script>
+
 
 </body></html>
