@@ -432,6 +432,42 @@ td:last-child { border-right: 0; }
   text-wrap: pretty;
 }
 
+.quiz-part {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 2px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--acc-strong);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.quiz-concept {
+  color: var(--mut);
+  font-size: 13px;
+  margin-top: -4px;
+}
+
+.quiz-menu {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-menu-title {
+  margin: 0 0 2px;
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.quiz-menu-back {
+  justify-self: start;
+}
+
 .opt {
   width: 100%;
   min-height: 52px;
@@ -776,6 +812,26 @@ const Q=[["动词","他的腿伤好了，现在又____跑步了。",["会","能"
 ["量词","他踢了我一____。",["脚","顿","番","趟"],0,"ยืมอวัยวะเป็นลักษณนามกริยา · Liangci หน้า 15"],
 ["量词","春节期间，杭州至北京的航班将增加70____。",["人次","架次","顿次","遍"],1,"架次 ใช้นับเที่ยวบิน · Liangci หน้า 5"],
 ["量词","一____灯",["盏","颗","串","枚"],0,"盏 ใช้กับโคมไฟ/เหล้า/ชา · Liangci หน้า 9"]];
+
+const BATCH_A_QUESTIONS=[
+{id:"A-1-01",part:"ส่วนที่ 1 — 选词填空",concept:"能愿动词：会与技能",stem:"我在驾校学了三个月，拿到驾照，现在____开车了。",stemPinyin:"Wǒ zài jiàxiào xuéle sān gè yuè, ná dào jiàzhào, xiànzài ____ kāichē le.",thaiTranslation:"ฉันเรียนขับรถที่โรงเรียนสอนขับรถมาสามเดือน ได้รับใบขับขี่แล้ว ตอนนี้____ขับรถได้แล้ว",choices:["能","会","想","该"],choicePinyin:["néng","huì","xiǎng","gāi"],choiceTranslations:["สามารถหรือทำได้","จะ หรือ รู้ทักษะ","อยากหรือคิด","ควรหรือถึงเวลา"],answer:1,rationale:"会 ใช้เมื่อผู้นั้นได้เรียนหรือฝึกจนมีทักษะ จึงใช้会开车ในบริบทนี้ได้ เพราะประโยคระบุว่าเรียนขับรถและได้รับใบขับขี่แล้ว",wrongReasons:["能 ไม่เน้นการเรียนจนเกิดทักษะในบริบทนี้","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","想 หมายถึงความอยากหรือแผนที่จะทำ ไม่ได้บอกว่าขับรถเป็นแล้ว","该 หมายถึงควรหรือถึงเวลา ไม่ใช่การบอกทักษะที่เรียนจนเป็น"]},
+{id:"A-1-02",part:"ส่วนที่ 1 — 选词填空",concept:"能愿动词：能力恢复",stem:"我的腿受伤了，现在已经好了，又____跑步了。",stemPinyin:"Wǒ de tuǐ shòushāng le, xiànzài yǐjīng hǎo le, yòu ____ pǎobù le.",thaiTranslation:"ขาของฉันได้รับบาดเจ็บ ตอนนี้หายดีแล้ว จึง____วิ่งได้อีกครั้ง",choices:["会","能","想","该"],choicePinyin:["huì","néng","xiǎng","gāi"],choiceTranslations:["จะหรือรู้ทักษะ","สามารถหรือทำได้","อยากหรือคิด","ควรหรือถึงเวลา"],answer:1,rationale:"又能跑步了 หมายว่าความสามารถเดิมกลับมาได้อีกครั้ง เนื้อหาหน้าสไลด์ 19 ใช้ 能 สำหรับความสามารถที่ฟื้นกลับ ข้อนี้ยังไม่ขยายคำอธิบายเกินหลักฐานที่ตรวจยืนยันได้",pendingReview:"PENDING REVIEW: เนื้อหา 能 / 会 สำหรับความสามารถที่ฟื้นกลับมีข้อความขัดแย้งระหว่างหน้า 19 และหน้า 24–25 ต้องครูหรือแหล่งต้นฉบับยืนยันก่อนเปลี่ยนคำตอบหรือกฎ",wrongReasons:["会 พบในประโยคเปรียบเทียบบางหน้าของสไลด์ แต่เนื้อหาหน้า 19 ยังระบุความสามารถที่ฟื้นกลับด้วย 能","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","想 หมายถึงความอยาก ไม่ได้บอกว่าฟื้นความสามารถแล้ว","该 หมายถึงควรหรือถึงเวลา ไม่ได้บอกความสามารถที่กลับมา"]},
+{id:"A-1-03",part:"ส่วนที่ 1 — 选词填空",concept:"离合词与时量词",stem:"请为句子补上适当的时量词：昨天我和朋友聊了____天儿。",stemPinyin:"Qǐng wèi jùzi bǔ shàng shìdàng de shíliàngcí: zuótiān wǒ hé péngyou liáo le ____ tiānr.",thaiTranslation:"กรุณาเติมคำบอกช่วงเวลาที่เหมาะสมให้ประโยคนี้: เมื่อวานฉันกับเพื่อนพูดคุยกัน____",choices:["一个小时","一见","一遍话","一谈"],choicePinyin:["yí gè xiǎoshí","yí jiàn","yí biàn huà","yì tán"],choiceTranslations:["หนึ่งชั่วโมง","พบกันหนึ่งครั้ง","พูดหนึ่งรอบ","พูดคุยหนึ่งครั้ง"],answer:0,rationale:"聊了一个小时天儿 หมายว่าได้พูดคุยกันหนึ่งชั่วโมง 离合词聊天儿สามารถแทรก时量词ได้ ดังนั้นใช้一个小时置于聊和天儿之间เพื่อบอกระยะเวลาการพูดคุย",wrongReasons:["ตัวเลือกนี้คือคำตอบที่ถูกต้อง","一见 เป็นหน่วยบอกพบกันหนึ่งครั้ง ไม่ใช่คำบอกช่วงเวลาสำหรับการพูดคุย","一遍话เน้นรอบของการพูดหรือการกระทำ ไม่เหมาะกับความหมายว่าพูดคุยเป็นเวลาหนึ่งชั่วโมง","一谈 ไม่ใช่คำบอกระยะเวลาสำหรับการพูดคุย"]},
+{id:"A-1-04",part:"ส่วนที่ 1 — 选词填空",concept:"想与要",stem:"她很____去听音乐会，可是晚上老师已经通知要开会。",stemPinyin:"Tā hěn ____ qù tīng yīnyuèhuì, kěshì wǎnshàng lǎoshī yǐjīng tōngzhī yào kāihuì.",thaiTranslation:"เธอ____ไปฟังคอนเสิร์ตมาก แต่ตอนเย็นอาจารย์ได้แจ้งว่าจะมีการประชุมแล้ว",choices:["要","想","会","该"],choicePinyin:["yào","xiǎng","huì","gāi"],choiceTranslations:["ต้องการหรือจะ","อยากหรือคิดว่า","รู้ทักษะหรือเป็นไปได้","ควรหรือถึงเวลา"],answer:1,rationale:"很想去 表ว่าผู้พูดมีความอยากไปฟังคอนเสิร์ตอย่างมาก ส่วน要通常和一定要搭配เพื่อแสดงเจตนารมณ์ที่แน่วแน่กว่า",wrongReasons:["要 ในประโยคนี้ไม่เข้ากับ很ที่บอกระดับความอยากส่วนตัวโดยตรง","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","会 ใช้บอกทักษะหรือความเป็นไปได้ ไม่ใช้บอกความอยากส่วนตัว","该 ใช้บอกควรหรือถึงเวลา ไม่ใช้บอกความอยากไปฟังคอนเสิร์ต"]},
+{id:"A-2-01",part:"ส่วนที่ 2 — 句意理解并选择",concept:"能与会的意义差别",stem:"句子“他最会修电脑”表示什么？",stemPinyin:"Jùzi “tā zuìhuì xiū diànnǎo” biǎoshì shénme?",thaiTranslation:"ประโยค “เขาเก่งซ่อมคอมพิวเตอร์ที่สุด” แสดงความหมายว่าอย่างไร",choices:["他喜欢修电脑","他学会修电脑后又恢复了能力","他修电脑非常熟练","他能在规定时间内修很多台电脑"],choicePinyin:["tā xǐhuān xiū diànnǎo","tā xuéhuì xiū diànnǎo hòu yòu huīfù le nénglì","tā xiū diànnǎo fēicháng shúliàn","tā néng zài guīdìng shíjiān nèi xiū hěn duō tái diànnǎo"],choiceTranslations:["เขาชอบซ่อมคอมพิวเตอร์","เขาเรียนซ่อมคอมพิวเตอร์จนเป็นแล้วและฟื้นความสามารถ","เขาซ่อมคอมพิวเตอร์คล่องแคล่วมาก","เขาสามารถซ่อมคอมพิวเตอร์ได้หลายเครื่องในเวลาที่กำหนด"],answer:2,rationale:"最会修电脑 หมายว่าเขามีทักษะและฝีมือในการซ่อมคอมพิวเตอร์เก่ง 会ในประโยคนี้เน้นความถนัดและความชำนาญ",wrongReasons:["原句ไม่ได้เน้นว่าผู้พูดชอบซ่อมคอมพิวเตอร์เป็นพิเศษ","ความสามารถที่ฟื้นกลับต้องผูกกับบริบท又能หรือ又会 ไม่ใช่ความหมายหลักของประโยคนี้","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","การบอกจำนวนเครื่องต่อหน่วยเวลาเน้นปริมาณ และ通常ใช้能 เช่น能修五台"]},
+{id:"A-2-02",part:"ส่วนที่ 2 — 句意理解并选择",concept:"可以作独立谓语",stem:"A：这个方法可不可以用？B：可以。句意最接近什么？",stemPinyin:"A: Zhège fāngfǎ kě bù kěyǐ yòng? B: Kěyǐ. Jùyì zuì jiējìn shénme?",thaiTranslation:"A: วิธีนี้ใช้ได้หรือไม่? B: ได้ ประโยคนี้มีความหมายใกล้เคียงกับข้อใด",choices:["ยังไม่แน่ใจว่าทำได้หรือไม่","วิธีนี้ทำได้หรือได้รับอนุญาตให้ใช้","วิธีนี้ไม่มีเงื่อนไขให้ใช้งาน","วิธีนี้ควรนำไปใช้ในอนาคต"],choicePinyin:["","","",""],choiceTranslations:["ยังไม่แน่ใจว่าทำได้หรือไม่","วิธีนี้ทำได้หรือได้รับอนุญาตให้ใช้","วิธีนี้ไม่มีเงื่อนไขให้ใช้งาน","วิธีนี้ควรนำไปใช้ในอนาคต"],answer:1,rationale:"可以สามารถ作谓语独立回答คำถามว่าใช้วิธีนี้ได้หรือไม่ ในบริบทนี้หมายถึงมีเงื่อนไขอนุญาตหรือวิธีนั้นใช้ได้",wrongReasons:["可不可以เป็นคำถามยืนยันความเป็นไปได้ คำตอบ可以ไม่ได้หมายถึงยังไม่แน่ใจ","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","ประโยคไม่ได้บอกว่าไม่มีเงื่อนไข แต่อาจบอกว่ากฎหรือเงื่อนไขอนุญาตให้ใช้","该通常แสดงควรหรือถึงเวลา ไม่ได้ตอบความเป็นไปได้โดยตรง"]},
+{id:"A-2-03",part:"ส่วนที่ 2 — 句意理解并选择",concept:"该的用法",stem:"“该回家了”最接近哪种意思？",stemPinyin:"“Gāi huí jiā le” zuì jiējìn nǎ zhǒng yìsi?",thaiTranslation:"ประโยคที่กำหนดมีความหมายใกล้เคียงกับข้อใด",choices:["อยากกลับบ้าน","ถึงเวลาควรกลับบ้านแล้ว","ขออนุญาตกลับบ้าน","เรียนจนกลับบ้านเป็น"],choicePinyin:["","","",""],choiceTranslations:["อยากกลับบ้าน","ถึงเวลาควรกลับบ้านแล้ว","ขออนุญาตกลับบ้าน","เรียนจนกลับบ้านเป็น"],answer:1,rationale:"该……了 ใช้บอกว่าเวลาที่ควรทำสิ่งนั้นมาถึงแล้ว จึงแปลว่า “ถึงเวลาควรกลับบ้านแล้ว” หรือ “ก็ถึงเวลากลับแล้ว”",wrongReasons:["想回家เน้นความอยากส่วนตัว ไม่เท่ากับ该回家了ที่เน้นถึงเวลาหรือควรทำ","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","可以回家เน้นการอนุญาต แต่该回家了เน้นเวลาที่มาถึง","会回家เน้นทักษะหรือความสามารถ ไม่ใช่ความหมายถึงเวลา"]},
+{id:"A-2-04",part:"ส่วนที่ 2 — 句意理解并选择",concept:"离合词不能直接带宾语",stem:"听到“我昨天跟朋友见面了”会怎样理解句意？",stemPinyin:"Tīng dào “wǒ zuótiān gēn péngyou jiànmiàn le” huì zěnyàng lǐjiě jùyì?",thaiTranslation:"เมื่อฟังประโยค “เมื่อวานฉันไปพบเพื่อน” แล้วควรเข้าใจความหมายอย่างไร",choices:["เมื่อวานฉันพบกับเพื่อน","เมื่อวานฉันพบเพื่อนคนหนึ่งและแยกย้ายทันที","ฉันเมื่อวานพบและทักทายเพื่อนคนเดียว","ฉันเมื่อวานพบเพื่อนที่ชื่อ见面"],choicePinyin:["","","",""],choiceTranslations:["เมื่อวานฉันพบกับเพื่อน","เมื่อวานฉันพบเพื่อนคนหนึ่งและแยกย้ายทันที","ฉันเมื่อวานพบและทักทายเพื่อนคนเดียว","ฉันเมื่อวานพบเพื่อนที่ชื่อ见面"],answer:0,rationale:"跟朋友见面了 หมายว่าเมื่อวานผู้พูดพบหรือพบหน้ากับเพื่อน 离合词见面เป็นกริยาแยก–รวม จึงใช้跟朋友วางคู่กับกริยา ไม่ใส่朋友หลัง见面เป็นกรรมโดยตรง",wrongReasons:["ตัวเลือกนี้คือคำตอบที่ถูกต้อง","ประโยคไม่ได้ระบุว่าแยกย้ายทันที","ประโยคไม่ได้ระบุว่ามีการทักทายเป็นพิเศษ","ประโยคไม่ได้ระบุชื่อของเพื่อนว่า叫见面"]},
+{id:"A-3-01",part:"ส่วนที่ 3 — 造句",concept:"动作动词重叠：双音节",stem:"请选择双音节动词学习的正确重叠形式。",stemPinyin:"Qǐng xuǎnzé shuāngyīnjié dòngcí xuéxí de zhèngquè chóngdié xíngshì.",thaiTranslation:"กรุณาเลือกรูปการซ้ำคำที่ถูกต้องของกริยาเรียนรู้สองพยางค์ 学习",choices:["学习学习","学习一学习","学习了学习","学习学习了学习"],choicePinyin:["xuéxí xuéxí","xuéxí yī xuéxí","xuéxí le xuéxí","xuéxí xuéxí le xuéxí"],choiceTranslations:["เรียนๆ หรือฝึกซักหน่อย","รูปเรียนครั้งละ—เรียน ไม่ใช่รูปมาตรฐาน","เรียนแล้วเรียนไม่ใช่รูปซ้ำคำมาตรฐาน","รูปซ้ำเกินจำเป็นและไม่เป็นรูปมาตรฐาน"],answer:0,rationale:"学习เป็นคำกริยาแสดงการกระทำสองพยางค์ รูป重叠ที่ถูกต้องคือ ABAB คือ学习学习 ไม่ใช้ AB一AB",wrongReasons:["ตัวเลือกนี้คือคำตอบที่ถูกต้อง","学习一学习ไม่ใช่รูป重叠ที่สไลด์ระบุสำหรับกริยาสองพยางค์","学习了学习ไม่ใช่รูป ABAB มาตรฐาน","学习学习了学习มีการเพิ่ม了และซ้ำเกินจำเป็น"]},
+{id:"A-3-02",part:"ส่วนที่ 3 — 造句",concept:"离合词与时量词",stem:"请选择表达游泳了30分钟的正确句子。",stemPinyin:"Qǐng xuǎnzé biǎodá yóuyǒng le sān shí fēnzhōng de zhèngquè jùzi.",thaiTranslation:"กรุณาเลือกประโยคที่ถูกต้องสำหรับความหมาย “ว่ายน้ำไปแล้ว 30 นาที”",choices:["我游泳了半个小时。","我游了半个小时泳。","我游泳半个小时了。","我半个小时游泳了。"],choiceTranslations:["ฉันว่ายน้ำไปครึ่งชั่วโมง","ฉันว่ายน้ำไปครึ่งชั่วโมง","ฉันว่ายน้ำมาครึ่งชั่วโมงแล้ว","ฉันว่ายน้ำครึ่งชั่วโมง"],choicePinyin:["Wǒ yóuyǒng le bàn gè xiǎoshí.","Wǒ yóu le bàn gè xiǎoshí yǒng.","Wǒ yóuyǒng bàn gè xiǎoshí le.","Wǒ bàn gè xiǎoshí yóuyǒng le."],answer:1,rationale:"游泳เป็น离合词 สามารถแทรก时量词ระหว่าง游กับ泳 จึงใช้我游了半个小时泳เพื่อแสดงว่าว่ายน้ำเป็นเวลาครึ่งชั่วโมง",wrongReasons:["我游泳了半个小时มีความหมายใกล้เคียง แต่ไม่ใช่รูปที่เนื้อหาเน้นการแทรก时量词ใน离合词","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","我游泳半个小时了เป็นรูปประโยคอีกแบบ แต่ไม่สอดคล้องกับโครงสร้างที่ข้อสอบเน้น","我半个小时游泳了มีลำดับคำไม่เป็นรูปแทรก时量词ที่สไลด์กำหนด"]},
+{id:"A-3-03",part:"ส่วนที่ 3 — 造句",concept:"关系动词不能重叠",stem:"请选择语法正确的一句。",stemPinyin:"Qǐng xuǎnzé yǔfǎ zhèngquè de yí jù.",thaiTranslation:"กรุณาเลือกประโยคที่ถูกต้องทางไวยากรณ์",choices:["这个房间是是好的。","他姓姓王。","她是中国人。","成为成为老师。"],choiceTranslations:["ห้องนี้เป็นเป็นดี","เขาแซ่นามสกุลหวัง","เธอเป็นคนจีน","กลายเป็นครู"],choicePinyin:["Zhège fángjiān shì shì de hǎo.","Tā xìng xìng Wáng.","Tā shì Zhōngguó rén.","Chéngwéi chéngwéi lǎoshī."],answer:2,rationale:"是เป็น关系动词 ใช้เชื่อมประธานกับข้อมูล จึงสร้างประโยคตามโครงสร้าง“主语＋是＋宾语”ได้ และ关系动词ไม่ควร重叠",wrongReasons:["是是ใช้重叠กับ关系动词 ซึ่งสไลด์ระบุว่าไม่สามารถ重叠","姓姓เป็นการ重叠关系动词 จึงไม่ถูกต้อง","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","成为成为เป็นการ重叠关系动词และไม่สอดคล้องกับกฎที่สไลด์ระบุ"]},
+{id:"A-3-04",part:"ส่วนที่ 3 — 造句",concept:"动作动词重叠缓和语气",stem:"要让“我们再商量”听起来更轻松，应使用哪种句子？",stemPinyin:"Yào ràng “wǒmen zài shāngliang” tīngqilai gèng qīngsōng, yīng shǐyòng nǎ zhǒng jùzi?",thaiTranslation:"เพื่อให้ประโยค “พวกเราคุยกันอีกครั้ง” ฟังเบาลงควรใช้ประโยคแบบใด",choices:["我们商量商量。","我们商量一商量。","我们商量商量商量。","我们商量商量吧商量。"],choiceTranslations:["พวกเราคุยกันนิดหน่อย","รูป商量一商量ไม่เป็นรูปมาตรฐาน","รูปซ้ำเกินจำเป็น","รูปผสมโครงสร้าง"],choicePinyin:["Wǒmen shāngliang shāngliang.","Wǒmen shāngliang yī shāngliang.","Wǒmen shāngliang shāngliang shāngliang.","Wǒmen shāngliang shāngliang ba shāngliang."],answer:0,rationale:"商量เป็นคำกริยาแสดงการกระทำสองพยางค์ จึงทำ重叠แบบ ABAB เป็น商量商量 เพื่อให้ประโยคฟังนุ่มนวลและมีน้ำเสียงสบาย ๆ",wrongReasons:["ตัวเลือกนี้คือคำตอบที่ถูกต้อง","商量一商量ไม่เป็นรูป重叠 ABAB ที่สไลด์ระบุสำหรับกริยาสองพยางค์","商量商量商量ซ้ำเกินจำเป็นและฟังไม่เป็นธรรมชาติ","商量商量吧商量ผสมโครงสร้างและไม่ใช่รูป重叠ที่ถูกต้อง"]},
+{id:"A-4-01",part:"ส่วนที่ 4 — 用所给词回答",concept:"能与可以：能力与独立回答",stem:"用“能”回答：这把刀能不能切水果？",stemPinyin:"Yòng “néng” huídá: Zhè bǎ dāo néng bu néng qiē shuǐguǒ?",thaiTranslation:"ตอบโดยใช้คำว่า “能”: มีดเล่มนี้ตัดผลไม้ได้หรือไม่",choices:["能。","可以。","会。","想。"],choiceTranslations:["ได้","ได้หรืออนุญาต","เป็นหรือรู้ทักษะ","อยาก"],choicePinyin:["Néng.","Kěyǐ.","Huì.","Xiǎng."],answer:0,rationale:"คำถามนี้ถามว่ามีดมีความสามารถหรือประโยชน์ใช้สอยในการหั่นผลไม้หรือไม่ จึงตอบ能ได้ และ能ยังใช้ตอบคำถามแยกเป็นประโยคเดียวในบริบทนี้",wrongReasons:["ตัวเลือกนี้คือคำตอบที่ถูกต้อง","可以เน้นเงื่อนไขอนุญาตหรือข้อจำกัดเป็นหลัก จึงไม่ใช่คำตอบที่ตัวอย่างต้องการให้ใช้能","会เน้นทักษะที่เรียนมาหรือความเป็นไปได้ ไม่ใช่ประโยชน์ใช้สอยของมีด","想เน้นความอยาก ไม่ตอบว่ามีดหั่นผลไม้ได้หรือไม่"]},
+{id:"A-4-02",part:"ส่วนที่ 4 — 用所给词回答",concept:"离合词与疑问代词",stem:"用离合词“上网”回答：你打算做什么？",stemPinyin:"Yòng líhécí “shàngwǎng” huídá: Nǐ dǎsuàn zuò shénme?",thaiTranslation:"ตอบโดยใช้离合词上网ว่า คุณตั้งใจจะทำอะไร",choices:["我上网。","我上什么网。","我上了网什么。","我网上了什么。"],choiceTranslations:["ฉันเข้าอินเทอร์เน็ต","ฉันจะเข้าหรือใช้อะไรบนอินเทอร์เน็ต","ฉันเข้าอินเทอร์เน็ตและวางของอะไรไว้ท้ายประโยค","ฉันใส่网ไว้ผิดตำแหน่งในโครงสร้าง上网"],choicePinyin:["Wǒ shàngwǎng.","Wǒ shàng shénme wǎng.","Wǒ shàng le wǎng shénme.","Wǒ wǎng shàng le shénme."],answer:1,rationale:"上什么网แทรก疑问代词什么ระหว่าง上กับ网 จึงสามารถตอบคำถาม做什么ได้และตรงกับโครงสร้าง离合词ที่สไลด์กำหนด",wrongReasons:["我上网เป็นประโยคบอกการกระทำปกติ แต่ไม่มี疑问代词什么เพื่อตอบคำถาม做什么","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","我上了网什么มี了และสิ่งที่ตามมาอยู่ผิดตำแหน่ง ทำให้词序ของ离合词上网ไม่เป็นธรรมชาติ","我网上了什么วาง网ไว้หน้าส่วนที่ควรอยู่ภายหลัง ทำให้词序สลับจาก上什么网และไม่ถูกโครงสร้าง"]},
+{id:"A-4-03",part:"ส่วนที่ 4 — 用所给词回答",concept:"会与学会技能",stem:"用“会”回答：你学过游泳吗？",stemPinyin:"Yòng “huì” huídá: Nǐ xuéguò yóuyǒng ma?",thaiTranslation:"ตอบโดยใช้คำว่า “会”: คุณเคยเรียนว่ายน้ำไหม",choices:["我会游泳。","我想游泳。","我游泳能。","我游泳可以。"],choiceTranslations:["ฉันว่ายน้ำเป็น","ฉันอยากว่ายน้ำ","ฉันว่ายน้ำสามารถ","ฉันว่ายน้ำใช้ได้"],choicePinyin:["Wǒ huì yóuyǒng.","Wǒ xiǎng yóuyǒng.","Wǒ yóuyǒng néng.","Wǒ yóuyǒng kěyǐ."],answer:0,rationale:"我会游泳หมายว่าเรียนหรือฝึกว่ายน้ำจนมีทักษะแล้ว จึงสอดคล้องกับคำถามว่า曾经学过游泳หรือไม่",wrongReasons:["ตัวเลือกนี้คือคำตอบที่ถูกต้อง","我想游泳表示มีความอยากว่ายน้ำ ไม่ได้บอกว่ามีทักษะแล้ว","我游泳能มีลำดับคำและการใช้能ไม่เป็นประโยคที่ถูกต้อง","我游泳可以มีลำดับคำไม่ถูกและไม่เน้นว่ารู้ทักษะว่ายน้ำ"]},
+{id:"A-4-04",part:"ส่วนที่ 4 — 用所给词回答",concept:"可以作独立谓语",stem:"用“可以”回答：这个方法可不可以用？",stemPinyin:"Yòng “kěyǐ” huídá: Zhège fāngfǎ kě bu kěyǐ yòng?",thaiTranslation:"ตอบโดยใช้คำว่า “可以”: วิธีนี้ใช้ได้หรือไม่",choices:["能。","可以。","会。","该。"],choiceTranslations:["ได้","ได้หรืออนุญาต","เป็นหรือรู้ทักษะ","ควรหรือถึงเวลา"],choicePinyin:["Néng.","Kěyǐ.","Huì.","Gāi."],answer:1,rationale:"可以สามารถ作谓语独立ตอบว่าใช้วิธีนี้ได้หรืออนุญาตให้ใช้ได้ สไลด์ระบุว่า能不能单独作谓语ในโครงสร้างนี้",wrongReasons:["能มีความหมายด้านความสามารถแต่สไลด์ระบุว่า不能单独作谓语กับ例句นี้","ตัวเลือกนี้คือคำตอบที่ถูกต้อง","会เน้นทักษะหรือความเป็นไปได้ ไม่ใช่คำตอบว่าอนุญาตให้ใช้วิธีนี้ได้","该เน้นควรหรือถึงเวลา ไม่ใช่คำตอบว่าวิธีนี้ใช้ได้"]}
+];
+
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function zh(tag,cls,s,pre){const e=el(tag,cls,(pre||'')+s);const key=typeof s==='string'?s.trim():s;const py=PY[s]||PY[key];if(py)e.append(el('span','py',py));return e}
@@ -848,24 +904,66 @@ const go=d=>{i=(i+d+F.length)%F.length;back=false;draw()};
 const r=el('div','row');r.append(btn('← ก่อนหน้า',()=>go(-1)),btn('ถัดไป →',()=>go(1)),btn('สุ่ม',()=>go(1+Math.floor(Math.random()*(F.length-1)))));s.append(n,c,r);draw()}
 // tab 3
 {const s=$('s2');let timer;
-function menu(){clearInterval(timer);s.replaceChildren(el('div','note','ชุดปัจจุบันมี '+Q.length+' ข้อสำหรับฝึกและสอบจำลองตัวอย่าง'));const m=el('div','col');
-['动词','形容词','量词'].forEach(k=>m.append(btn('ฝึก '+k+' (เฉลยทันที)',()=>run(Q.filter(q=>q[0]==k),false))));
-m.append(btn('⏱️ สอบจำลอง (จับเวลา เฉลยตอนจบ)',()=>run([...Q].sort(()=>Math.random()-.5),true),'on'));s.append(m)}
-function run(qs,exam){let i=0;const ans=[];let left=qs.length*60;const clock=el('span');
+function menu(){clearInterval(timer);s.replaceChildren();const m=el('div','quiz-menu');
+m.append(el('div','quiz-menu-title','เลือก Batch ที่ต้องการฝึก'));
+const quizBatches=[
+  {key:'A',label:'ฝึก 动词 · Batch A (16 ข้อ)',open:batchAMenu}
+];
+quizBatches.forEach(batch=>m.append(btn(batch.label,batch.open,'on')));
+s.append(m)}
+function batchAMenu(){
+clearInterval(timer);s.replaceChildren();
+const m=el('div','quiz-menu');
+m.append(btn('← กลับหน้าหลัก',menu,'quiz-menu-back'));
+m.append(el('div','quiz-menu-title','Batch A · 动词'));
+m.append(btn('ทำทั้งหมด 16 ข้อ (ครบทั้ง 4 ส่วน)',()=>run(BATCH_A_QUESTIONS,false,batchAMenu),'on'));
+ m.append(btn('⏱️ โหมดทดสอบ · Batch A',()=>run([...BATCH_A_QUESTIONS].sort(()=>Math.random()-.5),true,batchAMenu),'on'));
+const batchAParts=[...new Set(BATCH_A_QUESTIONS.map(q=>q.part))];
+batchAParts.forEach(part=>m.append(btn(part+' · ฝึกเฉพาะส่วน',()=>run(BATCH_A_QUESTIONS.filter(q=>q.part===part),false,batchAMenu))));
+s.append(m)}
+function run(qs,exam,backMenu=menu){let i=0;const ans=[];let left=qs.length*60;const clock=el('span');
 const fmt=()=>clock.textContent=exam?` · ⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'';fmt();
 if(exam)timer=setInterval(()=>{left--;fmt();if(left<=0)end()},1000);
-function show(){const q=qs[i];s.replaceChildren();const n=el('div','mut',`${q[0]} · ข้อ ${i+1} / ${qs.length}`);n.append(clock);
-const box=el('div','pg');box.append(zh('div','q',q[1]));const os=el('div','col');
-q[2].forEach((o,j)=>{const b=zh('button','opt',o,'ABCD'[j]+'   ');b.onclick=()=>pick(j,os,box);os.append(b)});box.append(os);
-s.append(n,box,btn('ออก',menu))}
-function pick(j,os,box){if(ans[i]!=null)return;ans[i]=j;if(exam)return next();
-const q=qs[i];os.children[q[3]].classList.add('ok');if(j!=q[3])os.children[j].classList.add('bad');
-box.append(el('div','note','💡 '+q[4]),btn(i+1<qs.length?'ข้อต่อไป →':'ดูคะแนน',next,'on'))}
-function next(){++i<qs.length?show():end()}
-function end(){clearInterval(timer);s.replaceChildren();const sc=qs.filter((q,k)=>ans[k]===q[3]).length;
+let revealTranslation=!exam;
+function show(){const q=qs[i];const isObject=typeof q==='object'&&!Array.isArray(q);const category=isObject?q.part:'ข้อเดิม';const stem=isObject?q.stem:q[1];const choices=isObject?q.choices:q[2];const correct=isObject?q.answer:q[3];const rationale=isObject?q.rationale:q[4];s.replaceChildren();const n=el('div','mut',`${category} · ข้อ ${i+1} / ${qs.length}`);n.append(clock);
+const box=el('div','pg');
+if(isObject){
+  box.append(el('div','quiz-part',q.part),el('div','quiz-concept','ทดสอบ: '+q.concept),zh('div','q',stem));
+  if(q.stemPinyin)box.append(el('div','py',q.stemPinyin));
+  if(q.thaiTranslation){
+    box.append(btn(revealTranslation?'ซ่อนคำแปลไทย':'แสดงคำแปลไทย',()=>{revealTranslation=!revealTranslation;show()},'quiz-menu-back'));
+    if(revealTranslation)box.append(el('div','note','🇹🇭 '+q.thaiTranslation));
+  }
+}else box.append(zh('div','q',stem));const os=el('div','col');
+choices.forEach((o,j)=>{
+  const b=el('button','opt');
+  b.append(el('b',null,'ABCD'[j]+'   '+o));
+  const py=isObject?(q.choicePinyin&&q.choicePinyin[j]?q.choicePinyin[j]:PY[o]):PY[o];
+  if(py)b.append(el('div','py',py));
+  if(isObject&&revealTranslation&&q.choiceTranslations&&q.choiceTranslations[j])b.append(el('div',null,q.choiceTranslations[j]));
+  b.onclick=()=>pick(j,os,box,isObject,correct,rationale,q.wrongReasons,choices);os.append(b);
+});
+box.append(os);
+s.append(n,box,btn('ออก',backMenu))}
+function pick(j,os,box,isObject,correct,rationale,wrongReasons,choices){
+  if(ans[i]!=null)return;
+  ans[i]=j;
+  os.children[correct].classList.add('ok');
+  if(j!=correct)os.children[j].classList.add('bad');
+  const detail=el('div','note','💡 '+rationale);
+  if(isObject&&j!=correct&&wrongReasons&&wrongReasons[j]){
+    detail.append(el('div',null,'เหตุผลที่ตัวเลือกนี้ไม่ถูก: '+wrongReasons[j]));
+  }
+  if(isObject){
+    detail.append(el('div',null,'คำตอบที่ถูกต้อง: '+choices[correct]));
+  }
+  box.append(detail,btn(i+1<qs.length?'ข้อต่อไป →':'ดูคะแนน',next,'on'));
+}
+function next(){revealTranslation=!exam;++i<qs.length?show():end()}
+function end(){clearInterval(timer);s.replaceChildren();const sc=qs.filter((q,k)=>{const isObject=typeof q==='object'&&!Array.isArray(q);return ans[k]===(isObject?q.answer:q[3])}).length;
 s.append(el('div','pg',`ได้ ${sc} / ${qs.length} ข้อ`));
-qs.forEach((q,k)=>{if(ans[k]===q[3])return;const p=el('div','pg');p.append(zh('div','q',q[1]),el('div',null,'ตอบ: '+(ans[k]!=null?q[2][ans[k]]:'ไม่ได้ตอบ')+'  →  ที่ถูก: '+q[2][q[3]]),el('div','note','💡 '+q[4]));s.append(p)});
-s.append(btn('กลับหน้าเลือก',menu,'on'))}
+qs.forEach((q,k)=>{const isObject=typeof q==='object'&&!Array.isArray(q);const stem=isObject?q.stem:q[1];const choices=isObject?q.choices:q[2];const correct=isObject?q.answer:q[3];const rationale=isObject?q.rationale:q[4];if(ans[k]===correct)return;const p=el('div','pg');p.append(zh('div','q',stem),el('div',null,'ตอบ: '+(ans[k]!=null?choices[ans[k]]:'ไม่ได้ตอบ')+'  →  ที่ถูก: '+choices[correct]),el('div','note','💡 '+rationale));if(isObject&&ans[k]!=null&&q.wrongReasons&&q.wrongReasons[ans[k]])p.append(el('div','note','ไม่ถูกเพราะ: '+q.wrongReasons[ans[k]]));s.append(p)});
+s.append(btn('กลับหน้าเลือก',backMenu,'on'))}
 show()}
 menu()}
 </script>
@@ -915,7 +1013,7 @@ menu()}
     const d=LES[cur]; if(!d||!d.quiz)return;
     g('tab-2').click();
     const e=exitBtn(); if(e){ if(!leaveQuiz())return; }
-    const pb=[...s2().querySelectorAll('button')].find(b=>b.textContent.indexOf('ฝึก '+d.quiz)===0);
+    const pb=[...s2().querySelectorAll('button')].find(b=>b.textContent.indexOf('ฝึก '+d.quiz+' · Batch')===0);
     if(pb)pb.click();
   });
   window.dash_openLesson=open; window.dash_backToDashboard=back;
