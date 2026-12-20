@@ -626,7 +626,7 @@ td:last-child { border-right: 0; }
     <div class="dash-grid">
       <button type="button" class="dash-lesson" data-tone="blue" data-dash-open="A"><span class="dash-badge">บทที่ 1 · ออกสอบ · สำคัญสุด</span><span class="dash-zh">动词</span><span class="dash-th">คำกริยา</span><span class="dash-desc">4 ประเภท · ซ้ำคำ · 能/会 · 离合词</span></button>
       <button type="button" class="dash-lesson" data-tone="pink" data-dash-open="B"><span class="dash-badge">บทที่ 2 · ออกสอบ</span><span class="dash-zh">形容词</span><span class="dash-th">คำคุณศัพท์</span><span class="dash-desc">性质/状态 · 的/地 · ซ้ำคำ</span><span class="dash-desc" id="batch-b-dashboard-progress">แบบทดสอบ 25 ข้อ · ยังไม่เริ่ม</span></button>
-      <button type="button" class="dash-lesson" data-tone="yellow" data-dash-open="C"><span class="dash-badge">บทที่ 3 · ออกสอบ</span><span class="dash-zh">量词</span><span class="dash-th">ลักษณนาม</span><span class="dash-desc">名量词 · 动量词 · 次/遍/回/趟</span></button>
+      <button type="button" class="dash-lesson" data-tone="yellow" data-dash-open="C"><span class="dash-badge">บทที่ 3 · ออกสอบ</span><span class="dash-zh">量词</span><span class="dash-th">ลักษณนาม</span><span class="dash-desc">名量词 · 动量词 · 次/遍/回/趟</span><span class="dash-desc" id="batch-c-dashboard-progress">แบบทดสอบ 25 ข้อ · ยังไม่เริ่ม</span></button>
     </div>
   </section>
   <section class="dash-sec" aria-label="Extra / Reference">
@@ -860,6 +860,37 @@ const BATCH_B_QUESTIONS=[
 {id:"B-4-06",part:"ส่วนที่ 4 — 用所给词回答",partNumber:4,topicId:"T07",concept:"重叠形容词作定语的描写色彩",learningObjective:"ใช้รูปซ้ำและ 的 ขยายนามในบริบทที่แสดงนัยบรรยาย/เอ็นดู โดยไม่เหมารวมว่าเป็นนัยของทุกรูป",difficulty:"Hard",stem:"在课件描述小女孩“很可爱”的语境中，用“弯弯”回答：她的眉毛是什么样的？",stemPinyin:"Zài kèjiàn miáoshù xiǎo nǚhái “hěn kě'ài” de yǔjìng zhōng, yòng “wānwān” huídá: tā de méimao shì shénme yàng de?",thaiTranslation:"ในบริบทที่บทเรียนบรรยายเด็กหญิงว่าน่ารัก ให้ตอบโดยใช้ 弯弯: คิ้วของเธอมีลักษณะอย่างไร",choices:["她有弯弯的眉毛。","她有很弯弯的眉毛。","她有弯弯地眉毛。","她有弯弯得眉毛。"],choicePinyin:["Tā yǒu wānwān de méimao.","Tā yǒu hěn wānwān de méimao.","Tā yǒu wānwān de méimao.","Tā yǒu wānwān de méimao."],choiceTranslations:["เธอมีคิ้วโค้ง ๆ","เธอมีคิ้วโค้ง ๆ มาก","ใช้ 地 ทำเครื่องหมายขยายกริยาก่อนคำนาม","ใช้ 得 ทำเครื่องหมายส่วนเสริมก่อนคำนาม"],answer:0,rationale:"บทเรียนยก 弯弯的眉毛 เป็นรูปคำคุณศัพท์ซ้ำทำหน้าที่ขยายนามด้วย 的 และอยู่ในบริบทที่บรรยายเด็กหญิงว่าน่ารัก นัยเอ็นดูจึงมาจากบริบทนี้ ไม่ใช่กฎว่ารูปซ้ำทุกคำต้องสื่อความเอ็นดู",wrongReasons:["ตัวเลือกนี้ตรงกับรูปขยายนาม 弯弯的眉毛 ในตัวอย่างบทเรียน","บทเรียนระบุว่ารูปซ้ำมีนัยระดับในตัว จึงไม่เติม 很 นำหน้าในรูปนี้","地 ใช้ทำเครื่องหมาย状语 ไม่ใช่ส่วนขยายนามก่อน 眉毛","得 ใช้ในโครงสร้างส่วนเสริม ไม่ใช่ส่วนขยายนามก่อน 眉毛"],ambiguityNote:"นัยเอ็นดูขึ้นกับบริบทตัวอย่างที่ลงท้ายว่า 很可爱; อย่าตัดสินว่าคุณศัพท์ซ้ำทุกคำสื่อความเอ็นดูเสมอ"}
 ];
 
+const BATCH_C_QUESTIONS=[
+{id:"C-1-01",part:"ส่วนที่ 1 — 选词填空",partNumber:1,topicId:"C-T01",concept:"名量词与动量词的分类",learningObjective:"แยกหน่วยนับนามกับหน่วยนับการกระทำ",difficulty:"Easy",stem:"下面“数 + ____ + 名”是名量词结构：三____苹果。",stemPinyin:"Xiàmiàn “shù + ____ + míng” shì míngliàngcí jiégòu: sān ____ píngguǒ.",thaiTranslation:"ในโครงสร้าง ตัวเลข + ลักษณนาม + คำนาม ตัวลักษณนามใดทำให้แอปเปิลสามลูกสมบูรณ์",choices:["个","次","遍","趟"],choicePinyin:["gè","cì","biàn","tàng"],choiceTranslations:["หน่วยนับสิ่งทั่วไป","ลักษณนามนับจำนวนครั้งของเหตุการณ์","ลักษณนามบอกการทำครบตั้งแต่ต้นจนจบ","ลักษณนามนับเที่ยวของการไปมา"],answer:0,sourceReference:"PDF p.3；数+名量词+名；一个人、两件衣服",rationale:"ตัวเลข 三 และคำนาม 苹果 ใช้ 个 เป็น名量词เชื่อมกัน จึงได้โครงสร้าง ตัวเลข + ลักษณนาม + คำนาม สำหรับแอปเปิลสามลูก",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 个ใช้กับคำนามเป็นหน่วยนับทั่วไป","次ใช้นับจำนวนครั้งของเหตุการณ์ ไม่ใช่หน่วยนับแอปเปิล","遍เน้นการทำครบตั้งแต่ต้นจนจบ ไม่ใช่名量词นับแอปเปิล","趟เน้นการไปหรือเดินทาง ไม่ใช่名量词นับแอปเปิล"]},
+{id:"C-1-02",part:"ส่วนที่ 1 — 选词填空",partNumber:1,topicId:"C-T05",concept:"常用名量词",learningObjective:"选择名量词ให้ตรงคำนาม",difficulty:"Easy",stem:"表示尊敬地称呼老师，应填：两____老师。",stemPinyin:"Biǎoshì zūnjìng de chēnghu lǎoshī, yīng tián: liǎng ____ lǎoshī.",thaiTranslation:"เพื่อเรียกครูอย่างสุภาพ ควรเติมคำใด: ครูสอง____",choices:["位","个","本","张"],choicePinyin:["wèi","gè","běn","zhāng"],choiceTranslations:["ท่าน แสดงความเคารพ","หน่วยทั่วไป","เล่มสำหรับหนังสือ","แผ่นสำหรับวัตถุแบน"],answer:0,sourceReference:"PDF p.6；位用于人，表示尊敬；两位老师",rationale:"位ใช้กับคนเพื่อแสดงความเคารพ จึงใช้两位老师ตามตัวอย่างในสไลด์",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 位ใช้กับคนและแสดงความเคารพ","个เป็น名量词ที่ใช้กว้าง แต่คำถามเน้นวิธีเรียกคนอย่างสุภาพ ซึ่ง源例ใช้位","本ใช้กับหนังสือหรือสมุด ไม่ใช้เรียกครู","张ใช้กับวัตถุแบน ไม่ใช้กับบุคคล"]},
+{id:"C-1-03",part:"ส่วนที่ 1 — 选词填空",partNumber:1,topicId:"C-T09",concept:"动量词遍",learningObjective:"เลือก遍สำหรับการอ่านครบจากต้นจนจบ",difficulty:"Medium",stem:"这篇文章从头到尾读了五____。",stemPinyin:"Zhè piān wénzhāng cóngtóu dàowěi dú le wǔ ____.",thaiTranslation:"บทความนี้อ่านครบตั้งแต่ต้นจนจบแล้วห้ารอบ",choices:["遍","次","趟","顿"],choicePinyin:["biàn","cì","tàng","dùn"],choiceTranslations:["ลักษณนามบอกการทำครบจากต้นจนจบ","ลักษณนามนับจำนวนครั้งของเหตุการณ์","ลักษณนามนับเที่ยวของการไปมา","ลักษณนามนับมื้อหรือการดุด่า ตำหนิ"],answer:0,sourceReference:"PDF p.10；遍的用途；cóngtóu dàowěi",rationale:"遍ใช้นับการทำซ้ำให้ครบจบ ตั้งแต่ต้นจนจบ จึงตรงกับการอ่านบทความนี้",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 从头到尾表示完整读完一遍","次เน้นจำนวนครั้ง ไม่เน้นว่าครบตั้งแต่ต้นจนจบ","趟เน้นการไปหรือเดินทาง ไม่ใช่การอ่านบทความ","顿ใน源例ใช้กับพฤติกรรมกินข้าว ตำหนิ หรือตีด่า ไม่ใช่การอ่าน"]},
+{id:"C-1-04",part:"ส่วนที่ 1 — 选词填空",partNumber:1,topicId:"C-T04",concept:"不定量词的类别",learningObjective:"识别不定量词，不把名量词混入此类",difficulty:"Medium",stem:"下列哪一个是不定量词？",stemPinyin:"Xiàliè nǎ yí gè shì bùdìng liàngcí?",thaiTranslation:"ข้อใดต่อไปนี้เป็นลักษณนามที่แสดงปริมาณไม่แน่นอน",choices:["些","个","本","遍"],choicePinyin:["xiē","gè","běn","biàn"],choiceTranslations:["ปริมาณไม่แน่นอน เช่น บางส่วน","ลักษณนามนามทั่วไป","ลักษณนามนับหนังสือ","ลักษณนามกริยาบอกการทำครบจบ"],answer:0,sourceReference:"PDF pp.3–4；不定量词：点儿、些",rationale:"些เป็นลักษณนามบอกปริมาณไม่แน่นอน ส่วน个เป็น名量词 本เป็น名量词 และ遍เป็น动量词",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 些เป็นลักษณนามบอกปริมาณไม่แน่นอน","个เป็น名量词 ไม่ใช่不定量词","本เป็น名量词 ไม่ใช่不定量词","遍เป็น动量词 ไม่ใช่不定量词"],ambiguityNote:"ข้อนี้ทดสอบเฉพาะประเภทที่แหล่งข้อมูลระบุชัด ไม่เปรียบเทียบความแตกต่างของ点儿กับ些ในประโยคจริง"},
+{id:"C-1-05",part:"ส่วนที่ 1 — 选词填空",partNumber:1,topicId:"C-T13",concept:"量词重叠式",learningObjective:"识别量词重叠短语",difficulty:"Easy",stem:"表示每天都来的重叠量词是：____来。",stemPinyin:"Biǎoshì měitiān dōu lái de chóngdié liàngcí shì: ____ lái.",thaiTranslation:"ใช้รูปซ้ำของลักษณนามเพื่อแสดงว่ามาทุกวัน: ____มา",choices:["天天","次次","人人","趟趟"],choicePinyin:["tiāntiān","cìcì","rénrén","tàngtàng"],choiceTranslations:["ทุกวัน","ทุกครั้ง","ทุกคน","ทุกเที่ยว"],answer:0,sourceReference:"PDF p.15；天天、人人（名量词）；次次、趟趟（动量词）",rationale:"天天เป็นรูปซ้ำของลักษณนาม天 ใช้แสดงความถี่ว่าเกิดขึ้นทุกวัน",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 天天หมายถึงทุกวัน","次次แสดงซ้ำกันทุกครั้ง ไม่ใช่ทุกวัน","人人หมายถึงทุกคน ไม่ใช่ช่วงเวลาประจำวัน","趟趟แสดงการเดินทางทุกเที่ยว ไม่ใช่ทุกวัน"]},
+{id:"C-1-06",part:"ส่วนที่ 1 — 选词填空",partNumber:1,topicId:"C-T08",concept:"番的费时费力与表扬类用法",learningObjective:"ตามบริบทเลือก番",difficulty:"Medium",stem:"老板今天表扬了他一____。",stemPinyin:"Lǎobǎn jīntiān biǎoyáng le tā yì ____.",thaiTranslation:"วันนี้เจ้านายชมเชยเขาหนึ่งครั้งตามบริบทของประโยค",choices:["番","顿","遍","趟"],choicePinyin:["fān","dùn","biàn","tàng"],choiceTranslations:["การชมเชยหรือพฤติกรรมที่ใช้เวลาและแรง","มื้อหรือการดุด่า ตำหนิ","การทำให้ครบจบตั้งแต่ต้นจนจบ","การไปมาหนึ่งเที่ยว"],answer:0,sourceReference:"PDF p.14；今天老板表扬了他一番；p.11 番用于表扬类",rationale:"番 ในบริบทการชมเชย (表扬) แสดงถึงการชมเชยเป็นยก/ชุดหนึ่ง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 表扬一番ตรงกับตัวอย่างของ番ในกลุ่มการชมเชย","顿ใช้กับมื้อ ตำหนิ หรือดุด่า ไม่ใช่การชมเชยในตัวอย่างนี้","遍เน้นการทำให้ครบจบ ไม่ใช่การชมเชย","趟เน้นการไปมา ไม่ใช่การชมเชย"],ambiguityNote:"番ในประโยคนี้ควรเข้าใจตามบริบทการชมเชย ไม่แปลค่าคงที่เป็น “หนึ่งครั้ง” ในทุกกรณี"},
+{id:"C-1-07",part:"ส่วนที่ 1 — 选词填空",partNumber:1,topicId:"C-T14",concept:"人称代词作主语",learningObjective:"选择代词ตรงหน้าที่เป็นประธาน",difficulty:"Easy",stem:"____很喜欢学习汉语。",stemPinyin:"____ hěn xǐhuān xuéxí Hànyǔ.",thaiTranslation:"____ชอบเรียนภาษาจีนมาก",choices:["我","那","哪里","一次"],choicePinyin:["wǒ","nà","nǎlǐ","yí cì"],choiceTranslations:["ฉัน","คำชี้เฉพาะนั้น","ที่ไหน","หนึ่งครั้ง"],answer:0,sourceReference:"PDF p.21；人称代词：我、你们、自己",rationale:"我เป็นสรรพนามบุรุษและสามารถทำหน้าที่เป็นประธาน จึงใช้เติมช่องว่างในประโยคนี้ได้",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 我ทำหน้าที่เป็นประธาน","那เป็นคำสรรพนามชี้เฉพาะ ไม่ใช่สรรพนามบุรุษที่ทำประธานในประโยคนี้","哪里เป็นคำสรรพนามคำถามที่ใช้ถามสถานที่","一次เป็นลักษณนามบอกการกระทำ ไม่ใช่สรรพนาม"],ambiguityNote:"PDF หน้า 22 มีหลักฐานจำกัดเกี่ยวกับหน้าที่代词; ข้อนี้ตรวจเฉพาะการเลือกสรรพนามบุรุษ ไม่อ้าง C-T20 ครอบคลุมการแทนคำหรือวลีโดยตรง"},
+
+{id:"C-2-01",part:"ส่วนที่ 2 — 句意理解并选择",partNumber:2,topicId:"C-T05",concept:"常用名量词意义与搭配",learningObjective:"理解本的意义并选择正确短语",difficulty:"Medium",stem:"“三本书”里的量词本表示什么？",stemPinyin:"“Sān běn shū” lǐ de liàngcí běn biǎoshì shénme?",thaiTranslation:"ใน 三本书 ลักษณนาม本บอกหน่วยหรือปริมาณอะไร",choices:["表示书籍的册或本数","表示树枝","表示房间","表示座位"],choicePinyin:["biǎoshì shūjí de cè huò běn shù","biǎoshì shùzhī","biǎoshì fángjiān","biǎoshì zuòwèi"],choiceTranslations:["หน่วยเล่มของหนังสือ","กิ่งไม้","ห้อง","ที่นั่ง"],answer:0,sourceReference:"PDF p.6；本用于书籍；三本书、五本笔记本",rationale:"本ใช้กับหนังสือ 三本书แปลว่า หนังสือสามเล่ม",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 本ใช้กับหน่วยเล่มของหนังสือ","กิ่งไม้ไม่ใช้本เป็นลักษณนามในตัวอย่าง","房间ใช้ลักษณนาม间 ไม่ใช้本","座位ไม่ใช่ลักษณนาม本ในตัวอย่างนี้"]},
+{id:"C-2-02",part:"ส่วนที่ 2 — 句意理解并选择",partNumber:2,topicId:"C-T15",concept:"指示代词近指",learningObjective:"理解这在手边语境中的指代意义",difficulty:"Easy",stem:"小明说：请把____本书给我。他指着手边的书。应选什么？",stemPinyin:"Xiǎo Míng shuō: Qǐng bǎ ____ běn shū gěi wǒ. Tā zhǐ zhe shǒubiān de shū.",thaiTranslation:"เสี่ยวหมิงพูดว่า ขอเอาหนังสือ____เล่มนี้ให้ฉัน เขาชี้หนังสือข้างตัว ควรเลือกคำใด",choices:["这","那","哪","些"],choicePinyin:["zhè","nà","nǎ","xiē"],choiceTranslations:["นี้ หมายถึงสิ่งที่อยู่ใกล้หรืออยู่ในมือ","นั้น หมายถึงสิ่งที่อยู่ไกลหรืออยู่ฝั่งตรงข้าม","ไหน ใช้ถามสิ่งใดสิ่งหนึ่ง","บางส่วน เป็นลักษณนามบอกปริมาณไม่แน่นอน"],answer:0,sourceReference:"PDF p.21；指示代词：这、那、这样",rationale:"ประโยคระบุว่าเสี่ยวหมิงชี้หนังสือข้างตัว จึงใช้这แสดงสิ่งที่อยู่ใกล้",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 这สื่อถึงสิ่งที่อยู่ใกล้","那สื่อถึงสิ่งที่อยู่ไกลกว่าหรืออยู่ฝั่งตรงข้าม ไม่ตรงกับบริบทข้างตัว","哪เป็นคำสรรพนามคำถาม ไม่ใช่คำชี้เฉพาะ","些เป็นลักษณนามบอกปริมาณ ไม่ใช่คำชี้สิ่ง"]},
+{id:"C-2-03",part:"ส่วนที่ 2 — 句意理解并选择",partNumber:2,topicId:"C-T11",concept:"复合量词人次与架次",learningObjective:"区分人次与架次的计量对象",difficulty:"Hard",stem:"春节期间，杭州至北京的航班将增加70____。答案是哪个量词？",stemPinyin:"Chūnjié qījiān, Hángzhōu zhì Běijīng de hángbān jiāng zēngjiā qīshí ____.",thaiTranslation:"ช่วงตรุษจีน เที่ยวบินจากหางโจวไปปักกิ่งจะเพิ่มขึ้น 70 เที่ยว ควรใช้ลักษณนามใด",choices:["架次","人次","遍","顿"],choicePinyin:["jiàcì","réncì","biàn","dùn"],choiceTranslations:["เที่ยวบินหรือ架次","จำนวนคนเข้าชมหรือรับบริการ","รอบครบ","มื้อหรือการดุด่า ตำหนิ"],answer:0,sourceReference:"PDF p.5；春节期间杭州至北京航班增加70架次",rationale:"架次ใช้บอกจำนวนเที่ยวบินหรือเครื่องบินที่ออกปฏิบัติการ จึงตรงกับตัวอย่างที่เพิ่ม 70 เที่ยวบิน",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 架次ใช้กับเที่ยวบินและเครื่องบิน","人次ใช้กับจำนวนคนที่เข้าร่วมหรือรับบริการ ไม่ใช่เที่ยวบิน","遍เน้นการทำครบหนึ่งรอบ ไม่ใช่หน่วยนับเที่ยวบิน","顿ใช้นับมื้อหรือพฤติกรรมดุด่า ตำหนิ ไม่ใช่เที่ยวบิน"]},
+{id:"C-2-04",part:"ส่วนที่ 2 — 句意理解并选择",partNumber:2,topicId:"C-T12",concept:"借用量词眼与脚",learningObjective:"理解名词临时借用作动量词",difficulty:"Medium",stem:"“看一眼”“踢一脚”中的眼和脚表示什么？",stemPinyin:"“kàn yì yǎn”, “tī yì jiǎo” zhōng de yǎn hé jiǎo biǎoshì shénme?",thaiTranslation:"ในคำว่า 看一眼และ踢一脚 คำ眼และ脚แสดงความหมายอะไร",choices:["临时动量词，表示一次动作","固定名量词，只表示眼睛和脚","不定量词，只表示数量不明确","复合量词人次或架次"],choicePinyin:["línshí dòngliàngcí，biǎoshì yí cì dòngzuò","gūdìng míngliàngcí","bùdìng liàngcí","réncì huò jiàcì"],choiceTranslations:["ลักษณนามกริยาชั่วคราว บอกการกระทำครั้งหนึ่ง","ลักษณนามนามคงที่","ลักษณนามบอกปริมาณไม่แน่นอน","ลักษณนามประสม"],answer:0,sourceReference:"PDF p.15；临时动量词：踢一脚、打了一拳、看一眼、咬一口",rationale:"眼และ脚ในพวกวลีเหล่านี้ถูกยืมมาเป็นลักษณนามกริยาชั่วคราว แสดงว่ามองครั้งหนึ่งหรือเตะครั้งหนึ่ง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: วลีในแหล่งข้อมูลแสดงว่าคำเหล่านี้ยืมมาใช้นับการกระทำชั่วคราว","眼และ脚ในวลีนี้ไม่ทำหน้าที่เป็น名量词นามคงที่","点儿หรือ些เป็นลักษณนามบอกปริมาณไม่แน่นอน ไม่ตรงกับโครงสร้างกริยา","人次และ架次เป็นลักษณนามประสม ไม่ใช่การยืมคำชั่วคราว"]},
+{id:"C-2-05",part:"ส่วนที่ 2 — 句意理解并选择",partNumber:2,topicId:"C-T17",concept:"人家指代上文人物",learningObjective:"根据上下文判断人家所指",difficulty:"Hard",stem:"小王经常来这里跑步，你看人家，经常锻炼，身体多好。“人家”指谁？",stemPinyin:"Xiǎo Wáng jīngcháng lái zhèlǐ pǎobù, nǐ kàn rénjia, jīngcháng duànliàn, shēntǐ duō hǎo.",thaiTranslation:"เสี่ยวหวังมาวิ่งที่นี่เป็นประจำ ลองดู เขาคนนั้นออกกำลังกายสม่ำเสมอ สุขภาพดีมาก 人家ในประโยคนี้หมายถึงใคร",choices:["小王","说话人自己","听话人","泛指不确定的人"],choicePinyin:["Xiǎo Wáng","shuōhuà rén zìjǐ","tīnghuà rén","fànzhǐ bù quèdìng de rén"],choiceTranslations:["เสี่ยวหวังที่ถูกกล่าวถึงก่อน","ผู้พูดเอง","ผู้ฟัง","ผู้ใดก็ได้ที่ไม่ระบุ"],answer:0,sourceReference:"PDF p.23；人家指上文人物；小王例句",rationale:"ประโยคก่อนหน้าได้กล่าวถึงเสี่ยวหวังที่มาวิ่งที่นี่ ดังนั้น人家ในบริบทนี้หมายถึงเขาคนนั้นคือเสี่ยวหวัง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 人家ในประโยคนี้อ้างถึงบุคคลที่กล่าวถึงก่อนหน้า","人家ในบริบทอื่นอาจหมายถึงผู้พูดเอง แต่ประโยคนี้ชัดเจนว่ากล่าวถึงเสี่ยวหวัง","人家ไม่อ้างถึงผู้ฟังในประโยคนี้","ความหมายแบบทั่วไปไม่เจาะจง (泛指) ไม่สอดคล้องกับบริบท"],ambiguityNote:"人家อาจหมายถึงคนอื่น บุคคลที่กล่าวถึงก่อนหน้า หรือผู้พูดตามบริบท ข้อนี้ให้ใช้เฉพาะความหมายว่าอ้างถึงเสี่ยวหวัง"},
+{id:"C-2-06",part:"ส่วนที่ 2 — 句意理解并选择",partNumber:2,topicId:"C-T18",concept:"疑问代词任指用法",learningObjective:"理解疑问代词加都表示任指",difficulty:"Hard",stem:"“这么精彩的讲座，谁都想听。”中“谁都”表示什么？",stemPinyin:"Zhème jīngcǎi de jiǎngzuò, shéi dōu xiǎng tīng.",thaiTranslation:"การบรรยายที่น่าสนใจขนาดนี้ ใครก็อยากฟัง ในประโยคนี้ 谁都 หมายความว่าอย่างไร",choices:["任何人都想听","只问某一个人","不知道是哪个人","只表示说话人本人"],choicePinyin:["rènhé rén dōu xiǎng tīng","zhǐ wèn mǒu yí gè rén","bù zhīdào shì nǎge rén","zhǐ biǎoshì shuōhuà rén běnrén"],choiceTranslations:["ใครคนไหนก็อยากฟัง","ถามผู้ใดคนหนึ่ง","ไม่ทราบว่าเป็นใคร","เฉพาะผู้พูด"],answer:0,sourceReference:"PDF pp.24–25；疑问代词+都/也表示任指；谁都想听",rationale:"คำสรรพนามคำถาม 谁 เมื่อใช้ร่วมกับ 都 แสดง任指 หมายความว่าใครคนไหนก็ได้ หรือทุกคน",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 谁都แสดงว่าใครคนไหนก็ได้","某一个人เป็นการพูดถึงบุคคลใดบุคคลหนึ่ง ไม่ใช่任指","不知道是哪个人เป็นความหมาย虚指 ไม่ใช่任指ที่ใช้都ร่วมกัน","ผู้พูดเองไม่ใช่คำที่谁都หมายถึงในประโยคนี้"],ambiguityNote:"ข้อนี้อ้างเฉพาะ源例 谁都想听 ในหน้า 25 เพื่อแยก任指ออกจาก虚指"},
+
+{id:"C-3-01",part:"ส่วนที่ 3 — 造句",partNumber:3,topicId:"C-T05",concept:"名量词果类搭配",learningObjective:"构成数词+量词+名词短语",difficulty:"Medium",stem:"请选择符合名量词搭配的句子。",stemPinyin:"Qǐng xuǎnzé fúhé míngliàngcí dāpèi de jùzi.",thaiTranslation:"กรุณาเลือกประโยคที่จับคู่名量词与名词ถูกต้อง",choices:["桌子上有一个苹果。","桌子上有一朵苹果。","桌子上有一棵苹果。","桌子上有一张苹果。"],choicePinyin:["Zhuōzi shàng yǒu yí gè píngguǒ.","Zhuōzi shàng yǒu yì duǒ píngguǒ.","Zhuōzi shàng yǒu yì kē píngguǒ.","Zhuōzi shàng yǒu yì zhāng píngguǒ."],choiceTranslations:["บนโต๊ะมีแอปเปิลหนึ่งลูก","ใช้朵ไม่符合源例","ใช้棵不符合源例","ใช้张不符合源例"],answer:0,sourceReference:"PDF p.6；个使用范围最广；例句两个苹果",rationale:"苹果是普通单个事物，个是源例支持的名量词搭配",wrongReasons:["ตัวเลือกนี้ถูกต้อง，苹果可用个","朵用于花朵，不用于苹果","棵用于植物，不用于苹果","张用于薄平物件，不用于苹果"]},
+{id:"C-3-02",part:"ส่วนที่ 3 — 造句",partNumber:3,topicId:"C-T03",concept:"动量词词序",learningObjective:"构成动 + 数 + 动量词",difficulty:"Medium",stem:"请选择表示去北京一次的正确句子。",stemPinyin:"Qǐng xuǎnzé biǎoshì qù Běijīng yí cì de zhèngquè jùzi.",thaiTranslation:"เลือกประโยคที่ถูกต้องสำหรับไปปักกิ่งหนึ่งครั้ง",choices:["我去了一次北京。","我去了北京次。","我去了北京次一次。","我去北京一。"],choicePinyin:["Wǒ qù le yí cì Běijīng.","Wǒ qù le Běijīng cì.","Wǒ qù le Běijīng cì yí cì.","Wǒ qù Běijīng yī."],choiceTranslations:["ฉันไปปักกิ่งหนึ่งครั้ง","次วางผิดตำแหน่ง","次ซ้ำและวางผิดตำแหน่ง","缺少动量词完整结构"],answer:0,sourceReference:"PDF p.3；动+数+动量词；去一次",rationale:"去了一次北京符合动 + 数 + 动量词结构",wrongReasons:["ตัวเลือกนี้ถูกต้อง：去 + 了一次","去了北京次把动量词次放在名词后且无数词位置","去了北京次一次重复量词且位置错误","去北京一没有完整的数词量词结构"]},
+{id:"C-3-03",part:"ส่วนที่ 3 — 造句",partNumber:3,topicId:"C-T07",concept:"顿用于批评或打骂",learningObjective:"用顿构成源例支持的句子",difficulty:"Medium",stem:"请选择正确使用一顿的句子。",stemPinyin:"Qǐng xuǎnzé zhèngquè shǐyòng yí dùn de jùzi.",thaiTranslation:"เลือกประโยคที่ใช้一顿ถูกต้อง",choices:["老板把他批评了一顿。","老板把他批评了一遍。","老板把他批评了一番。","老板把他批评了一趟。"],choicePinyin:["Lǎobǎn bǎ tā pīpíng le yí dùn.","Lǎobǎn bǎ tā pīpíng le yí biàn.","Lǎobǎn bǎ tā pīpíng le yì fān.","Lǎobǎn bǎ tā pīpíng le yí tàng."],choiceTranslations:["เจ้านายตำหนิเขาไปหนึ่งยก","ทำซ้ำจากต้นจนจบ","ช่วงหรือยกสำหรับพยายามหรือชมเชย","เที่ยวของการไปมา"],answer:0,sourceReference:"PDF p.13；老板把小王批评了一顿",rationale:"批评是一顿的源例适用行为，因此老板把他批评了一顿符合源例",wrongReasons:["ตัวเลือกนี้ถูกต้อง，与批评了一顿一致","遍用于完整重复，不是源例的批评搭配","番可用于费时费力或表扬，不是本题源例","趟用于来去，不是批评的源例搭配"]},
+{id:"C-3-04",part:"ส่วนที่ 3 — 造句",partNumber:3,topicId:"C-T08",concept:"番用于费时费力或表扬类",learningObjective:"用番构成源例句",difficulty:"Medium",stem:"请选择正确使用一番的句子。",stemPinyin:"Qǐng xuǎnzé zhèngquè shǐyòng yì fān de jùzi.",thaiTranslation:"เลือกประโยคที่ใช้一番ถูกต้อง",choices:["经过一番努力，她的小店开张了。","经过一遍努力，她的小店开张了。","经过一顿努力，她的小店开张了。","经过一趟努力，她的小店开张了。"],choicePinyin:["Jīngguò yì fān nǔlì, tā de xiǎodiàn kāizhāng le.","Jīngguò yí biàn nǔlì, tā de xiǎodiàn kāizhāng le.","Jīngguò yí dùn nǔlì, tā de xiǎodiàn kāizhāng le.","Jīngguò yí tàng nǔlì, tā de xiǎodiàn kāizhāng le."],choiceTranslations:["ผ่านความพยายามอยู่พักใหญ่จึงเปิดร้าน","ทำความพยายามครบหนึ่งรอบ","มื้อหรือยกของดุด่า","เที่ยวไปมา"],answer:0,sourceReference:"PDF p.14；经过一番努力，她的小店终于开张了",rationale:"努力是一番的费时费力行为源例，源句直接是经过一番努力",wrongReasons:["ตัวเลือกนี้ถูกต้อง，与源例完全一致","遍强调完整重复，不是努力源例","顿用于吃饭、斥责或打骂，不是努力源例","趟用于来去，不是努力源例"]},
+{id:"C-3-05",part:"ส่วนที่ 3 — 造句",partNumber:3,topicId:"C-T16",concept:"疑问代词造句",learningObjective:"用疑问代词询问人",difficulty:"Medium",stem:"请选择正确询问人的句子。",stemPinyin:"Qǐng xuǎnzé zhèngquè xúnwèn rén de jùzi.",thaiTranslation:"เลือกประโยคที่ใช้คำสรรพนามคำถามเพื่อถามถึงบุคคลได้ถูกต้อง",choices:["今天谁给我打电话了？","今天什么给我打电话了？","今天哪里给我打电话了？","今天多少给我打电话了？"],choicePinyin:["Jīntiān shéi gěi wǒ dǎ diànhuà le?","Jīntiān shénme gěi wǒ dǎ diànhuà le?","Jīntiān nǎlǐ gěi wǒ dǎ diànhuà le?","Jīntiān duōshao gěi wǒ dǎ diànhuà le?"],choiceTranslations:["วันนี้ใครโทรหาฉัน","คำถามเรื่องสิ่งของ","คำถามเรื่องสถานที่","คำถามเรื่องจำนวน"],answer:0,sourceReference:"PDF p.21；疑问代词：谁、什么、哪里、怎么、多少",rationale:"谁ใช้ถามบุคคล ประโยค 今天谁给我打电话了 จึงถามว่าใครโทรหาในวันนี้",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 谁ใช้ถามว่าใคร","什么ใช้ถามสิ่งของ ไม่ใช่บุคคล","哪里ใช้ถามสถานที่ ไม่ใช่ผู้โทรหา","多少ใช้ถามจำนวน ไม่ใช่บุคคล"],ambiguityNote:"ข้อนี้ใช้พินอิน shéi และมีบริบทชัดว่าเป็นการถามบุคคล"},
+{id:"C-3-06",part:"ส่วนที่ 3 — 造句",partNumber:3,topicId:"C-T18",concept:"疑问代词任指句式",learningObjective:"选择疑问代词加都的任指句",difficulty:"Hard",stem:"请选择表示任指的句子。",stemPinyin:"Qǐng xuǎnzé biǎoshì rènzhǐ de jùzi.",thaiTranslation:"เลือกประโยคที่แสดง任指ได้ถูกต้อง",choices:["这本书很有趣，谁都想看。","这本书很有趣，我想看。","这本书很有趣，谁想看？","这本书很有趣，某个人想看。"],choicePinyin:["Zhè běn shū hěn yǒuqù, shéi dōu xiǎng kàn.","Zhè běn shū hěn yǒuqù, wǒ xiǎng kàn.","Zhè běn shū hěn yǒuqù, shéi xiǎng kàn?","Zhè běn shū hěn yǒuqù, mǒu gè rén xiǎng kàn."],choiceTranslations:["หนังสือนี้น่าสนใจ ใครก็อยากดู","เฉพาะฉันอยากดู","ถามว่าใครอยากดู","บุคคลใดบุคคลหนึ่งอยากดู"],answer:0,sourceReference:"PDF pp.24–25；疑问代词+都/也表示任指；谁都想听",rationale:"谁都แสดง任指 หมายว่าใครคนไหนก็สามารถอยากดู ไม่จำกัดเพียงบุคคลหนึ่ง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 谁都แสดง任指","我ระบุเฉพาะผู้พูด ไม่ได้แสดง任指","谁想看เป็นประโยคคำถาม ไม่ใช่ประโยค任指","某个人ระบุบุคคลใดบุคคลหนึ่ง ไม่ใช่任指ทุกกรณี"],ambiguityNote:"ข้อนี้ไม่ใช้การ改写C29 แบบเปิดคำตอบ แต่เลือกเฉพาะโครงสร้าง任指ที่สไลด์หน้า 25 แสดงชัด"},
+
+{id:"C-4-01",part:"ส่วนที่ 4 — 用所给词回答",partNumber:4,topicId:"C-T05",concept:"名量词本的指定回答",learningObjective:"用指定量词构成数词+量词+名词",difficulty:"Medium",stem:"用“本”回答：桌上有几本书？",stemPinyin:"Yòng “běn” huídá: Zhuō shàng yǒu jǐ běn shū?",thaiTranslation:"ใช้本ตอบ: บนโต๊ะมีหนังสือกี่เล่ม",choices:["桌上有三本书。","桌上有三件书。","桌上有三张书。","桌上有三只书。"],choicePinyin:["Zhuō shàng yǒu sān běn shū.","Zhuō shàng yǒu sān jiàn shū.","Zhuō shàng yǒu sān zhāng shū.","Zhuō shàng yǒu sān zhī shū."],choiceTranslations:["มีหนังสือสามเล่ม","件ไม่ใช่ลักษณนามที่ใช้กับหนังสือในตัวอย่าง","张ไม่ใช่ลักษณนามที่ใช้กับหนังสือในตัวอย่าง","只ไม่ใช่ลักษณนามที่ใช้กับหนังสือในตัวอย่าง"],answer:0,sourceReference:"PDF p.6；本用于书籍；三本书、五本笔记本",rationale:"本ใช้กับหนังสือ จึงตอบ桌上有三本书ได้ตรงกับตัวอย่างในสไลด์",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 本ใช้กับหน่วยเล่มของหนังสือ","件ใช้กับสิ่งของเดี่ยวหรือเรื่อง ไม่ใช่ลักษณนามสำหรับหนังสือในตัวอย่างนี้","张ใช้กับวัตถุแบน ไม่ใช่ลักษณนามสำหรับหนังสือ","只ใช้กับสัตว์หรือสิ่งที่เป็นคู่ ไม่ใช่ลักษณนามสำหรับหนังสือในตัวอย่างนี้"]},
+{id:"C-4-02",part:"ส่วนที่ 4 — 用所给词回答",partNumber:4,topicId:"C-T09",concept:"用遍回答完整重复",learningObjective:"用遍回答从头到尾重复的情况",difficulty:"Medium",stem:"用“遍”回答：这篇稿子你已经看完几遍了？",stemPinyin:"Yòng “biàn” huídá: Zhè piān gǎozi nǐ yǐjīng kàn wán jǐ biàn le?",thaiTranslation:"ใช้遍ตอบ: อ่านต้นฉบับนี้จบครบแล้วกี่รอบ",choices:["我已经看了五遍。","我已经看了五趟。","我已经看了五顿。","我已经看了五番。"],choicePinyin:["Wǒ yǐjīng kàn le wǔ biàn.","Wǒ yǐjīng kàn le wǔ tàng.","Wǒ yǐjīng kàn le wǔ dùn.","Wǒ yǐjīng kàn le wǔ fān."],choiceTranslations:["ฉันอ่านครบแล้วห้ารอบ","趟ใช้กับการไปมา ไม่ใช่การอ่านครบ","顿ใช้กับมื้อหรือพฤติกรรมดุด่า ตำหนิ ไม่ใช่การอ่านครบ","番ใช้กับพฤติกรรมที่เสียเวลาแรงหรือการชมเชย ไม่ใช่การอ่านครบ"],answer:0,sourceReference:"PDF p.10；遍表示完整重复；本题使用p.10基础用法，不依据未验证C18答案",rationale:"遍ใช้บอกการทำให้ครบจบตั้งแต่ต้นจนจบ จึงใช้กับการอ่าน稿子ห้ารอบได้โดยตรง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 看了五遍หมายถึงอ่านจบครบห้ารอบ","趟ใช้กับการไปมา ไม่ใช่การอ่านต้นฉบับครบจากต้นจนจบ","顿ใช้กับมื้อหรือพฤติกรรมดุด่า ตำหนิ ไม่ใช่นับการอ่าน","番เน้นพฤติกรรมเสียเวลาแรงหรือการชมเชย ไม่ใช่นับการอ่านครบ"]},
+{id:"C-4-03",part:"ส่วนที่ 4 — 用所给词回答",partNumber:4,topicId:"C-T10",concept:"下用于短时动作",learningObjective:"用下回答敲门一次的短动作",difficulty:"Medium",stem:"用“下”回答：敲门一次，应该怎么说？",stemPinyin:"Yòng “xià” huídá: Qiāo mén yí cì, yīnggāi zěnme shuō?",thaiTranslation:"ใช้下ตอบ: เคาะประตูหนึ่งครั้งควรพูดอย่างไร",choices:["敲一下门。","敲一遍门。","敲一顿门。","敲一趟门。"],choicePinyin:["Qiāo yí xià mén.","Qiāo yí biàn mén.","Qiāo yí dùn mén.","Qiāo yí tàng mén."],choiceTranslations:["เคาะประตูหนึ่งครั้งสั้น ๆ","เคาะประตูให้ครบจบหนึ่งรอบ","ใช้顿ไม่ตรงกับพฤติกรรมเคาะประตูสั้น ๆ","用趟ไม่ตรงกับพฤติกรรมเคาะประตูสั้น ๆ"],answer:0,sourceReference:"PDF p.10；下用于短时间的动作；敲一下",rationale:"下ใช้กับการกระทำสั้น ๆ ดังนั้นเคาะประตูหนึ่งครั้งจึงใช้敲一下门ตามตัวอย่าง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: ตรงกับตัวอย่าง敲一下","遍เน้นการทำให้ครบจบ ไม่ใช่การเคาะครั้งสั้น ๆ","顿ไม่ตรงกับพฤติกรรมเคาะประตูสั้น ๆ ในตัวอย่างนี้","趟เน้นการไปมา ไม่ใช่การเคาะประตูครั้งเดียว"],ambiguityNote:"ข้อนี้ทดสอบ下กับพฤติกรรมสั้น ๆ โดยเฉพาะ；การยืม量词อย่าง眼ยังแยกไว้ใน C-2-04 และ C-T12"},
+{id:"C-4-04",part:"ส่วนที่ 4 — 用所给词回答",partNumber:4,topicId:"C-T11",concept:"架次复合量词",learningObjective:"用架次回答航班出动次数",difficulty:"Hard",stem:"用“架次”回答：春节期间，杭州至北京的航班增加了多少次？",stemPinyin:"Yòng “jiàcì” huídá: Chūnjié qījiān, Hángzhōu zhì Běijīng de hángbān zēngjiā le duōshao cì?",thaiTranslation:"ใช้架次ตอบ: ช่วงตรุษจีน เที่ยวบินจากหางโจวไปปักกิ่งจะเพิ่มขึ้นกี่เที่ยว",choices:["增加了70架次。","增加了70人次。","增加了70遍。","增加了70顿。"],choicePinyin:["Zēngjiā le qīshí jiàcì.","Zēngjiā le qīshí réncì.","Zēngjiā le qīshí biàn.","Zēngjiā le qīshí dùn."],choiceTranslations:["เพิ่มขึ้น 70 เที่ยวบิน","จำนวนคนเข้าร่วมหรือรับบริการ","การทำซ้ำให้ครบจบ","มื้อหรือการดุด่า ตำหนิ"],answer:0,sourceReference:"PDF p.5；春节期间杭州至北京航班将增加70架次",rationale:"架次ใช้บอกจำนวนเครื่องบินหรือเที่ยวบินที่ออกปฏิบัติการ จึงตรงกับตัวอย่าง 70 เที่ยวบิน",wrongReasons:["ตัวเลือกนี้ถูกต้อง: 架次ใช้กับจำนวนเที่ยวบินและเครื่องบิน","人次ใช้กับจำนวนคน ไม่ใช่เที่ยวบิน","遍ใช้บอกการทำซ้ำให้ครบจบ ไม่ใช่นับเที่ยวบิน","顿ใช้กับมื้อหรือพฤติกรรมดุด่า ตำหนิ ไม่ใช่นับเที่ยวบิน"]},
+{id:"C-4-05",part:"ส่วนที่ 4 — 用所给词回答",partNumber:4,topicId:"C-T17",concept:"人家指代上文人物",learningObjective:"用人家回答小王的锻炼情况",difficulty:"Medium",stem:"用“人家”回答：小王经常锻炼，别人提到他时可以怎么说？",stemPinyin:"Yòng “rénjia” huídá: Xiǎo Wáng jīngcháng duànliàn, biérén tí dào tā shí kěyǐ zěnme shuō?",thaiTranslation:"ใช้人家ตอบ: เสี่ยวหวังออกกำลังกายสม่ำเสมอ เมื่อพูดถึงเขาควรกล่าวอย่างไร",choices:["你看人家经常锻炼，身体多好。","你看我经常锻炼，身体多好。","你看那人家经常锻炼。","你看人家锻炼地多好。"],choicePinyin:["Nǐ kàn rénjia jīngcháng duànliàn, shēntǐ duō hǎo.","Nǐ kàn wǒ jīngcháng duànliàn, shēntǐ duō hǎo.","Nǐ kàn nà rénjia jīngcháng duànliàn.","Nǐ kàn rénjia duànliàn de duō hǎo."],choiceTranslations:["ดูสิ เขาคนนั้นออกกำลังกายสม่ำเสมอ สุขภาพดีมาก","พูดถึงผู้พูดเองเป็นฉัน","ไม่ใช่รูปประโยคตามตัวอย่าง","การเติม地ไม่ใช่รูปประโยคตามตัวอย่าง"],answer:0,sourceReference:"PDF p.23；小王例句：你看人家经常锻炼，身体多好",rationale:"ในบริบทว่ากล่าวถึงเสี่ยวหวัง 人家หมายถึงเขาคนนั้นตามตัวอย่าง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: ตรงกับตัวอย่าง人家指上文人物","我อ้างถึงผู้พูดเอง ไม่ใช่เสี่ยวหวังในบริบทนี้","รูป 你看那人家 ไม่ใช่ตัวอย่างในสไลด์","地ใช้กับโครงสร้างส่วนขยายกริยา ไม่ใช่รูป人家ตัวอย่างนี้"],ambiguityNote:"人家อาจหมายถึงคนอื่น ผู้พูด หรือบุคคลที่กล่าวถึงก่อนหน้า ข้อนี้ใช้เฉพาะความหมายว่าอ้างถึงเสี่ยวหวัง"},
+{id:"C-4-06",part:"ส่วนที่ 4 — 用所给词回答",partNumber:4,topicId:"C-T19",concept:"疑问代词虚指用法",learningObjective:"用虚指疑问代词表达某一天",difficulty:"Hard",stem:"用“哪天”回答：咱们找一个未确定的时间去爬长城，应该怎么说？",stemPinyin:"Yòng “nǎ tiān” huídá: Zánmen zhǎo yí gè wèi quèdìng de shíjiān qù pá Chángchéng, yīnggāi zěnme shuō?",thaiTranslation:"ใช้哪天ตอบ: เราหาวันที่ยังไม่ระบุ เพื่อไปปีนกำแพงเมืองจีนควรพูดอย่างไร",choices:["咱们哪天去爬长城吧。","咱们今天去爬长城吧。","咱们谁天去爬长城吧。","咱们怎样天去爬长城吧。"],choicePinyin:["Zánmen nǎ tiān qù pá Chángchéng ba.","Zánmen jīntiān qù pá Chángchéng ba.","Zánmen shéi tiān qù pá Chángchéng ba.","Zánmen zěnyàng tiān qù pá Chángchéng ba."],choiceTranslations:["ไปกันสักวันหนึ่ง","วันที่วันนี้ที่ระบุชัดเจน","ไม่ใช่รูปที่พบในตัวอย่าง","ไม่ใช่รูปที่พบในตัวอย่าง"],answer:0,sourceReference:"PDF p.27；咱们哪天去爬长城吧（某一天）",rationale:"จึงเป็นการชี้แบบไม่ระบุเจาะจง (虚指) ตามตัวอย่าง",wrongReasons:["ตัวเลือกนี้ถูกต้อง: ตรงกับตัวอย่าง哪天表示某一天","今天หมายถึงวันนี้ที่ระบุชัดเจน ไม่ใช่虚指","谁天ไม่ใช่คำหรือโครงสร้างที่สไลด์แสดง","怎样天ไม่ใช่คำหรือโครงสร้างที่สไลด์แสดง"],ambiguityNote:"哪天ในประโยคนี้หมายถึงวันใดวันหนึ่งที่ยังไม่ระบุ หากระบุวันที่แน่นอนจะไม่ใช่บริบท虚指"},
+];
+
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function zh(tag,cls,s,pre){const e=el(tag,cls,(pre||'')+s);const key=typeof s==='string'?s.trim():s;const py=PY[s]||PY[key];if(py)e.append(el('span','py',py));return e}
@@ -983,6 +1014,57 @@ function shuffleBatchBQuestions(questions){
   }
   return shuffled;
 }
+const BATCH_C_PROGRESS_KEY='china-babe-batch-c-progress-v1';
+function emptyBatchCProgress(){return {answeredIds:[],completedParts:[],bestFullScore:null,lastScore:null,completed:false}}
+function readBatchCProgress(){
+  const raw=localStorage.getItem(BATCH_C_PROGRESS_KEY);
+  if(!raw)return emptyBatchCProgress();
+  const data=JSON.parse(raw);
+  if(!data||!Array.isArray(data.answeredIds)||!Array.isArray(data.completedParts)||
+     !(data.bestFullScore===null||Number.isInteger(data.bestFullScore))||
+     !(data.lastScore===null||Number.isInteger(data.lastScore))||
+     typeof data.completed!=='boolean')throw new Error('ข้อมูลความคืบหน้า Batch C มีรูปแบบไม่ถูกต้อง');
+  return data;
+}
+function writeBatchCProgress(data){localStorage.setItem(BATCH_C_PROGRESS_KEY,JSON.stringify(data))}
+function updateBatchCDashboardProgress(){
+  const target=$('batch-c-dashboard-progress');if(!target)return;
+  try{
+    const data=readBatchCProgress(),count=new Set(data.answeredIds).size;
+    target.textContent=`แบบทดสอบ 25 ข้อ · ทำแล้ว ${Math.min(count,25)}/25${data.completed?' · ครบแล้ว':''}`;
+  }catch(error){
+    console.error('อ่านความคืบหน้า Batch C ไม่สำเร็จ',error);
+    target.textContent='แบบทดสอบ 25 ข้อ · อ่านความคืบหน้าไม่ได้';
+  }
+}
+function saveBatchCAnswer(question){
+  const data=readBatchCProgress();
+  data.answeredIds=[...new Set(data.answeredIds.concat(question.id))];
+  writeBatchCProgress(data);
+}
+function shuffleBatchCChoices(question){
+  const order=question.choices.map((_,index)=>index);
+  for(let index=order.length-1;index>0;index--){
+    const swap=Math.floor(Math.random()*(index+1));
+    [order[index],order[swap]]=[order[swap],order[index]];
+  }
+  return {
+    ...question,
+    choices:order.map(index=>question.choices[index]),
+    choicePinyin:order.map(index=>question.choicePinyin[index]),
+    choiceTranslations:order.map(index=>question.choiceTranslations[index]),
+    wrongReasons:order.map(index=>question.wrongReasons[index]),
+    answer:order.indexOf(question.answer)
+  };
+}
+function shuffleBatchCQuestions(questions){
+  const shuffled=questions.slice();
+  for(let index=shuffled.length-1;index>0;index--){
+    const swap=Math.floor(Math.random()*(index+1));
+    [shuffled[index],shuffled[swap]]=[shuffled[swap],shuffled[index]];
+  }
+  return shuffled;
+}
 function localizeBatchBExplanation(text){
   const terms=[
     ['结果补语','ส่วนเสริมที่บอกผล'],['性质形容词','คำคุณศัพท์บอกคุณสมบัติ'],
@@ -997,7 +1079,8 @@ function menu(){clearInterval(timer);s.replaceChildren();const m=el('div','quiz-
 m.append(el('div','quiz-menu-title','เลือก Batch ที่ต้องการฝึก'));
 const quizBatches=[
   {key:'A',label:'ฝึก 动词 · Batch A (16 ข้อ)',open:batchAMenu},
-  {key:'B',label:'ฝึก 形容词 · Batch B (25 ข้อ)',open:batchBMenu}
+  {key:'B',label:'ฝึก 形容词 · Batch B (25 ข้อ)',open:batchBMenu},
+  {key:'C',label:'ฝึก 量词 · Batch C (25 ข้อ)',open:batchCMenu}
 ];
 quizBatches.forEach(batch=>m.append(btn(batch.label,batch.open,'on')));
 s.append(m)}
@@ -1029,7 +1112,25 @@ for(let partNumber=1;partNumber<=4;partNumber++){
   m.append(btn(partName+' · ฝึกเฉพาะส่วน',()=>run(questions,false,batchBMenu,true)));
 }
 s.append(m)}
-function run(qs,exam,backMenu=menu,trackBatchB=false){if(trackBatchB)qs=qs.map(shuffleBatchBChoices);let i=0;const ans=[];let left=qs.length*60;const clock=el('span');
+function batchCMenu(){
+clearInterval(timer);s.replaceChildren();
+const m=el('div','quiz-menu');
+m.append(btn('← กลับหน้าหลัก',menu,'quiz-menu-back'));
+m.append(el('div','quiz-menu-title','Batch C · 量词 และ 代词'));
+let progress=null,progressError=null;
+try{progress=readBatchCProgress()}catch(error){progressError=error;console.error('อ่านความคืบหน้า Batch C ไม่สำเร็จ',error)}
+const done=progress?new Set(progress.answeredIds).size:0;
+m.append(el('div','note',progressError?'อ่านความคืบหน้าไม่ได้: '+progressError.message:`ความคืบหน้า ${Math.min(done,25)}/25 ข้อ${progress.completed?' · ทำครบแล้ว':''}${progress.bestFullScore==null?'':` · คะแนนดีที่สุด ${progress.bestFullScore}/25`}`));
+if(progressError)m.append(btn('ล้างข้อมูลความคืบหน้าที่เสียหาย',()=>{try{localStorage.removeItem(BATCH_C_PROGRESS_KEY);batchCMenu()}catch(error){console.error('ล้างข้อมูลความคืบหน้า Batch C ไม่สำเร็จ',error);m.append(el('div','note','ล้างข้อมูลไม่สำเร็จ: '+error.message))}}));
+m.append(btn('ทำทั้งหมด 25 ข้อ (ครบทั้ง 4 ส่วน)',()=>run(BATCH_C_QUESTIONS,false,batchCMenu,false,false,true),'on'));
+m.append(btn('⏱️ โหมดทดสอบ · Batch C',()=>run(shuffleBatchCQuestions(BATCH_C_QUESTIONS),true,batchCMenu,false,false,true),'on'));
+for(let partNumber=1;partNumber<=4;partNumber++){
+  const questions=BATCH_C_QUESTIONS.filter(q=>q.partNumber===partNumber);
+  const partName=questions[0].part;
+  m.append(btn(partName+' · ฝึกเฉพาะส่วน',()=>run(questions,false,batchCMenu,false,false,true)));
+}
+s.append(m)}
+function run(qs,exam,backMenu=menu,trackBatchB=false,unused=false,trackBatchC=false){if(trackBatchB)qs=qs.map(shuffleBatchBChoices);if(trackBatchC)qs=qs.map(shuffleBatchCChoices);let i=0;const ans=[];let left=qs.length*60;const clock=el('span');
 const fmt=()=>clock.textContent=exam?` · ⏱️ ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'';fmt();
 if(exam)timer=setInterval(()=>{left--;fmt();if(left<=0)end()},1000);
 let revealTranslation=!exam;
@@ -1038,6 +1139,8 @@ const box=el('div','pg');
 if(isObject){
   box.append(el('div','quiz-part',q.part),el('div','quiz-concept','ทดสอบ: '+q.concept),zh('div','q',stem));
   if(q.topicId)box.append(el('div','mut',q.topicId+' · '+q.difficulty+' · '+q.learningObjective));
+  if(q.sourceReference)box.append(el('div','mut','หลักฐาน: '+q.sourceReference));
+  if(q.ambiguityNote)box.append(el('div','note','หมายเหตุควบคุมความกำกวม: '+q.ambiguityNote));
   if(q.stemPinyin)box.append(el('div','py',q.stemPinyin));
   if(q.thaiTranslation){
     box.append(btn(revealTranslation?'ซ่อนคำแปลไทย':'แสดงคำแปลไทย',()=>{revealTranslation=!revealTranslation;show()},'quiz-menu-back'));
@@ -1050,16 +1153,20 @@ choices.forEach((o,j)=>{
   const py=isObject?(q.choicePinyin&&q.choicePinyin[j]?q.choicePinyin[j]:PY[o]):PY[o];
   if(py)b.append(el('div','py',py));
   if(isObject&&revealTranslation&&q.choiceTranslations&&q.choiceTranslations[j])b.append(el('div',null,q.choiceTranslations[j]));
-  b.onclick=()=>pick(j,os,box,isObject,correct,rationale,q.wrongReasons,choices,q,trackBatchB);os.append(b);
+  b.onclick=()=>pick(j,os,box,isObject,correct,rationale,q.wrongReasons,choices,q,trackBatchB,trackBatchC);os.append(b);
 });
 box.append(os);
 s.append(n,box,btn('ออก',backMenu))}
-function pick(j,os,box,isObject,correct,rationale,wrongReasons,choices,q,trackBatchB){
+function pick(j,os,box,isObject,correct,rationale,wrongReasons,choices,q,trackBatchB,trackBatchC){
   if(ans[i]!=null)return;
   ans[i]=j;
   if(trackBatchB&&isObject){
     try{saveBatchBAnswer(q);updateBatchBDashboardProgress()}
     catch(error){console.error('บันทึกความคืบหน้า Batch B ไม่สำเร็จ',error);box.append(el('div','note','บันทึกความคืบหน้าไม่สำเร็จ: '+error.message))}
+  }
+  if(trackBatchC&&isObject){
+    try{saveBatchCAnswer(q);updateBatchCDashboardProgress()}
+    catch(error){console.error('บันทึกความคืบหน้า Batch C ไม่สำเร็จ',error);box.append(el('div','note','บันทึกความคืบหน้าไม่สำเร็จ: '+error.message))}
   }
   os.children[correct].classList.add('ok');
   if(j!=correct)os.children[j].classList.add('bad');
@@ -1093,10 +1200,28 @@ if(trackBatchB){
     writeBatchBProgress(data);updateBatchBDashboardProgress();
   }catch(error){console.error('บันทึกผล Batch B ไม่สำเร็จ',error);s.append(el('div','note','บันทึกผลและความคืบหน้าไม่สำเร็จ: '+error.message))}
 }
+if(trackBatchC){
+  try{
+    const data=readBatchCProgress(),answeredIds=new Set(data.answeredIds);
+    qs.forEach((q,k)=>{if(ans[k]!=null)answeredIds.add(q.id)});
+    data.answeredIds=[...answeredIds];
+    const partNumbers=[...new Set(qs.map(q=>q.partNumber).filter(Boolean))];
+    partNumbers.forEach(partNumber=>{
+      const partQuestions=BATCH_C_QUESTIONS.filter(q=>q.partNumber===partNumber);
+      if(partQuestions.every(q=>answeredIds.has(q.id))&&!data.completedParts.includes(partNumber))data.completedParts.push(partNumber);
+    });
+    if(qs.length===BATCH_C_QUESTIONS.length){
+      data.lastScore=sc;
+      if(data.bestFullScore===null||sc>data.bestFullScore)data.bestFullScore=sc;
+    }
+    data.completed=BATCH_C_QUESTIONS.every(q=>answeredIds.has(q.id));
+    writeBatchCProgress(data);updateBatchCDashboardProgress();
+  }catch(error){console.error('บันทึกผล Batch C ไม่สำเร็จ',error);s.append(el('div','note','บันทึกผลและความคืบหน้าไม่สำเร็จ: '+error.message))}
+}
 qs.forEach((q,k)=>{const isObject=typeof q==='object'&&!Array.isArray(q);const stem=isObject?q.stem:q[1];const choices=isObject?q.choices:q[2];const correct=isObject?q.answer:q[3];const rationale=isObject?q.rationale:q[4];if(ans[k]===correct)return;const p=el('div','pg');p.append(zh('div','q',stem),el('div',null,'ตอบ: '+(ans[k]!=null?choices[ans[k]]:'ไม่ได้ตอบ')+'  →  ที่ถูก: '+choices[correct]),el('div','note','💡 '+(trackBatchB?localizeBatchBExplanation(rationale):rationale)));if(isObject&&ans[k]!=null&&q.wrongReasons&&q.wrongReasons[ans[k]])p.append(el('div','note','ไม่ถูกเพราะ: '+(trackBatchB?localizeBatchBExplanation(q.wrongReasons[ans[k]]):q.wrongReasons[ans[k]])));s.append(p)});
 s.append(btn('กลับหน้าเลือก',backMenu,'on'))}
 show()}
-menu();updateBatchBDashboardProgress()}
+menu();updateBatchBDashboardProgress();updateBatchCDashboardProgress()}
 </script>
 <script>
 /* ===== DASHBOARD LAYER (added; separate from data/logic) ===== */
