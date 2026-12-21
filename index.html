@@ -1381,12 +1381,14 @@ const K='tuesday-exam-zh-mc-v1',box=document.getElementById('mc'),dash=document.
 const byId=new Map(cards.map(c=>[c.id,c]));
 const mix=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
 let ch=0,n=20,z=null;
-try{const o=JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.q)&&o.q.length&&Number.isInteger(o.i)&&o.i>=0&&o.i<=o.q.length&&o.q.every(x=>byId.has(x.id)&&Array.isArray(x.o)&&x.o.includes(byId.get(x.id).th)))z=o}catch(e){}
+const near=[cards.filter(c=>c.zh==='谦让'||c.zh==='谦虚').map(c=>c.th)];
+const clash=(a,b)=>a!==b&&near.some(g=>g.includes(a)&&g.includes(b));
+try{const o=JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.q)&&o.q.length&&Number.isInteger(o.i)&&o.i>=0&&o.i<=o.q.length&&o.q.every(x=>byId.has(x.id)&&Array.isArray(x.o)&&x.o.includes(byId.get(x.id).th)&&!x.o.some(t=>x.o.some(u=>clash(t,u)))))z=o}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(z))}catch(e){}};
 const el=(tag,text,cls,to=box)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;to.append(e);return e};
 const btn=(text,fn,to)=>{const b=el('button',text,'',to);b.type='button';b.onclick=fn;return b};
 function make(list){
-  z={i:0,q:mix(list).map(c=>({id:c.id,pick:null,o:mix([c.th,...mix([...new Set(cards.map(x=>x.th))].filter(t=>t!==c.th)).slice(0,3)])}))};
+  z={i:0,q:mix(list).map(c=>({id:c.id,pick:null,o:mix(mix([...new Set(cards.map(x=>x.th))].filter(t=>t!==c.th)).reduce((o,t)=>(o.length<4&&!o.some(x=>clash(x,t))&&o.push(t),o),[c.th]))}))};
   save();quiz();
 }
 function head(){
