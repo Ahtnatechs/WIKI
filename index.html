@@ -608,6 +608,7 @@ td:last-child { border-right: 0; }
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
     </button>
   </div>
+  <button type="button" id="tx-open" style="display:block;width:100%;margin:12px 0;padding:14px;font:600 16px system-ui,sans-serif;border:2px solid currentColor;border-radius:10px;background:transparent;color:inherit;cursor:pointer">Tuesday Exam Preparation · คำศัพท์ บท 9–10</button>
   <section class="dash-hero" aria-label="ข้อมูลการสอบ">
     <h2 class="dash-hero-title">สอบย่อยครั้งที่ 1 · ไวยากรณ์จีน</h2>
     <ul class="dash-info">
@@ -1277,4 +1278,89 @@ menu();updateBatchBDashboardProgress();updateBatchCDashboardProgress()}
 </script>
 
 
+
+<!-- ===== Tuesday Exam Preparation (isolated module) ===== -->
+<style>
+#tx{max-width:620px;margin:0 auto;padding:16px;font:16px/1.5 system-ui,sans-serif}
+#tx h1{font-size:22px;margin:12px 0 0}#tx p{margin:4px 0 12px}
+#tx button{font:inherit;min-height:44px;padding:6px 10px;border:1px solid #8888;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+#tx button[aria-pressed=true]{background:#1f5f8b;border-color:#1f5f8b;color:#fff}
+#tx button:disabled{opacity:.4;cursor:default}
+#tx .tx-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+#tx #tx-card{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:100%;min-height:270px;text-align:center;touch-action:none;border-width:2px;overflow-wrap:anywhere}
+#tx .tx-zh{font-size:clamp(46px,15vw,88px);line-height:1.15}#tx .tx-py{font-size:24px}#tx .tx-th{font-size:30px}#tx .tx-small{font-size:15px;opacity:.75}
+#tx progress{width:100%}
+#tx .tx-arrows{display:flex;justify-content:center;gap:40px;margin:12px 0}
+#tx .tx-arrows button{width:66px;height:66px;padding:0;display:grid;place-items:center;border:3px solid transparent;border-radius:50%}
+#tx #tx-next{border-color:#a9b4f5}
+</style>
+<div id="tx" hidden>
+  <button type="button" id="tx-back">← กลับเว็บเดิม</button>
+  <h1>Tuesday Exam Preparation</h1>
+  <p>Chinese Vocabulary — Chapter 9 & Chapter 10</p>
+  <div class="tx-row" id="tx-ch"></div>
+  <div id="tx-info" aria-live="polite"></div>
+  <progress id="tx-bar" max="100" aria-label="ความคืบหน้า"></progress>
+  <button type="button" id="tx-card"></button>
+  <div class="tx-arrows"><button type="button" id="tx-prev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button type="button" id="tx-next" aria-label="ถัดไป"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+  <div class="tx-row"><button id="tx-flip">พลิกการ์ด</button></div>
+  <div class="tx-row"><button id="tx-un">ยังจำไม่ได้</button><button id="tx-kn">จำได้แล้ว</button></div>
+  <div class="tx-row"><button id="tx-new">สุ่มรอบใหม่</button><button id="tx-re">เริ่มรอบนี้ใหม่</button></div>
+  <div class="tx-row"><button id="tx-rev">ทบทวนคำที่จำไม่ได้</button><button id="tx-all">กลับไปทุกคำ</button></div>
+</div>
+<script>
+(function(){
+const KEY='tuesday-exam-zh-flashcards-v1';
+const titles={9:'礼仪',10:'访问'};
+const cards=[[9,`礼仪,lǐyí,มารยาท;邦,bāng,รัฐ / ประเทศ;完备,wánbèi,ครบถ้วน สมบูรณ์;相应,xiāngyìng,สอดคล้อง;繁琐,fánsuǒ,ยุ่งยาก ซับซ้อน;儒家,rújiā,ลัทธิขงจื๊อ;核心,héxīn,แก่นสำคัญ;身份,shēnfèn,สถานะ;职务,zhíwù,ตำแหน่งหน้าที่;行为,xíngwéi,พฤติกรรม;规范,guīfàn,กฎเกณฑ์ / มาตรฐาน;皇帝,huángdì,จักรพรรดิ;强调,qiángdiào,เน้นย้ำ;遗憾,yíhàn,น่าเสียดาย;消失,xiāoshī,หายไป;场合,chǎnghé,โอกาส / สถานการณ์;随处可见,suí chù kě jiàn,พบเห็นได้ทั่วไป;直接,zhíjiē,โดยตรง;叉子,chāzi,ส้อม;咀嚼,jǔjué,เคี้ยว;宴会,yànhuì,งานเลี้ยง;非典型肺炎,fēi diǎn xíng fèi yán,โรคซาร์ส;恢复,huīfù,ฟื้นฟู / กลับคืน;统一,tǒngyī,รวมเป็นหนึ่ง / เป็นเอกภาพ;原则,yuánzé,หลักการ;谦让,qiānràng,ถ่อมตน / ยอมให้ผู้อื่น;温暖,wēnnuǎn,อบอุ่น;冷淡,lěngdàn,เย็นชา;争吵,zhēngchǎo,ทะเลาะ;让座,ràngzuò,เสนอที่นั่งให้;泡,pào,ชง / แช่;夹菜,jiā cài,คีบอาหารให้;劝,quàn,แนะนำ / โน้มน้าว;礼尚往来,lǐ shàng wǎng lái,การให้และรับตอบแทนกัน;礼貌,lǐmào,ความสุภาพ;谦虚,qiānxū,ถ่อมตัว;虚伪,xūwěi,เสแสร้ง / ไม่จริงใจ;准确,zhǔnquè,ถูกต้อง / แม่นยำ`],[10,`全面,quánmiàn,รอบด้าน / ครอบคลุม;合作,hézuò,ร่วมมือ;究竟,jiūjìng,กันแน่ / ตกลงแล้ว;要求,yāoqiú,ต้องการ / เรียกร้อง;私营,sīyíng,เอกชน;项目,xiàngmù,โครงการ;进行,jìnxíng,ดำเนินการ;一套,yí tào,หนึ่งชุด;流程,liúchéng,ขั้นตอน / กระบวนการ;避免,bìmiǎn,หลีกเลี่ยง;分配,fēnpèi,จัดสรร / แบ่งปัน;有限,yǒuxiàn,จำกัด;董事长,dǒngshìzhǎng,ประธานกรรมการ;总经理,zǒngjīnglǐ,ผู้จัดการทั่วไป;权威,quánwēi,อำนาจ / ความน่าเชื่อถือ;等于,děngyú,เท่ากับ;留心,liúxīn,ใส่ใจ / สังเกต;判断,pànduàn,ตัดสิน / วินิจฉัย;前途,qiántú,อนาคต;地理位置,dìlǐ wèizhì,ที่ตั้งทางภูมิศาสตร์;收入,shōurù,รายได้;竞争力,jìngzhēnglì,ความสามารถในการแข่งขัน;配套,pèitào,สิ่งสนับสนุน / สิ่งที่เข้าชุดกัน;原材料,yuán cáiliào,วัตถุดิบ;零部件,líng bùjiàn,ชิ้นส่วน / อะไหล่;快捷,kuàijié,รวดเร็ว / สะดวก;成本,chéngběn,ต้นทุน;降低,jiàngdī,ลดลง;污染,wūrǎn,มลพิษ / ทำให้สกปรก;治安,zhì’ān,ความสงบเรียบร้อย / ความปลอดภัย;因素,yīnsù,ปัจจัย;规划,guīhuà,วางแผน;案例,ànlì,กรณีตัวอย่าง;垃圾处理厂,lā jī chǔlǐ chǎng,โรงกำจัดขยะ;引起,yǐnqǐ,ก่อให้เกิด;居民,jūmín,ผู้อยู่อาศัย;堵,dǔ,อุดตัน / ขวาง;施工,shīgōng,ก่อสร้าง`]].flatMap(([c,t])=>t.split(';').map((r,i)=>{const [zh,py,th]=r.split(',');return{id:'c'+c+'-'+(i+1),c,title:titles[c],zh,py,th}}));
+const g=id=>document.getElementById('tx-'+id), root=document.getElementById('tx');
+let st={};
+try{const o=JSON.parse(localStorage.getItem(KEY));for(const c of cards){const v=o&&o[c.id];if(v==='k'||v==='u')st[c.id]=v}}catch(e){}
+let ch=0,review=false,round=[],i=0,back=false;
+const pool=()=>cards.filter(c=>!ch||c.c===ch);
+function start(){
+  round=pool().filter(c=>!review||st[c.id]==='u');
+  for(let j=round.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[round[j],round[k]]=[round[k],round[j]]}
+  i=0;back=false;draw();
+}
+function line(cls,text){const e=document.createElement('span');e.className=cls;e.textContent=text;return e}
+function draw(){
+  const p=pool(),k=p.filter(c=>st[c.id]==='k').length,u=p.filter(c=>st[c.id]==='u').length,pc=Math.round((k+u)*100/p.length);
+  const c=round[i],name=ch?'บทที่ '+ch+' — '+titles[ch]:'ทุกบท';
+  g('info').textContent=name+(review?' (ทบทวน)':'')+' | การ์ด '+(c?i+1:round.length)+'/'+round.length+' | จำได้ '+k+' · จำไม่ได้ '+u+' · ยังไม่ทบทวน '+(p.length-k-u)+' | '+pc+'%';
+  g('bar').value=pc;
+  const el=g('card');el.textContent='';
+  if(!round.length)el.append(line('tx-th','ไม่มีคำที่ต้องทบทวน'));
+  else if(!c)el.append(line('tx-th','จบรอบแล้ว'),line('','จำได้ '+k+' · จำไม่ได้ '+u+' · ยังไม่ทบทวน '+(p.length-k-u)),line('tx-small','แตะเพื่อสุ่มรอบใหม่'));
+  else if(back)el.append(line('tx-th',c.th));
+  else{const z=line('tx-zh',c.zh),y=line('tx-py',c.py);z.lang=y.lang='zh-CN';el.append(z,y,line('tx-small','บทที่ '+c.c+' — '+c.title))}
+  if(c)el.append(line('tx-small',st[c.id]==='k'?'✓ จำได้':st[c.id]==='u'?'✗ จำไม่ได้':'ยังไม่ทบทวน'));
+  g('prev').disabled=!i;
+  for(const n of ['next','flip','kn','un'])g(n).disabled=!c;
+  g('kn').setAttribute('aria-pressed',!!c&&st[c.id]==='k');g('un').setAttribute('aria-pressed',!!c&&st[c.id]==='u');
+  [...g('ch').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===ch));
+}
+let spin=false;
+const flip=()=>{
+  if(!round[i]||spin)return;
+  const el=g('card'),swap=()=>{back=!back;draw()};
+  if(!el.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return swap();
+  spin=true;const at=round[i];
+  const turn=(a,b)=>el.animate([{transform:'perspective(900px) rotateY('+a+'deg)'},{transform:'perspective(900px) rotateY('+b+'deg)'}],{duration:180,easing:'ease-in-out'});
+  turn(0,90).onfinish=()=>{if(round[i]===at)swap();turn(-90,0).onfinish=()=>{spin=false}};
+};
+const go=d=>{i=Math.max(0,Math.min(round.length,i+d));back=false;draw()};
+const mark=v=>{if(!round[i])return;st[round[i].id]=v;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}go(1)};
+[[0,'ทุกบท · 76'],[9,'บท 9 礼仪 · 38'],[10,'บท 10 访问 · 38']].forEach(([c,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.c=c;b.onclick=()=>{ch=c;review=false;start()};g('ch').append(b)});
+g('card').onclick=()=>{if(round[i])flip();else if(round.length)start()};
+g('flip').onclick=flip;g('prev').onclick=()=>go(-1);g('next').onclick=()=>go(1);
+g('kn').onclick=()=>mark('k');g('un').onclick=()=>mark('u');
+g('new').onclick=start;g('re').onclick=()=>{i=0;back=false;draw()};
+g('rev').onclick=()=>{review=true;start()};g('all').onclick=()=>{review=false;start()};
+const dash=document.getElementById('dash-root');
+g('open').onclick=()=>{dash.hidden=true;root.hidden=false;window.scrollTo(0,0)};
+g('back').onclick=()=>{root.hidden=true;dash.hidden=false;window.scrollTo(0,0)};
+start();
+})();
+</script>
 </body></html>
