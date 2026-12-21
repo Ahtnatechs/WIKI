@@ -609,6 +609,7 @@ td:last-child { border-right: 0; }
     </button>
   </div>
   <button type="button" id="tx-open" style="display:block;width:100%;margin:12px 0;padding:14px;font:600 16px system-ui,sans-serif;border:2px solid currentColor;border-radius:10px;background:transparent;color:inherit;cursor:pointer">Tuesday Exam Preparation · คำศัพท์ บท 9–10</button>
+  <button type="button" id="mc-open" style="display:block;width:100%;margin:12px 0;padding:14px;font:600 16px system-ui,sans-serif;border:2px solid currentColor;border-radius:10px;background:transparent;color:inherit;cursor:pointer">Multiple Choice (เลือกตอบ)</button>
   <section class="dash-hero" aria-label="ข้อมูลการสอบ">
     <h2 class="dash-hero-title">สอบย่อยครั้งที่ 1 · ไวยากรณ์จีน</h2>
     <ul class="dash-info">
@@ -1279,6 +1280,18 @@ menu();updateBatchBDashboardProgress();updateBatchCDashboardProgress()}
 
 
 
+<style>
+#mc{max-width:620px;margin:0 auto;padding:16px;font:16px/1.5 system-ui,sans-serif;text-align:center}
+#mc button{font:inherit;min-height:48px;padding:8px 12px;border:2px solid #8886;border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+#mc button:disabled{cursor:default}
+#mc .mc-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+#mc .mc-list{display:grid;gap:8px;margin:12px 0}
+#mc button[aria-pressed=true]{border-color:#1f5f8b;background:#1f5f8b;color:#fff}
+#mc button.mc-ok{border-color:#1a7f37;background:#1a7f37;color:#fff}
+#mc button.mc-no{border-color:#b42318;background:#b42318;color:#fff}
+#mc .mc-zh{font-size:clamp(42px,13vw,72px)}#mc .mc-py{font-size:22px}
+</style>
+<div id="mc" hidden></div>
 <!-- ===== Tuesday Exam Preparation (isolated module) ===== -->
 <style>
 #tx{max-width:620px;margin:0 auto;padding:16px;font:16px/1.5 system-ui,sans-serif}
@@ -1360,6 +1373,65 @@ g('rev').onclick=()=>{review=true;start()};g('all').onclick=()=>{review=false;st
 const dash=document.getElementById('dash-root');
 g('open').onclick=()=>{dash.hidden=true;root.hidden=false;window.scrollTo(0,0)};
 g('back').onclick=()=>{root.hidden=true;dash.hidden=false;window.scrollTo(0,0)};
+(function(){
+const K='tuesday-exam-zh-mc-v1',box=document.getElementById('mc'),dash=document.getElementById('dash-root');
+const byId=new Map(cards.map(c=>[c.id,c]));
+const mix=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+let ch=0,n=20,z=null;
+try{const o=JSON.parse(localStorage.getItem(K));if(o&&Array.isArray(o.q)&&o.q.length&&Number.isInteger(o.i)&&o.i>=0&&o.i<=o.q.length&&o.q.every(x=>byId.has(x.id)&&Array.isArray(x.o)&&x.o.includes(byId.get(x.id).th)))z=o}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(z))}catch(e){}};
+const el=(tag,text,cls,to=box)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;to.append(e);return e};
+const btn=(text,fn,to)=>{const b=el('button',text,'',to);b.type='button';b.onclick=fn;return b};
+function make(list){
+  z={i:0,q:mix(list).map(c=>({id:c.id,pick:null,o:mix([c.th,...mix([...new Set(cards.map(x=>x.th))].filter(t=>t!==c.th)).slice(0,3)])}))};
+  save();quiz();
+}
+function head(){
+  box.textContent='';
+  btn('← กลับเว็บเดิม',()=>{box.hidden=true;dash.hidden=false;scrollTo(0,0)});
+  el('h2','Multiple Choice (เลือกตอบ)');
+}
+function setup(){
+  head();
+  const size=ch?38:76;if(n>size)n=20;
+  const r=el('div','','mc-row');
+  [[9,'บทที่ 9'],[10,'บทที่ 10'],[0,'ทุกบท']].forEach(([v,t])=>btn(t,()=>{ch=v;setup()},r).setAttribute('aria-pressed',v===ch));
+  const q=el('div','','mc-row');
+  [10,20,40,76].forEach(v=>{const b=btn(v+' ข้อ',()=>{n=v;setup()},q);b.disabled=v>size;b.style.opacity=v>size?.4:1;b.setAttribute('aria-pressed',v===n)});
+  if(ch)el('p','บทนี้มี 38 คำ จึงเลือก 40 หรือ 76 ข้อไม่ได้');
+  const go=el('div','','mc-row');
+  btn('เริ่มทำ',()=>make(mix(cards.filter(c=>!ch||c.c===ch)).slice(0,n)),go);
+  if(z&&z.i<z.q.length)btn('ทำต่อ (ข้อ '+(z.i+1)+'/'+z.q.length+')',quiz,go);
+}
+function quiz(){
+  if(z.i>=z.q.length)return result();
+  head();
+  const x=z.q[z.i],c=byId.get(x.id),done=x.pick!==null;
+  el('p','Question '+(z.i+1)+'/'+z.q.length);
+  el('div',c.zh,'mc-zh').lang='zh-CN';el('div',c.py,'mc-py');el('p','คำนี้มีความหมายว่าอะไร?');
+  const l=el('div','','mc-list');
+  x.o.forEach((t,k)=>{
+    const ok=done&&t===c.th,no=done&&t===x.pick&&!ok;
+    const b=btn('ABCD'[k]+'. '+t+(ok?' ✓':no?' ✗':''),()=>{if(x.pick===null){x.pick=t;save();quiz()}},l);
+    b.disabled=done;if(ok)b.className='mc-ok';if(no)b.className='mc-no';
+  });
+  if(done){
+    el('p',x.pick===c.th?'ถูกต้อง':'ผิด — คำตอบคือ '+c.th).setAttribute('role','status');
+    btn(z.i+1<z.q.length?'ข้อถัดไป':'ดูผลคะแนน',()=>{z.i++;save();quiz()});
+  }
+  const r=el('div','','mc-row');btn('ตั้งค่าใหม่',setup,r);
+}
+function result(){
+  head();
+  const wrong=z.q.filter(x=>x.pick!==byId.get(x.id).th).map(x=>byId.get(x.id)),t=z.q.length,ok=t-wrong.length;
+  el('h3',Math.round(ok*100/t)+'%');el('p','ทั้งหมด '+t+' · ถูก '+ok+' · ผิด '+wrong.length);
+  wrong.forEach(c=>el('p',c.zh+' · '+c.py+' · '+c.th));
+  const r=el('div','','mc-row');
+  if(wrong.length)btn('ทำเฉพาะข้อที่ผิด',()=>make(wrong),r);
+  btn('ทำชุดใหม่',setup,r);
+}
+document.getElementById('mc-open').onclick=()=>{dash.hidden=true;box.hidden=false;setup();scrollTo(0,0)};
+})();
 start();
 })();
 </script>
