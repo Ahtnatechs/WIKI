@@ -1539,7 +1539,24 @@ if(F.back)shell.classList.add('flipped');
 const flip=()=>{F.back=!F.back;shell.classList.toggle('flipped',F.back)};
 shell.onclick=flip;shell.onkeydown=e=>{if(e.key==='Enter'||e.key===' ') {e.preventDefault();flip()}};
 const a=el('div',null,'r'),mark=v=>{st.k[w.id]=v;save();F.i++;F.back=false;cards()};btn('ยังจำไม่ได้',()=>mark(0),a);btn('จำได้แล้ว',()=>mark(1),a)}
-const TYPES={mix:'คละทุกแบบ',zt:'จีน → ไทย',tz:'ไทย → จีน',py:'พินอิน',fill:'เติมคำ',read:'จับใจความ',con:'สัญญา 2.2'};
+const TYPES={
+ mix:'คละทุกแบบฝึก',
+ zt:'แปลภาษาจีนเป็นภาษาไทย',
+ tz:'แปลภาษาไทยเป็นภาษาจีน',
+ py:'พินอิน',
+ fill:'เติมคำศัพท์เป้าหมายในประโยค',
+ read:'ฝึกจับใจความประโยค',
+ contract:'ตอบคำถามช่องว่างในสัญญา 2.2'
+};
+const MODE_HELP={
+ mix:'สุ่มผสมทุกแบบฝึกในบทที่เลือก',
+ zt:'ดูคำหรือวลีภาษาจีน แล้วเลือกคำแปลภาษาไทย',
+ tz:'ดูความหมายภาษาไทย แล้วเลือกคำภาษาจีน',
+ py:'ดูคำจีน แล้วเลือกพินอินที่ถูกต้อง',
+ fill:'เติมคำศัพท์เป้าหมายลงในประโยค โดยเลือกจาก 4 ตัวเลือก',
+ read:'อ่านคำถามหรือประโยค แล้วเลือกข้อที่สื่อใจความถูกต้อง',
+ contract:'ถามว่าแต่ละช่องว่างในสัญญา 2.2 ต้องใส่ข้อมูลประเภทใด ไม่มีการกำหนดค่าให้แทนที่ผู้ใช้'
+};
 const clash=(a,b)=>a.split(/, */).some(x=>b.split(/, */).includes(x));
 // Synonyms that must never be offered as distractors for each other
 const SYN=[['招标方','招标人'],['厂商','制造商']];
@@ -1548,6 +1565,19 @@ const syn=(a,b)=>a!==b&&SYN.some(g=>g.includes(a)&&g.includes(b));
 const FILL={"1.1:壶":"张远：来壶绿茶怎么样？","1.1:副本":"张远：一般是营业执照副本、","1.1:评标":"招标人会组建评标委员会","1.1:委员会":"招标人会组建评标委员会","1.2:可":"小宋：定价。那可是一门艺术！","1.2:门":"小宋：定价。那可是一门艺术！","1.2:压":"为了中标，我们把价格压得很低，利润很少。","2.1:独家":"康爱丽：我们北京的独家代理，一个季度的销售定额是500万人民币。","2.1:汇付":"我们在收到每笔订单的全部货款后，每个季度汇付一次。","2.1:令":"如果贵公司的销售业绩令人满意，协议可以延长。","2.2:其":"甲方指定乙方为其独家代理","2.2:列":"甲方指定乙方为其独家代理，为第三条所列商品","2.2:仅":"仅限于＿＿＿＿（比如：中国）。","2.2:权":"另一方有权终止协议","2.2:向":"并向甲方提交用于广告的声像资料","2.2:受":"甲、乙双方与政府部门之间达成的交易不受本协议条款的限制","2.2:为":"版权或其他工业产权为甲方独家拥有","2.2:均":"对双方均有约束力"};
 // Longer words that a blank must not cut into
 const WHOLE=['可以','下列','接受','寄交'];
+// Contract 2.2 blanks: ask for the required kind of information, not a user-defined value.
+const CONTRACT_22=[
+ {section:'1',prompt:'จากบทสารบัญ “协议双方”，ช่องว่างต้องบันทึกข้อมูลประเภทใด',excerpt:'甲方：＿＿＿＿　乙方：＿＿＿＿　地址：＿＿＿＿　电话：＿＿＿＿　传真：＿＿＿＿',answer:'ชื่อคู่สัญญา พร้อมชื่อย่อฝ่ายและที่อยู่/โทรศัพท์/โทรสาร',choices:['ชื่อคู่สัญญา พร้อมชื่อย่อฝ่ายและที่อยู่/โทรศัพท์/โทรสาร','ผลประกอบการรายไตรมาสของทั้งสองฝ่าย','วันที่เริ่มและสิ้นสุดข้อตกลง','ชื่ออนุญาโตตุลาการและสาขา'],why:'มาตรา 1 กำหนดข้อมูลฝ่าย甲/乙 ชื่อบุคคลหรือองค์กรที่อยู่ โทรศัพท์ และโทรสาร ไม่ได้กำหนดค่าตายตัว'},
+ {section:'4',prompt:'ในข้อ “代理区域” บรรทัด “仅限于＿＿＿＿（比如：中国）” ต้องเติมอะไร',excerpt:'仅限于＿＿＿＿（比如：中国）。',answer:'ขอบเขตภูมิภาคหรือประเทศที่อนุญาตให้ทำหน้าที่ตัวแทน',choices:['ขอบเขตภูมิภาคหรือประเทศที่อนุญาตให้ทำหน้าที่ตัวแทน','จำนวนเงินธุรกิจขั้นต่ำเป็นสกุลใด','อัตราค่าคอมมิชชันที่ต้องจ่าย','ชื่อพาหนะขนส่งสินค้า'],why:'ช่องว่างคือภูมิภาคจำกัดการตัวแทน ซึ่งเป็นข้อมูลที่คู่สัญญากำหนดเอง โดยจีนเป็นเพียงตัวอย่าง'},
+ {section:'5',prompt:'ใน “最低业务量” ช่องว่างเป็นข้อมูลชนิดใด',excerpt:'订单价值不低于＿＿＿＿美元。',answer:'มูลค่าคำสั่งซื้อขั้นต่ำในช่วงอายุสัญญา',choices:['มูลค่าคำสั่งซื้อขั้นต่ำในช่วงอายุสัญญา','ชื่อเมืองที่ต้องส่งสินค้า','จำนวนเปอร์เซ็นต์คอมมิชชัน','ระยะเวลาแจ้งผลตลาด'],why:'ประโยคระบุว่าออเดอร์จากภูมิภาคตัวแทนต้องมีมูลค่ารวมไม่ต่ำกว่าค่าที่กำหนด เป็นจำนวนที่ตั้งได้ตามข้อตกลง'},
+ {section:'6',prompt:'ในท้ายมาตรา “价格与支付” ช่องว่าง “信用证须在装运日期前＿＿天到达甲方” ต้องใส่อะไร',excerpt:'信用证须在装运日期前＿＿＿＿天到达甲方。',answer:'จำนวนวันก่อนวันส่งมอบที่ต้องให้ฝ่าย A (甲方) ได้รับหนังสือค้ำประกัน',choices:['จำนวนวันก่อนวันส่งมอบที่ต้องให้ฝ่าย A (甲方) ได้รับหนังสือค้ำประกัน','ชื่อสถานที่เปิดเครดิตในตลาดจีน','อัตราดอกเบี้ยของใบสั่งซื้อ','ชื่อผู้อนุมัติการส่งออก'],why:'ช่องว่างคือระยะวันล่วงหน้าก่อนวันที่จัดส่งสินค้า เพื่อให้ฝ่าย A ซึ่งเป็นผู้รับประโยชน์ได้รับหนังสือค้ำประกัน ไม่ใช่ชื่อสถานที่หรืออัตราค่าธรรมเนียม'},
+ {section:'7',prompt:'มาตรา “独家代理权” มีช่องว่างบอกสถานที่ 4 จุด ต้องกรอกข้อมูลชนิดใด',excerpt:'向＿＿（地点）顾客销售／在＿＿（地点）经销／到＿＿（地点）以外／来自＿＿（地点）的商家',answer:'ชื่อสถานที่หรือภูมิภาคสำหรับขอบเขตการขายและการรับคำสั่งซื้อ',choices:['ชื่อสถานที่หรือภูมิภาคสำหรับขอบเขตการขายและการรับคำสั่งซื้อ','ชื่อผู้รับเหมาและผู้ควบคุมคุณภาพ','จำนวนปีของสัญญาและจำนวนเดือนต่ออายุ','อัตราและจำนวนวันจ่ายคอมมิชชัน'],why:'ช่องว่างทั้ง 4 จุดเป็น地点 (สถานที่) หรือ地区 (ภูมิภาค) ที่กำหนดขอบเขตสิทธิแทนจำหน่ายแต่ผู้เดียว การรับออเดอร์ และการสอบถามจากพ่อค้าท้องถิ่น'},
+ {section:'9',prompt:'ใน “广告及费用” ช่องว่าง “在＿＿（地点）为销售代理商品…” ต้องใส่ข้อมูลใด',excerpt:'在＿＿＿＿（地点）为销售代理商品进行广告宣传的一切费用',answer:'สถานที่หรือภูมิภาคที่ฝ่าย B (乙方) ต้องรับผิดชอบค่าโฆษณา',choices:['สถานที่หรือภูมิภาคที่ฝ่าย B (乙方) ต้องรับผิดชอบค่าโฆษณา','วาระการประชุมทบทวนตลาด','ชื่อผู้ว่าจ้างการตลาดของ甲方','อัตราส่วนภาษีที่นำเข้า'],why:'ข้อกำหนดระบุว่าฝ่าย B รับผิดชอบค่าโฆษณาสำหรับการขายในภูมิภาคที่ระบุ และส่งเอกสารโฆษณาให้ฝ่าย A อนุมัติก่อน'},
+ {section:'10',prompt:'มาตรา “佣金” มีช่องว่างสองชนิด ต้องกรอกอะไร',excerpt:'支付＿＿＿＿%的佣金。佣金在甲方收到货款后＿＿＿＿天内向乙方支付。',answer:'อัตราค่าคอมมิชชันเป็นเปอร์เซ็นต์ และจำนวนวันจ่ายหลังรับเงินเต็มจำนวน',choices:['อัตราค่าคอมมิชชันเป็นเปอร์เซ็นต์ และจำนวนวันจ่ายหลังรับเงินเต็มจำนวน','จำนวนสินค้าและชื่อผู้จัดส่ง','มูลค่าขั้นต่ำเป็นดอลลาร์และชื่อผู้รับประกัน','วันที่ลงนามและระยะเวลาอนุญาโตตุลาการ'],why:'ช่องว่างสองจุดคืออัตราค่าคอมมิชชันเป็นเปอร์เซ็นต์และระยะเวลาจ่ายค่าคอมมิชชันนับจาก甲方 (ฝ่าย A) ได้รับเงินสินค้าครบทุกค่าเป็นข้อมูลที่ผู้ทำสัญญาตกลงกัน'},
+ {section:'12',prompt:'ใน “工业产权” ข้อ “为销售有关＿＿＿＿（产品）” และ “包含于＿＿＿＿（产品）中” ต้องใส่ข้อมูลใด',excerpt:'为销售有关＿＿＿＿（产品），乙方可以使用甲方拥有的商标；包含于＿＿＿＿（产品）中的任何专利商标、版权或其他工业产权',answer:'ชื่อหรือประเภทผลิตภัณฑ์ที่เกี่ยวกับการขายและสิทธิทางอุตสาหกรรม',choices:['ชื่อหรือประเภทผลิตภัณฑ์ที่เกี่ยวกับการขายและสิทธิทางอุตสาหกรรม','ชื่อคณะกรรมการและสาขาอิสระ','ภูมิภาคตัวแทนและมูลค่าขั้นต่ำ','วันที่เริ่มสัญญาและจำนวนเดือนต่ออายุ'],why:'ช่องว่างระบุผลิตภัณฑ์ที่ต้องใช้เครื่องหมายการค้าและผลิตภัณฑ์ที่อาจมีสิทธิในทรัพย์สินทางปัญญา'},
+ {section:'13',prompt:'มาตรา “协议有效期” มีช่องว่างเกี่ยวกับข้อมูลกาลเวลา ต้องกรอกอะไรบ้าง',excerpt:'有效期为＿＿＿＿年，从＿＿年＿＿月＿＿日至＿＿年＿＿月＿＿日。期满后将延长＿＿个月。',answer:'ระยะอายุสัญญา วันที่เริ่ม/สิ้นสุด และระยะต่ออายุอัตโนมัติ',choices:['ระยะอายุสัญญา วันที่เริ่ม/สิ้นสุด และระยะต่ออายุอัตโนมัติ','ชื่อประเทศ พิกัดสำนักงานใหญ่ และอัตราคอมมิชชัน','ชื่อราคาสินค้าและสถานที่ส่งเอกสาร','ชื่อสาขาอนุญาโตตุลาการและกติกา'],why:'ช่องว่าง 6 จุดคือระยะปี ช่วงเดือนวันปี และระยะเดือนต่ออายุล้วนเป็นข้อมูลผู้ใช้กำหนด'},
+ {section:'16',prompt:'ในท้ายมาตรา “仲裁” ช่องว่าง＿＿＿＿分会ต้องกรอกข้อมูลชนิดใด',excerpt:'提交中国国际经济贸易仲裁委员会＿＿＿＿分会，按照申请仲裁时该会实施的仲裁规则',answer:'ชื่อสาขาของคณะกรรมาธิการอนุญาโตตุลาการที่เป็นที่อนุญาโตตุลาการ',choices:['ชื่อสาขาของคณะกรรมาธิการอนุญาโตตุลาการที่เป็นที่อนุญาโตตุลาการ','มูลค่าเงินตราที่ใช้จ่ายค่าคอมมิชชัน','ชื่อสถานที่โฆษณาสินค้าและผู้อนุมัติ','ชื่อผลิตภัณฑ์ที่เป็นทรัพย์สินทางอุตสาหกรรม'],why:'ข้อความระบุส่งข้อพิพาทไปยังสาขาหนึ่งของคณะกรรมาธิการอนุญาโตตุลาการเศรษฐกิจการค้าระหว่างประเทศแห่งจีน และใช้กฎเกณฑ์ที่สาขานั้นบังคับใช้ ณ วันที่ยื่นคำร้อง'}
+];
 function context(w,all){const k=w.les+':'+w.zh;if(FILL[k])return FILL[k];
 if(w.zh.length<2)return; // single characters need a verified excerpt
 const long=[...all.map(x=>x.zh),...WHOLE].filter(x=>x.length>w.zh.length&&x.includes(w.zh));
@@ -1555,19 +1585,75 @@ return pick(w.les)[0].zh.find(s=>s.length>w.zh.length+8&&s.length<90&&s.split(w.
 function bank(l,type){const ws=words(l),all=words('all'),out=[];
 const four=(a,pool,bad)=>{const o=[a];for(const x of mix(pool)){if(o.length===4)break;if(!o.includes(x)&&!bad(x))o.push(x)}return mix(o)};
 const add=(t,q,a,o,why)=>out.push({t,q,a,o,why});
+if(type==='contract'){
+ if(l==='2.2'){
+ CONTRACT_22.forEach((item,index)=>add('contract','ข้อที่ '+(index+1)+' · มาตรา '+item.section+'\\n'+item.prompt+'\\n'+item.excerpt,item.answer,mix(item.choices),item.why));
+ }
+ return out;
+}
 ws.forEach(w=>{const why=w.zh+' '+w.py+' = '+w.th;
 add('zt',w.zh+' แปลว่าอะไร',w.th,four(w.th,all.map(x=>x.th),x=>clash(x,w.th)||all.some(y=>y.th===x&&syn(y.zh,w.zh))),why);
 add('tz','คำจีนของ "'+w.th+'"',w.zh,four(w.zh,all.map(x=>x.zh),x=>clash(all.find(y=>y.zh===x).th,w.th)||syn(x,w.zh)),why);
 add('py',w.zh+' อ่านว่าอะไร',w.py,four(w.py,all.map(x=>x.py),()=>false),why);
 const s=context(w,all);
 if(s)add('fill','เติมคำ: '+s.replace(w.zh,'____'),w.zh,four(w.zh,ws.filter(x=>x.les===w.les).map(x=>x.zh),x=>s.includes(x)||x.includes(w.zh)||w.zh.includes(x)||syn(x,w.zh)),w.les+':'+w.zh==='2.2:为'?s+' · 为…拥有 = ถูก…เป็นเจ้าของ (为 ใช้ในประโยคถูกกระทำ)':s)});
-C.filter(c=>l==='all'||c[0]===l).forEach(([les,q,o,why])=>add(les==='2.2'?'con':'read',q,o[0],mix(o),why));
+C.filter(c=>l==='all'||c[0]===l).forEach(([les,q,o,why])=>add('read',q,o[0],mix(o),why));
 return type==='mix'?out:out.filter(x=>x.t===type)}
 let Q={l:'all',type:'mix',n:10};
-function quiz(){page(MODES.quiz,home);lessons(Q.l,i=>{Q.l=i;quiz()});const s=el('select');s.setAttribute('aria-label','ประเภทคำถาม');
-Object.entries(TYPES).forEach(([k,v])=>{const o=el('option',v,null,s);o.value=k});s.value=Q.type;s.onchange=()=>{Q.type=s.value;quiz()};
-const b=bank(Q.l,Q.type),r=el('div',null,'r');[10,20,40].forEach(n=>btn(n+' ข้อ',()=>{Q.n=n;quiz()},r,Q.n===n).disabled=b.length<n&&n>10);
-el('p','มีคำถาม '+b.length+' ข้อ','m');if(b.length)btn('เริ่มทำ',()=>run(mix(b).slice(0,Q.n),quiz))}
+let showLessonSelector=false;
+function quiz(){page(MODES.quiz,home);
+if(Q.l==='2.2'){
+ Q.type='contract';
+ if(showLessonSelector){
+  lessons(Q.l,i=>{
+   showLessonSelector=false;
+   Q.l=i;
+   if(i==='2.2')Q.type='contract';
+   else Q.type='mix';
+   if(!bank(Q.l,Q.type).length)Q.type='mix';
+   quiz();
+  });
+ }else{
+  const selectedLesson=el('div',null,'r');
+  btn('2.2 · 独家代理协议',()=>quiz(),selectedLesson,true);
+  btn('เปลี่ยนบท',()=>{showLessonSelector=true;quiz()},selectedLesson);
+ }
+}else{
+ lessons(Q.l,i=>{
+  showLessonSelector=false;
+  Q.l=i;
+  if(i==='2.2')Q.type='contract';
+  else Q.type='mix';
+  if(!bank(Q.l,Q.type).length)Q.type='mix';
+  quiz();
+ });
+}
+const s=el('select');s.setAttribute('aria-label','ประเภทคำถาม');
+Object.entries(Q.l==='2.2'?{contract:TYPES.contract}:TYPES).forEach(([k,v])=>{
+ if(Q.l==='2.2'&&k!=='contract')return;
+ const count=bank(Q.l,k).length;
+ const o=el('option',count?v:v+' — ไม่มีข้อในบทนี้',null,s);
+ o.value=k;o.disabled=!count;
+});
+s.value=Q.type;s.onchange=()=>{Q.type=s.value;quiz()};
+el('p',MODE_HELP[Q.type],'m');
+const b=bank(Q.l,Q.type),r=el('div',null,'r');
+if(Q.l==='2.2'){
+ const countButton=btn('10 ข้อ',()=>{Q.n=10;quiz()},r,true);
+ countButton.disabled=b.length<10;
+}else{
+ [10,20,40].forEach(n=>{
+  const available=b.length>=n;
+  const button=btn(n+' ข้อ',()=>{Q.n=n;quiz()},r,Q.n===n&&available);
+  button.disabled=!available;
+ });
+}
+el('p','มีคำถาม '+b.length+' ข้อ','m');
+if(!b.length){
+ el('p','บทหรือโหมดนี้ไม่มีคำถามให้ฝึก กรุณาเลือกบทหรือโหมดอื่น','m');
+}else{
+ btn('เริ่มทำ '+Math.min(Q.n,b.length)+' ข้อ',()=>run(mix(b).slice(0,Math.min(Q.n,b.length)),quiz));
+}}
 function run(qs,back,i=0,wrong=[]){page('แบบทดสอบ',home);const q=qs[i];
 if(!q){el('h3','ได้ '+(qs.length-wrong.length)+' / '+qs.length);wrong.forEach(w=>{const b=el('div',null,'box',box);zhWithPinyin(w.q,null,b);el('p','— เฉลย: '+w.a,null,b)});
 const r=el('div',null,'r');if(wrong.length)btn('ทำข้อที่ผิดอีกครั้ง',()=>run(mix(wrong),back),r);btn('ทำชุดใหม่',back,r);return}
