@@ -1464,6 +1464,29 @@ start();
 #fr .fr-card-py{font-size:18px;line-height:1.45;color:var(--mut);font-style:italic}
 #fr .fr-card-th{font-size:24px;line-height:1.45}
 #fr .fr-card-meta{font-size:13px;color:var(--mut)}
+#fr .fr-exam-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:6px;margin:10px 0}
+#fr .fr-exam-grid button{min-width:38px;padding:6px}
+#fr .fr-exam-grid button.answered{border-color:var(--ok);background:var(--ok);color:var(--on)}
+#fr .fr-exam-grid button.pending{border-color:var(--acc);background:var(--soft);color:var(--fg)}
+#fr textarea,#fr input[type="text"]{width:100%;box-sizing:border-box;font:18px/1.5 system-ui,sans-serif;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--sheet);color:inherit}
+#fr input[type="text"][lang="zh-CN"]{ime-mode:active;-webkit-ime-mode:active}
+#fr textarea{min-height:110px;resize:vertical}
+#fr .fr-timer{position:sticky;top:8px;z-index:5;text-align:right;font-weight:700;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+#fr .fr-segments{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#fr .fr-segment{display:flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:10px;background:var(--soft);padding:6px}
+#fr .fr-segment span{font-size:18px}
+#fr .fr-segment button{min-height:34px;padding:4px 8px}
+#fr .fr-segment{cursor:grab;touch-action:none}
+#fr .fr-segment.dragging{opacity:.55;outline:2px dashed var(--acc)}
+#fr .fr-progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0}
+#fr .fr-progress>span{display:block;height:100%;background:var(--acc)}
+#fr .fr-result-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#fr .fr-result-summary>div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)}
+#fr .fr-answer-review{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+#fr .fr-answer-review.correct{border-left:6px solid var(--ok)}
+#fr .fr-answer-review.incorrect{border-left:6px solid var(--bad)}
+#fr .fr-answer-review.pending-review{border-left:6px solid var(--acc)}
+#fr .fr-answer-review.unanswered{border-left:6px solid var(--mut)}
 @media (max-width:480px){#fr .fr-card3d,#fr .fr-card3d-inner{min-height:260px}#fr .fr-card-zh{font-size:28px}#fr .fr-card-th{font-size:21px}}
 </style>
 <div id="fr" hidden></div>
@@ -1476,7 +1499,12 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const el=(t,x,c,to=box)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;to.append(e);return e};
 const btn=(x,f,to,on)=>{const b=el('button',x,'',to);b.type='button';b.onclick=f;if(on!=null)b.setAttribute('aria-pressed',on);return b};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const IDS=D.map(d=>d.id),pick=l=>l==='all'?D:D.filter(d=>d.id===l);
+const FRIDAY_ALLOWED_LESSONS=['1.1','1.2','2.1'];
+const isAllowedFridayLesson=id=>FRIDAY_ALLOWED_LESSONS.includes(id);
+const IDS=FRIDAY_ALLOWED_LESSONS.slice(),pick=l=>{
+ if(l==='all')return D.filter(d=>isAllowedFridayLesson(d.id));
+ return isAllowedFridayLesson(l)?D.filter(d=>d.id===l):[];
+};
 const words=l=>pick(l).flatMap(d=>d.v.map(([zh,py,th])=>({id:d.id+':'+zh,les:d.id,zh,py,th})));
 const TITLE_PY={'投标时要准备哪些文件':'Tóubiāo shí yào zhǔnbèi nǎxiē wénjiàn','我们公司中标了':'Wǒmen gōngsī zhòngbiāo le','我们会为贵公司开拓上海市场':'Wǒmen huì wèi guìgōngsī kāituò Shànghǎi shìchǎng','独家代理协议':'Dújiā dàilǐ xiéyì'};
 const pinyinForText=text=>{
@@ -1493,9 +1521,9 @@ const zhWithPinyin=(text,cls,to)=>{
  const py=pinyinForText(text);if(py){el('div',py,'py',to)}
  return p;
 };
-const MODES={study:'เรียนรู้เนื้อหา',cards:'บัตรคำศัพท์',quiz:'แบบทดสอบ',final:'สรุปก่อนสอบ'};
+const MODES={study:'เรียนรู้เนื้อหา',cards:'บัตรคำศัพท์',quiz:'แบบฝึกปรนัย',exam:'สอบจำลองเต็มรูปแบบ',final:'สรุปก่อนสอบ'};
 function page(title,back){box.textContent='';btn(back?'← เลือกโหมด':'← กลับหน้าหลัก',back||(()=>{box.hidden=true;dash.hidden=false;scrollTo(0,0)}));el('h2',title);scrollTo(0,0)}
-function home(){page('ติววันศุกร์ (星期五考试)');const r=el('div',null,'l');Object.entries(MODES).forEach(([k,v])=>btn(v,()=>({study,cards,quiz,final})[k](),r))}
+function home(){page('ติววันศุกร์ (星期五考试)');const r=el('div',null,'l');Object.entries(MODES).forEach(([k,v])=>btn(v,()=>({study,cards,quiz,exam:fullExam,final})[k](),r))}
 function lessons(cur,fn,all=true){const r=el('div',null,'r');(all?['all',...IDS]:IDS).forEach(i=>btn(i==='all'?'ทุกบท':i,()=>fn(i),r,i===cur))}
 const note='คำแปลศัพท์เป็นคำแปลเสริมที่จัดทำเพิ่ม ไม่ได้พิมพ์ในตำรา';
 function vlist(ws,to){ws.forEach(w=>el('p',w.zh+'  '+w.py+'  '+w.th,null,to))}
@@ -1602,6 +1630,7 @@ return type==='mix'?out:out.filter(x=>x.t===type)}
 let Q={l:'all',type:'mix',n:10};
 let showLessonSelector=false;
 function quiz(){page(MODES.quiz,home);
+if(Q.l!=='all'&&!isAllowedFridayLesson(Q.l)){Q.l='all';Q.type='mix';}
 if(Q.l==='2.2'){
  Q.type='contract';
  if(showLessonSelector){
@@ -1669,9 +1698,403 @@ const bs=q.o.map(o=>{
 function final(){page(MODES.final,home);el('p','ข้อความจีนมาจากตำรา ส่วนที่ระบุว่า "เสริม" เป็นสรุปและคำอธิบายที่จัดทำเพิ่ม','m');
 btn('แบบฝึกสั้น 10 ข้อ',()=>run(mix(bank('all','mix')).slice(0,10),final));
 const sec=(t,f)=>{const d=el('details',null,'box');el('summary',t,null,d);f(d)};
-D.forEach(d=>sec(d.id+' '+d.t+' · '+(TITLE_PY[d.t]||''),x=>{el('p','เสริม: '+S.les[d.id],null,x);el('h4','ประโยคสำคัญ',null,x);S.key[d.id].forEach(([z,t])=>{zhWithPinyin(z,null,x);el('p',t,'m',x)});el('h4','คำศัพท์ (คำแปลเสริม)',null,x);vlist(words(d.id),x)}));
-sec('สัญญา 16 ข้อ (สรุปเสริม)',x=>S.con.forEach((t,i)=>zhWithPinyin((i+1)+'. '+t,null,x)));
+D.filter(d=>isAllowedFridayLesson(d.id)).forEach(d=>sec(d.id+' '+d.t+' · '+(TITLE_PY[d.t]||''),x=>{el('p','เสริม: '+S.les[d.id],null,x);el('h4','ประโยคสำคัญ',null,x);S.key[d.id].forEach(([z,t])=>{zhWithPinyin(z,null,x);el('p',t,'m',x)});el('h4','คำศัพท์ (คำแปลเสริม)',null,x);vlist(words(d.id),x)}));
 sec('จุดที่มักสับสน (เสริม)',x=>S.mix.forEach(t=>zhWithPinyin(t,null,x)))}
+// ===== Friday Full Exam (isolated implementation) =====
+const FRIDAY_FULL_EXAM_KEYS={
+ draft:'friday-full-exam-draft-v1',
+ history:'friday-full-exam-history-v1'
+};
+const FRIDAY_FULL_EXAM_DURATION=60*60*1000;
+let FE={draft:null,questions:null,index:0,answers:{},submitted:false,startedAt:null,deadline:null,showAnswers:false};
+let FE_TIMER=null;
+
+function safeJsonRead(key,fallback){
+ try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(e){return fallback}
+}
+function safeJsonWrite(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}
+}
+function splitChineseSegments(text){
+ const chunks=text.match(/[^，、。！？；：]+[，、。！？；：]?/g)||[text];
+ const normalized=chunks.map(text=>text.trim()).filter(Boolean);
+ if(normalized.length===1&&normalized[0].length>12){
+  const text=normalized[0];
+  const mid=Math.floor(text.length/2);
+  normalized.splice(0,1,text.slice(0,mid),text.slice(mid));
+ }
+ return normalized.map((text,index)=>({id:'s'+index,text:text.trim()})).filter(x=>x.text);
+}
+function buildFridaySentenceQuestions(){
+ const source=[
+  {id:'fe-s-1',lessonId:'1.1',text:'招标方要先对有投标意向的厂商或供应商进行资格预审。'},
+  {id:'fe-s-2',lessonId:'1.1',text:'投标人购买标书，向招标人提供投标的文件，同时交纳投标保证金。'},
+  {id:'fe-s-3',lessonId:'1.2',text:'定价确实重要，投标时是不能讨价还价的。'},
+  {id:'fe-s-4',lessonId:'2.1',text:'这样吧，完成销售定额后，每销售20万元，佣金率提高0.5个百分点，最高不超过8%。'},
+  {id:'fe-s-5',lessonId:'2.1',text:'贵公司不能在上海经销、分销或促销与我们的商品相竞争或类似的商品，也不能招揽或接受到上海以外地区销售的订单。'}
+ ];
+ return source.map(q=>{
+  const segments=splitChineseSegments(q.text);
+  return {type:'sentence',section:'Sentence Ordering and Punctuation',lessonId:q.lessonId,id:q.id,prompt:'เรียงประโยคและวางเครื่องหมายจุลภาคให้ถูกต้อง',segments,answer:segments.map(s=>s.id),maximumPoints:2};
+ });
+}
+function buildFridayTranslationQuestions(){
+ return [
+  {id:'fe-t-1',lessonId:'1.1',type:'translation',section:'Chinese-to-Thai Translation',
+   zh:'张远：先还不能投标。招标方要先对有投标意向的厂商或供应商进行资格预审。',
+   primary:'ตอนนี้ยังไม่สามารถยื่นประมูลได้ เพราะฝ่ายผู้เปิดประมูลต้องตรวจสอบคุณสมบัติเบื้องต้นของผู้ผลิตหรือผู้จัดจำหน่ายที่มีความประสงค์จะยื่นประมูลก่อน',
+   alternatives:['ตอนนี้ยังประมูลไม่ได้ ฝ่ายผู้เรียกประมูลต้องตรวจคุณสมบัติเบื้องต้นของโรงงานหรือผู้จัดจำหน่ายที่มีเจตนายื่นประมูลก่อน'],
+   requiredMeaning:['ยังไม่สามารถยื่นประมูลได้','ฝ่ายผู้เปิดประมูลตรวจสอบคุณสมบัติ','ผู้ผลิตหรือผู้จัดจำหน่าย','ตรวจสอบก่อน'],
+   grammarRequirements:'ใช้ประโยคไทยบอกเงื่อนไขก่อนและขั้นตอนตรวจสอบให้ครบ',
+   commonErrors:'ห้ามสรุปว่าโรงงานได้รับสิทธิประมูลแล้ว หรือข้ามขั้นตรวจคุณสมบัติเบื้องต้น',
+   corrected:'ตอนนี้ยังไม่สามารถยื่นประมูลได้ ฝ่ายผู้เรียกประมูลต้องตรวจสอบคุณสมบัติเบื้องต้นของผู้ผลิตหรือผู้จัดจำหน่ายที่มีความประสงค์จะยื่นประมูลก่อน'},
+  {id:'fe-t-2',lessonId:'1.1',type:'translation',section:'Chinese-to-Thai Translation',
+   zh:'投标人购买标书，向招标人提供投标的文件，同时交纳投标保证金。',
+   primary:'ผู้ยื่นประมูลต้องซื้อเอกสารประมูล ส่งเอกสารประมูลให้ฝ่ายผู้เรียกประมูล และชำระเงินประกันการประมูล',
+   alternatives:['ผู้เข้าประมูลซื้อหนังสือประมูล ส่งเอกสารประมูลให้ผู้เปิดประมูล พร้อมชำระเงินประกันประมูล'],
+   requiredMeaning:['ผู้ยื่นประมูล','ซื้อเอกสารประมูล','ส่งเอกสารให้ผู้เรียกประมูล','ชำระเงินประกัน'],
+   grammarRequirements:'แสดงการกระทำสามอย่างต่อเนื่องกันในประโยคที่ถูกต้อง',
+   commonErrors:'ห้ามละเนื้อการชำระเงินประกันหรือสับสนระหว่างผู้ยื่นและผู้เรียกประมูล',
+   corrected:'ผู้ยื่นประมูลซื้อเอกสารประมูล ส่งเอกสารประมูลให้ฝ่ายผู้เรียกประมูล และชำระเงินประกันประมูล'},
+  {id:'fe-t-3',lessonId:'1.2',type:'translation',section:'Chinese-to-Thai Translation',
+   zh:'定价确实重要，投标时是不能讨价还价的。',
+   primary:'การกำหนดราคาสำคัญจริงๆ และในขณะยื่นประมูลไม่สามารถต่อรองราคาได้',
+   alternatives:['การกำหนดราคาเป็นเรื่องสำคัญมาก เพราะเวลาประมูลไม่สามารถต่อรองราคาได้'],
+   requiredMeaning:['การกำหนดราคาสำคัญ','ในเวลาประมูล','ไม่สามารถต่อรองราคา'],
+   grammarRequirements:'ประโยคต้องสื่อว่าการต่อรองราคาเป็นสิ่งที่ทำไม่ได้',
+   commonErrors:'ห้ามแปลเป็นว่าต่อรองได้ หรือกำหนดราคาไม่สำคัญ',
+   corrected:'การกำหนดราคามีความสำคัญมาก และในเวลายื่นประมูลไม่สามารถต่อรองราคาได้'},
+  {id:'fe-t-4',lessonId:'1.2',type:'translation',section:'Chinese-to-Thai Translation',
+   zh:'薄利多销嘛。',
+   primary:'คือกำไรน้อยแต่ขายได้มาก',
+   alternatives:['หมายถึงกำไรน้อยแต่ปริมาณขายสูง','สินค้ากำไรน้อยแต่ขายออกจำนวนมาก'],
+   requiredMeaning:['กำไรน้อย','ขายได้มากหรือขายจำนวนมาก'],
+   grammarRequirements:'ต้องแสดงทั้งอัตรากำไรต่ำและปริมาณการขายสูง',
+   commonErrors:'ห้ามขาดส่วนกำไรหรือส่วนยอดขาย',
+   corrected:'นั่นคือกำไรน้อยแต่ขายได้มาก'},
+  {id:'fe-t-5',lessonId:'2.1',type:'translation',section:'Chinese-to-Thai Translation',
+   zh:'完成销售定额后，每销售20万元，佣金率提高0.5个百分点，最高不超过8%。',
+   primary:'เมื่อบรรลุยอดขายตามเป้าหมายแล้ว ทุกครั้งที่ยอดขายเพิ่มขึ้นอีกสองแสนหยวน อัตราค่าคอมมิชชันจะเพิ่ม 0.5 จุดเปอร์เซ็นต์ และสูงสุดไม่เกิน 8%',
+   alternatives:['เมื่อถึงเป้ายอดขายแล้ว ยอดขายทุก 20 ล้านบาทจะทำให้อัตราค่าคอมมิชชันเพิ่ม 0.5 จุดเปอร์เซ็นต์ โดยสูงสุดไม่เกิน 8%'],
+   requiredMeaning:['บรรลุเป้ายอดขาย','ทุกยอดขาย 20 หมื่นหยวน','เพิ่มค่าคอมมิชชัน 0.5 จุดเปอร์เซ็นต์','สูงสุดไม่เกิน 8%'],
+   grammarRequirements:'ต้องรักษาตัวเลข หน่วยเงิน และเงื่อนไขเพิ่มอัตราค่าคอมมิชชัน',
+   commonErrors:'ห้ามเปลี่ยน 20 万หยวน เป็น 20 ล้านบาท และห้ามทำให้ 8% เป็นขอบเขตต่ำ',
+   corrected:'เมื่อบรรลุเป้ายอดขายแล้ว ทุกครั้งที่ขายได้อีก 20 หมื่นหยวน อัตราค่าคอมมิชชันจะเพิ่ม 0.5 จุดเปอร์เซ็นต์ และสูงสุดไม่เกิน 8%'}
+ ].map(q=>({...q,maximumPoints:2}));
+}
+function buildFridayReadingQuestions(){
+ return [
+  {id:'fe-r-1',lessonId:'1.1',type:'reading',section:'Reading Comprehension True/False',passage:'张远说明了投标前的资格预审程序。',statement:'ผู้ที่มีเจตนายื่นประมูลต้องผ่านการตรวจคุณสมบัติเบื้องต้นก่อน',answer:true,explanation:'ประโยคต้นฉบับระบุว่าฝ่ายเรียกประมูลต้องตรวจคุณสมบัติก่อนรับเอกสารประมูล'},
+  {id:'fe-r-2',lessonId:'1.1',type:'reading',section:'Reading Comprehension True/False',passage:'投标人购买标书并交纳投标保证金。',statement:'ผู้ยื่นประมูลต้องซื้อหนังสือประมูลและวางเงินประกัน',answer:true,explanation:'ข้อความระบุทั้งการซื้อหนังสือประมูลและการวางเงินประกัน'},
+  {id:'fe-r-3',lessonId:'1.1',type:'reading',section:'Reading Comprehension True/False',passage:'招标人开标，然后投标人竞标，最后组成评标委员会定标。',statement:'การเปิดประมูลเกิดหลังการจัดตั้งคณะกรรมการพิจารณาก่อน',answer:false,explanation:'ลำดับคือผู้ยื่นประมูลยื่นประมูล ฝ่ายเปิดประมูลเปิดซอง ผู้เข้าประมูลแข่งขัน แล้วคณะกรรมการพิจารณาและตัดสินผู้ชนะ'},
+  {id:'fe-r-4',lessonId:'1.2',type:'reading',section:'Reading Comprehension True/False',passage:'公开招标面向社会公开发布；邀请招标向国内外制造商供应商发邀请函。',statement:'การประมูลแบบเปิดเผยมีการประกาศต่อสาธารณะ',answer:true,explanation:'ข้อความระบุว่าเป็นการประกาศหรือเผยแพร่แบบเปิดเผย'},
+  {id:'fe-r-5',lessonId:'1.2',type:'reading',section:'Reading Comprehension True/False',passage:'投标时不能讨价还价。',statement:'ผู้ยื่นประมูลสามารถต่อรองราคาหลังส่งข้อเสนอได้',answer:false,explanation:'ต้นฉบับระบุชัดว่าไม่สามารถต่อรองราคาได้ตอนยื่นประมูล'},
+  {id:'fe-r-6',lessonId:'1.2',type:'reading',section:'Reading Comprehension True/False',passage:'未中标公司的投标保证金会退还。',statement:'บริษัทที่ไม่ชนะประมูลได้รับคืนเงินประกัน',answer:true,explanation:'ข้อความระบุว่าบริษัทที่ไม่ชนะจะได้รับเงินประกันคืน'},
+  {id:'fe-r-7',lessonId:'1.2',type:'reading',section:'Reading Comprehension True/False',passage:'中标的一方通过配套销售打印机和扫描仪增加利润。',statement:'การขายคู่ของเครื่องพิมพ์และเครื่องสแกนช่วยเพิ่มกำไร',answer:true,explanation:'ต้นฉบับระบุว่าขายอุปกรณ์คู่กันเพื่อเพิ่มกำไร'},
+  {id:'fe-r-8',lessonId:'2.1',type:'reading',section:'Reading Comprehension True/False',passage:'上海独家代理的最低销售额从400万调整到500万。',statement:'ยอดขายขั้นต่ำสำหรับตัวแทนเซี่ยงไฮ้คือ500ล้านหยวน',answer:false,explanation:'ยอดขั้นต่ำในบทสนทนาเป็น500万人民币 คือ 5 ล้านหยวน ไม่ใช่ 500 ล้านหยวน'},
+  {id:'fe-r-9',lessonId:'2.1',type:'reading',section:'Reading Comprehension True/False',passage:'佣金率最高不超过8%。',statement:'อัตราค่าคอมมิชชันของข้อตกลงสูงสุดไม่เกินร้อยละ 8',answer:true,explanation:'ต้นฉบับระบุ最高不超过8%'},
+  {id:'fe-r-10',lessonId:'2.1',type:'reading',section:'Reading Comprehension True/False',passage:'协议提到一年一签，并在业绩满意时可延长。',statement:'สัญญามีระยะเริ่มต้นหนึ่งปีและอาจต่ออายุหากผลการขายน่าพอใจ',answer:true,explanation:'ข้อความระบุ一年一签 และ业绩令人满意时协议可以延长'}
+ ].map(q=>({...q,maximumPoints:1}));
+}
+function buildFridayFullExamQuestions(){
+ const vocabulary=mix(words('all')).slice(0,30).map((w,index)=>({
+  id:'fe-v-'+(index+1),lessonId:w.les,type:'vocabulary',section:'Vocabulary Completion',
+  prompt:'เขียนคำภาษาจีนที่หมายถึง “'+w.th+'”',
+  answerZh:w.zh,pinyin:w.py,thai:w.th,maximumPoints:1
+ }));
+ const sentence=buildFridaySentenceQuestions();
+ const translation=buildFridayTranslationQuestions();
+ const reading=mix(buildFridayReadingQuestions());
+ return {vocabulary,sentence,translation,reading,flat:[...vocabulary,...sentence,...translation,...reading]};
+}
+function normalizeThai(text){
+ return String(text||'').replace(/\s+/g,'').replace(/[。．.!!]/g,'').trim();
+}
+function evaluateFridayTranslation(q,submitted){
+ if(!submitted||!submitted.trim())return {status:'unanswered',score:0};
+ const submittedNormalized=normalizeThai(submitted);
+ const accepted=[q.primary,...q.alternatives].map(normalizeThai);
+ if(accepted.includes(submittedNormalized))return {status:'correct',score:2};
+ const answer=normalizeThai(submitted);
+ if(answer.length<4)return {status:'major-error',score:0};
+ let matched=0;
+ q.requiredMeaning.forEach(unit=>{
+  if(answer.includes(normalizeThai(unit)))matched++;
+ });
+ const coverage=matched/q.requiredMeaning.length;
+ if(coverage===0)return {status:'major-error',score:0};
+ if(coverage>=0.5&&answer.length>=12)return {status:'minor-correct',score:1.5};
+ return {status:'pending-review',score:null};
+}
+function feSaveDraft(){
+ if(!FE.startedAt||FE.submitted)return;
+ FE.draft={questions:FE.questions&&FE.questions.flat,index:FE.index,answers:FE.answers,startedAt:FE.startedAt,deadline:FE.deadline,submitted:false};
+ safeJsonWrite(FRIDAY_FULL_EXAM_KEYS.draft,FE.draft);
+}
+function feStopTimer(){if(FE_TIMER){clearInterval(FE_TIMER);FE_TIMER=null}}
+function feStartTimer(){
+ feStopTimer();
+ FE_TIMER=setInterval(()=>{
+  if(FE.submitted)return;
+  const remaining=Math.max(0,FE.deadline-Date.now());
+  const elTimer=document.getElementById('fr-exam-timer');
+  if(elTimer){
+   const m=Math.floor(remaining/60000),s=Math.floor((remaining%60000)/1000);
+   elTimer.textContent='เหลือเวลา '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  if(remaining<=0){feSubmit(true)}
+ },1000);
+}
+function fullExam(){
+ page('สอบจำลองเต็มรูปแบบ · 50 ข้อ / 60 คะแนน',fullExamBack);
+ el('p','โครงสร้างข้อสอบ · Vocabulary 30 ข้อ · Sentence 5 ข้อ · Chinese→Thai 5 ข้อ · Reading T/F 10 ข้อ','m');
+ el('p','ระยะเวลา 60 นาที · คะแนนดิบ 60 คะแนน · คะแนนสุดท้าย = คะแนนดิบ ÷ 6','m');
+ const draft=safeJsonRead(FRIDAY_FULL_EXAM_KEYS.draft,null);
+ const r=el('div',null,'r');
+ if(draft&&draft.questions&&draft.deadline>Date.now()){
+  btn('ทำต่อจากฉบับร่าง',()=>feResume(draft),r);
+ }
+ btn('เริ่มสอบชุดใหม่',()=>feStart(),r);
+ btn('ประวัติการสอบ',()=>feHistory(),r);
+}
+function fullExamBack(){home()}
+function feResume(draft){
+ FE={draft,questions:{flat:draft.questions},index:draft.index||0,answers:draft.answers||{},submitted:false,startedAt:draft.startedAt,deadline:draft.deadline,showAnswers:false};
+ feStartTimer();feRenderQuestion();
+}
+function feStart(){
+ const questions=buildFridayFullExamQuestions();
+ FE={draft:null,questions,index:0,answers:{},submitted:false,startedAt:Date.now(),deadline:Date.now()+FRIDAY_FULL_EXAM_DURATION,showAnswers:false};
+ feSaveDraft();feStartTimer();feRenderQuestion();
+}
+function feSetAnswer(q,value){
+ FE.answers[q.id]={value};
+ feSaveDraft();
+}
+function feRenderQuestion(){
+ if(FE.submitted){feResult();return}
+ const q=FE.questions.flat[FE.index];
+ box.textContent='';
+ btn('← กลับเมนู Full Exam',()=>{if(confirm('บันทึกฉบับร่างและกลับเมนูหรือไม่?')){feSaveDraft();fullExam()}},box);
+ const timer=el('div','', 'fr-timer');timer.id='fr-exam-timer';el('span','',null,timer);
+ const remaining=Math.max(0,FE.deadline-Date.now());
+ const m=Math.floor(remaining/60000),s=Math.floor((remaining%60000)/1000);timer.textContent='เหลือเวลา '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+ const sectionIndex=FE.index+1;
+ el('p',q.section+' · '+FE.index+'/'+FE.questions.flat.length,'m');
+ el('div','', 'fr-progress',box).innerHTML='<span style="width:'+((FE.index+1)/FE.questions.flat.length*100)+'%"></span>';
+
+ if(q.type==='vocabulary'){
+  el('h3',q.prompt,'',box);el('p','พิมพ์พินอินด้วยแป้นพิมพ์ Pinyin แล้วเลือกตัวอักษรจีนที่ถูกต้องจากรายการแนะนำของ IME','m');
+  const input=el('input','',null,box);input.type='text';input.lang='zh-CN';input.setAttribute('autocomplete','off');input.setAttribute('inputmode','text');input.setAttribute('enterkeyhint','done');input.setAttribute('autocapitalize','off');
+  input.value=(FE.answers[q.id]&&FE.answers[q.id].value)||'';let composing=false;
+  input.addEventListener('compositionstart',()=>{composing=true});
+  input.addEventListener('compositionupdate',()=>{composing=true});
+  input.addEventListener('compositionend',()=>{composing=false;feSetAnswer(q,input.value)});
+  input.addEventListener('input',()=>{if(!composing)feSetAnswer(q,input.value)});
+ }
+ if(q.type==='sentence'){
+  el('h3',q.prompt,'',box);
+  const answer=(FE.answers[q.id]&&FE.answers[q.id].order)||mix(q.segments.map(s=>s.id));
+  FE.answers[q.id]={order:answer};
+  const shell=el('div',null,'fr-segments',box);
+  const moveSegment=(from,to)=>{
+   if(from===to||from<0||to<0||from>=answer.length||to>=answer.length)return;
+   const [moved]=answer.splice(from,1);
+   answer.splice(to,0,moved);
+   FE.answers[q.id]={order:answer};
+   feSaveDraft();
+   render();
+  };
+  const render=()=>{
+   shell.textContent='';
+   answer.forEach((id,pos)=>{
+    const seg=q.segments.find(s=>s.id===id);
+    const wrap=el('div',null,'fr-segment',shell);
+    wrap.draggable=true;
+    wrap.dataset.position=String(pos);
+    el('span',seg.text,null,wrap);
+    wrap.addEventListener('dragstart',event=>{
+     wrap.classList.add('dragging');
+     event.dataTransfer.effectAllowed='move';
+     event.dataTransfer.setData('text/plain',String(pos));
+    });
+    wrap.addEventListener('dragover',event=>event.preventDefault());
+    wrap.addEventListener('dragend',()=>wrap.classList.remove('dragging'));
+    wrap.addEventListener('drop',event=>{
+     event.preventDefault();
+     const from=Number(event.dataTransfer.getData('text/plain'));
+     moveSegment(from,pos);
+    });
+    wrap.addEventListener('pointerdown',event=>{
+     if(event.target.closest('button'))return;
+     wrap.setPointerCapture(event.pointerId);
+     wrap.classList.add('dragging');
+     wrap.dataset.dragFrom=String(pos);
+    });
+    wrap.addEventListener('pointermove',event=>{
+     if(wrap.dataset.dragFrom===undefined)return;
+     const target=document.elementFromPoint(event.clientX,event.clientY);
+     const targetWrap=target&&target.closest('.fr-segment');
+     if(!targetWrap||targetWrap===wrap||!shell.contains(targetWrap))return;
+     const from=Number(wrap.dataset.dragFrom);
+     const to=Number(targetWrap.dataset.position);
+     if(from!==to){
+      moveSegment(from,to);
+      wrap.dataset.dragFrom=String(to);
+     }
+    });
+    wrap.addEventListener('pointerup',()=>{
+     wrap.classList.remove('dragging');
+     delete wrap.dataset.dragFrom;
+    });
+    wrap.addEventListener('pointercancel',()=>{
+     wrap.classList.remove('dragging');
+     delete wrap.dataset.dragFrom;
+    });
+   });
+  };
+  render();
+ }
+ if(q.type==='translation'){
+  el('h3','แปลประโยคจีนต่อไปนี้เป็นภาษาไทย','',box);zhWithPinyin(q.zh,null,box);
+  el('p','ให้ตรวจสอบความหมายและไวยากรณ์ไทยด้วยตัวเอง','m');
+  const ta=el('textarea','',null,box);ta.lang='th';ta.value=(FE.answers[q.id]&&FE.answers[q.id].value)||'';let composing=false;
+  ta.addEventListener('compositionstart',()=>composing=true);
+  ta.addEventListener('compositionend',()=>{composing=false;feSetAnswer(q,ta.value)});
+  ta.addEventListener('input',()=>{if(!composing)feSetAnswer(q,ta.value)});
+ }
+ if(q.type==='reading'){
+  el('h3','อ่านข้อความและเลือกว่าข้อความเป็นจริงหรือเท็จ','',box);
+  el('div',q.passage,'box',box);el('p',q.statement,'h3',box);
+  const r=el('div',null,'r');
+  [true,false].forEach(v=>{
+    btn(v?'จริง (True)':'เท็จ (False)',()=>{feSetAnswer(q,v);feRenderQuestion()},r,(FE.answers[q.id]&&FE.answers[q.id].value===v));
+  });
+ }
+ const nav=el('div',null,'r',box);
+ if(FE.index>0)btn('ข้อก่อนหน้า',()=>{FE.index--;feSaveDraft();feRenderQuestion()},nav);
+ if(FE.index<FE.questions.flat.length-1)btn('ข้อต่อไป',()=>{FE.index++;feSaveDraft();feRenderQuestion()},nav);
+ btn('ดัชนีข้อสอบ',()=>feReviewGrid(),nav);
+ if(FE.index===FE.questions.flat.length-1)btn('ตรวจสอบและส่งข้อสอบ',()=>feFinalReview(),nav);
+}
+function feReviewGrid(){
+ box.textContent='';
+ btn('← กลับข้อสอบ',()=>feRenderQuestion(),box);
+ el('h3','ดัชนีข้อสอบ','',box);
+ el('p','ยังไม่แสดงผลถูกหรือผิดในระหว่างทำสอบ','m');
+ const grid=el('div',null,'fr-exam-grid',box);
+ FE.questions.flat.forEach((q,i)=>{
+  const ans=FE.answers[q.id];
+  const answered=ans&&(ans.value!==undefined&&ans.value!==''||ans.order);
+  const b=btn(String(i+1),()=>{FE.index=i;feRenderQuestion()},grid);
+  b.className=answered?'answered':'';
+ });
+}
+function feFinalReview(){
+ box.textContent='';
+ btn('← กลับข้อสอบ',()=>feRenderQuestion(),box);
+ el('h3','ตรวจสอบก่อนส่ง','',box);
+ let unanswered=0;
+ FE.questions.flat.forEach(q=>{
+  const a=FE.answers[q.id];
+  const answered=a&&(a.value!==undefined&&a.value!==''||a.order);
+  if(!answered)unanswered++;
+ });
+ el('p','ยังไม่ตอบ '+unanswered+' ข้อ','m');
+ el('p','ส่งแล้วจะไม่สามารถแก้ไขคำตอบได้','m');
+ const r=el('div',null,'r',box);
+ btn('ส่งข้อสอบ',()=>feSubmit(false),r);
+ btn('กลับไปแก้ไข',()=>feRenderQuestion(),r);
+}
+function feSubmit(expired){
+ if(FE.submitted)return;
+ FE.submitted=true;feStopTimer();
+ const sectionScores={vocabulary:0,sentence:0,translation:0,reading:0};
+ const details=[];
+ FE.questions.flat.forEach(q=>{
+  const a=FE.answers[q.id];
+  let score=0,status='unanswered';
+  if(q.type==='vocabulary'){
+   if(a&&typeof a.value==='string'&&a.value.trim())status=a.value.trim()===q.answerZh?'correct':'incorrect';
+   if(status==='correct'){score=1;sectionScores.vocabulary+=1}
+  }
+  if(q.type==='sentence'){
+   if(a&&Array.isArray(a.order)){
+    const correctOrder=JSON.stringify(a.order)==JSON.stringify(q.answer);
+    if(correctOrder){
+     const reconstructed=a.order.map(id=>q.segments.find(s=>s.id===id).text).join('');
+     if(reconstructed===q.answer.map(id=>q.segments.find(s=>s.id===id).text).join('')){score=2;status='correct'}
+     else{score=1.5;status='incorrect'} // provisional pending final 0.5 rule
+    }else status='incorrect';
+    sectionScores.sentence+=score;
+   }
+  }
+  if(q.type==='translation'){
+   if(a&&typeof a.value==='string'&&a.value.trim()){
+    const ev=evaluateFridayTranslation(q,a.value);
+    status=ev.status;score=ev.score;
+    if(status==='correct'){score=2;sectionScores.translation+=2}
+    else if(status==='minor-correct'){sectionScores.translation+=1.5}
+    else if(status==='major-error'){score=0}
+   }
+  }
+  if(q.type==='reading'){
+   if(a&&typeof a.value==='boolean'){status=a.value===q.answer?'correct':'incorrect';if(status==='correct'){score=1;sectionScores.reading+=1}}
+  }
+  details.push({question:q,answer:a||null,status,score});
+ });
+ const raw=Object.values(sectionScores).reduce((x,y)=>x+y,0);
+ const attempt={attemptId:'fe-'+Date.now(),submittedAt:new Date().toISOString(),expired:!!expired,status:details.some(d=>d.status==='pending-review')?'provisional':'submitted',rawScore:raw,convertedScore:raw/6,sectionScores,details};
+ const history=safeJsonRead(FRIDAY_FULL_EXAM_KEYS.history,[]);
+ history.unshift(attempt);safeJsonWrite(FRIDAY_FULL_EXAM_KEYS.history,history.slice(0,30));
+ try{localStorage.removeItem(FRIDAY_FULL_EXAM_KEYS.draft)}catch(e){}
+ FE.attempt=attempt;
+ feResult();
+}
+function feResult(){
+ box.textContent='';
+ btn('← กลับเมนู Full Exam',()=>fullExam(),box);
+ el('h3',FE.attempt.status==='provisional'?'ผลสอบชั่วคราว — มีคำแปลรอตรวจทาน':'ผลสอบจำลอง','',box);
+ if(FE.attempt.status==='provisional')el('p','คำตอบที่เป็น PENDING_REVIEW ยังไม่ถูกตัดเป็นถูกหรือผิด และยังไม่ถือเป็นผลคะแนนสุดท้าย','m');
+ const summary=el('div',null,'fr-result-summary',box);
+ [['คะแนนดิบ',FE.attempt.rawScore+' / 60'],['คะแนนแปลง',FE.attempt.convertedScore.toFixed(2)+' / 10'],['Vocabulary',FE.attempt.sectionScores.vocabulary+' / 30'],['Sentence',FE.attempt.sectionScores.sentence+' / 10'],['Translation',FE.attempt.sectionScores.translation+' / 10'],['Reading',FE.attempt.sectionScores.reading+' / 10']].forEach(([k,v])=>{
+  const d=el('div','',null,summary);el('strong',k,null,d);el('div',v,null,d);
+ });
+ const r=el('div',null,'r',box);
+ btn(FE.showAnswers?'ซ่อนเฉลย':'Show Answers / เฉลย',()=>{FE.showAnswers=!FE.showAnswers;feResult()},r);
+ if(FE.showAnswers)feShowAnswers();
+}
+function feShowAnswers(){
+ FE.attempt.details.forEach((d,index)=>{
+  const q=d.question;const cls=d.status==='pending-review'?'pending-review':d.status;
+  const card=el('div',null,'fr-answer-review '+cls,box);
+  el('h3',(index+1)+'. '+q.section,'',card);
+  if(q.type==='vocabulary'){
+   el('p','คำถาม: '+q.prompt,null,card);el('p','คำตอบของผู้สอบ: '+((d.answer&&d.answer.value)||'ไม่ได้ตอบ'),null,card);el('p','เฉลย: '+q.answerZh,null,card);el('p','พินอิน: '+q.pinyin,null,card);
+  }
+  if(q.type==='sentence'){
+   el('p','ประโยคต้นฉบับ: '+q.answer.map(id=>q.segments.find(s=>s.id===id).text).join(''),null,card);
+   el('p','คำตอบของผู้สอบ: '+((d.answer&&d.answer.order)||[]).map(id=>q.segments.find(s=>s.id===id).text).join(''),null,card);
+   el('p','หมายเหตุ: กฎการนับข้อผิดพลาดตัวอักษรและเครื่องหมายวรรคตอนยังรอการยืนยันจาก OWNER','m',card);
+  }
+  if(q.type==='translation'){
+   el('p','Chinese: '+q.zh,null,card);el('p','คำตอบผู้สอบ: '+((d.answer&&d.answer.value)||'ไม่ได้ตอบ'),null,card);el('p','Primary: '+q.primary,null,card);el('p','Accepted alternatives: '+q.alternatives.join(' | '),null,card);el('p','คะแนน: '+(d.score===null?'PENDING_REVIEW':d.score+' / 2'),null,card);el('p','หน่วยความหมายที่สำคัญ: '+q.requiredMeaning.join(' · '),null,card);el('p','ไวยากรณ์ไทย: '+q.grammarRequirements,null,card);el('p','ข้อผิดพลาดที่พบบ่อย: '+q.commonErrors,null,card);el('p','ตัวอย่างที่แก้แล้ว: '+q.corrected,null,card);
+  }
+  if(q.type==='reading'){
+   el('p','ข้อความ: '+q.statement,null,card);el('p','คำตอบผู้สอบ: '+(d.answer&&typeof d.answer.value==='boolean'?d.answer.value?'จริง':'เท็จ':'ไม่ได้ตอบ'),null,card);el('p','เฉลย: '+(q.answer?'จริง':'เท็จ'),null,card);el('p',q.explanation,null,card);
+  }
+ });
+}
+function feHistory(){
+ page('ประวัติสอบจำลองเต็มรูปแบบ',fullExam);
+ const history=safeJsonRead(FRIDAY_FULL_EXAM_KEYS.history,[]);
+ if(!history.length){el('p','ยังไม่มีประวัติการสอบ','m');return}
+ history.forEach(h=>{
+  const c=el('div',null,'box',box);
+  el('p',h.submittedAt+' · คะแนนดิบ '+h.rawScore+' / 60 · คะแนน '+h.convertedScore.toFixed(2),'h3',c);
+  el('p','สถานะ: '+(h.status==='provisional'?'PENDING_REVIEW / คะแนนชั่วคราว':'ส่งแล้ว'),null,c);
+ });
+}
 document.getElementById('fr-open').onclick=()=>{dash.hidden=true;box.hidden=false;home()};
 })();
 </script>
