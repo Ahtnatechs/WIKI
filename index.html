@@ -1472,12 +1472,23 @@ start();
 #fr input[type="text"][lang="zh-CN"]{ime-mode:active;-webkit-ime-mode:active}
 #fr textarea{min-height:110px;resize:vertical}
 #fr .fr-timer{position:sticky;top:8px;z-index:5;text-align:right;font-weight:700;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
-#fr .fr-segments{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-#fr .fr-segment{display:flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:10px;background:var(--soft);padding:6px}
-#fr .fr-segment span{font-size:18px}
-#fr .fr-segment button{min-height:34px;padding:4px 8px}
-#fr .fr-segment{cursor:grab;touch-action:none}
-#fr .fr-segment.dragging{opacity:.55;outline:2px dashed var(--acc)}
+#fr .fr-order-area{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:var(--sheet)}
+#fr .fr-order-slots,#fr .fr-order-bank{display:grid;gap:8px}
+#fr .fr-order-slot{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:54px;border:1px dashed var(--line);border-radius:10px;padding:6px;background:var(--soft)}
+#fr .fr-order-slot.filled{border-style:solid}
+#fr .fr-order-slot.active{outline:3px solid var(--acc);outline-offset:1px}
+#fr .fr-order-slot .chunk-text{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+#fr .fr-order-slot .chunk-pinyin,#fr .fr-order-bank .chunk-pinyin{display:block;font-size:13px;color:var(--mut);font-style:italic}
+#fr .fr-order-actions{display:flex;gap:4px;flex-wrap:wrap}
+#fr .fr-order-actions button,#fr .fr-order-slot button{min-height:38px;padding:4px 9px}
+#fr .fr-order-bank{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#fr .fr-order-bank button{text-align:left;white-space:normal;line-height:1.4}
+#fr .fr-order-bank button:disabled{opacity:.55;cursor:default}
+#fr .fr-order-punctuation{display:flex;flex-wrap:wrap;gap:6px}
+#fr .fr-order-punctuation button{min-width:48px;font-size:20px}
+#fr .fr-order-feedback{border-left:5px solid var(--acc)}
+#fr .fr-order-feedback.correct{border-color:var(--ok)}
+#fr .fr-order-feedback.incorrect{border-color:var(--bad)}
 #fr .fr-progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0}
 #fr .fr-progress>span{display:block;height:100%;background:var(--acc)}
 #fr .fr-result-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1487,7 +1498,7 @@ start();
 #fr .fr-answer-review.incorrect{border-left:6px solid var(--bad)}
 #fr .fr-answer-review.pending-review{border-left:6px solid var(--acc)}
 #fr .fr-answer-review.unanswered{border-left:6px solid var(--mut)}
-@media (max-width:480px){#fr .fr-card3d,#fr .fr-card3d-inner{min-height:260px}#fr .fr-card-zh{font-size:28px}#fr .fr-card-th{font-size:21px}}
+@media (max-width:480px){#fr .fr-card3d,#fr .fr-card3d-inner{min-height:260px}#fr .fr-card-zh{font-size:28px}#fr .fr-card-th{font-size:21px}#fr .fr-order-bank{grid-template-columns:1fr}#fr .fr-order-slot{grid-template-columns:28px minmax(0,1fr) auto;gap:5px;padding:5px}}
 </style>
 <div id="fr" hidden></div>
 <script>
@@ -1521,7 +1532,7 @@ const zhWithPinyin=(text,cls,to)=>{
  const py=pinyinForText(text);if(py){el('div',py,'py',to)}
  return p;
 };
-const MODES={study:'เรียนรู้เนื้อหา',cards:'บัตรคำศัพท์',quiz:'แบบฝึกปรนัย',exam:'สอบจำลองเต็มรูปแบบ',final:'สรุปก่อนสอบ'};
+const MODES={study:'เรียนรู้เนื้อหา',cards:'บัตรคำศัพท์',quiz:'แบบฝึกหัด',exam:'สอบจำลองเต็มรูปแบบ',final:'สรุปก่อนสอบ'};
 function page(title,back){box.textContent='';btn(back?'← เลือกโหมด':'← กลับหน้าหลัก',back||(()=>{box.hidden=true;dash.hidden=false;scrollTo(0,0)}));el('h2',title);scrollTo(0,0)}
 function home(){page('ติววันศุกร์ (星期五考试)');const r=el('div',null,'l');Object.entries(MODES).forEach(([k,v])=>btn(v,()=>({study,cards,quiz,exam:fullExam,final})[k](),r))}
 function lessons(cur,fn,all=true){const r=el('div',null,'r');(all?['all',...IDS]:IDS).forEach(i=>btn(i==='all'?'ทุกบท':i,()=>fn(i),r,i===cur))}
@@ -1574,7 +1585,7 @@ const TYPES={
  py:'พินอิน',
  fill:'เติมคำศัพท์เป้าหมายในประโยค',
  read:'ฝึกจับใจความประโยค',
- contract:'ตอบคำถามช่องว่างในสัญญา 2.2'
+ order:'เรียงประโยค'
 };
 const MODE_HELP={
  mix:'สุ่มผสมทุกแบบฝึกในบทที่เลือก',
@@ -1583,7 +1594,7 @@ const MODE_HELP={
  py:'ดูคำจีน แล้วเลือกพินอินที่ถูกต้อง',
  fill:'เติมคำศัพท์เป้าหมายลงในประโยค โดยเลือกจาก 4 ตัวเลือก',
  read:'อ่านคำถามหรือประโยค แล้วเลือกข้อที่สื่อใจความถูกต้อง',
- contract:'ถามว่าแต่ละช่องว่างในสัญญา 2.2 ต้องใส่ข้อมูลประเภทใด ไม่มีการกำหนดค่าให้แทนที่ผู้ใช้'
+ order:'เลือกชิ้นส่วนเรียงเป็นประโยคและเติมเครื่องหมายวรรคตอน'
 };
 const clash=(a,b)=>a.split(/, */).some(x=>b.split(/, */).includes(x));
 // Synonyms that must never be offered as distractors for each other
@@ -1610,56 +1621,24 @@ function context(w,all){const k=w.les+':'+w.zh;if(FILL[k])return FILL[k];
 if(w.zh.length<2)return; // single characters need a verified excerpt
 const long=[...all.map(x=>x.zh),...WHOLE].filter(x=>x.length>w.zh.length&&x.includes(w.zh));
 return pick(w.les)[0].zh.find(s=>s.length>w.zh.length+8&&s.length<90&&s.split(w.zh).length===2&&!long.some(x=>s.includes(x)))}
-function bank(l,type){const ws=words(l),all=words('all'),out=[];
+function bank(l,type){if(l!=='all'&&!isAllowedFridayLesson(l))return [];const ws=words(l),all=words('all'),out=[];
 const four=(a,pool,bad)=>{const o=[a];for(const x of mix(pool)){if(o.length===4)break;if(!o.includes(x)&&!bad(x))o.push(x)}return mix(o)};
 const add=(t,q,a,o,why)=>out.push({t,q,a,o,why});
-if(type==='contract'){
- if(l==='2.2'){
- CONTRACT_22.forEach((item,index)=>add('contract','ข้อที่ '+(index+1)+' · มาตรา '+item.section+'\\n'+item.prompt+'\\n'+item.excerpt,item.answer,mix(item.choices),item.why));
- }
- return out;
-}
+if(type==='order')return buildFridaySentenceQuestions().filter(q=>l==='all'||q.lessonId===l).map(question=>({t:'order',question}));
 ws.forEach(w=>{const why=w.zh+' '+w.py+' = '+w.th;
 add('zt',w.zh+' แปลว่าอะไร',w.th,four(w.th,all.map(x=>x.th),x=>clash(x,w.th)||all.some(y=>y.th===x&&syn(y.zh,w.zh))),why);
 add('tz','คำจีนของ "'+w.th+'"',w.zh,four(w.zh,all.map(x=>x.zh),x=>clash(all.find(y=>y.zh===x).th,w.th)||syn(x,w.zh)),why);
 add('py',w.zh+' อ่านว่าอะไร',w.py,four(w.py,all.map(x=>x.py),()=>false),why);
 const s=context(w,all);
-if(s)add('fill','เติมคำ: '+s.replace(w.zh,'____'),w.zh,four(w.zh,ws.filter(x=>x.les===w.les).map(x=>x.zh),x=>s.includes(x)||x.includes(w.zh)||w.zh.includes(x)||syn(x,w.zh)),w.les+':'+w.zh==='2.2:为'?s+' · 为…拥有 = ถูก…เป็นเจ้าของ (为 ใช้ในประโยคถูกกระทำ)':s)});
-C.filter(c=>l==='all'||c[0]===l).forEach(([les,q,o,why])=>add('read',q,o[0],mix(o),why));
+if(s)add('fill','เติมคำ: '+s.replace(w.zh,'____'),w.zh,four(w.zh,ws.filter(x=>x.les===w.les).map(x=>x.zh),x=>s.includes(x)||x.includes(w.zh)||w.zh.includes(x)||syn(x,w.zh)),s)});
+C.filter(c=>isAllowedFridayLesson(c[0])&&(l==='all'||c[0]===l)).forEach(([les,q,o,why])=>add('read',q,o[0],mix(o),why));
 return type==='mix'?out:out.filter(x=>x.t===type)}
 let Q={l:'all',type:'mix',n:10};
-let showLessonSelector=false;
 function quiz(){page(MODES.quiz,home);
 if(Q.l!=='all'&&!isAllowedFridayLesson(Q.l)){Q.l='all';Q.type='mix';}
-if(Q.l==='2.2'){
- Q.type='contract';
- if(showLessonSelector){
-  lessons(Q.l,i=>{
-   showLessonSelector=false;
-   Q.l=i;
-   if(i==='2.2')Q.type='contract';
-   else Q.type='mix';
-   if(!bank(Q.l,Q.type).length)Q.type='mix';
-   quiz();
-  });
- }else{
-  const selectedLesson=el('div',null,'r');
-  btn('2.2 · 独家代理协议',()=>quiz(),selectedLesson,true);
-  btn('เปลี่ยนบท',()=>{showLessonSelector=true;quiz()},selectedLesson);
- }
-}else{
- lessons(Q.l,i=>{
-  showLessonSelector=false;
-  Q.l=i;
-  if(i==='2.2')Q.type='contract';
-  else Q.type='mix';
-  if(!bank(Q.l,Q.type).length)Q.type='mix';
-  quiz();
- });
-}
+lessons(Q.l,i=>{Q.l=i;Q.type='mix';if(!bank(Q.l,Q.type).length)Q.type='mix';quiz()});
 const s=el('select');s.setAttribute('aria-label','ประเภทคำถาม');
-Object.entries(Q.l==='2.2'?{contract:TYPES.contract}:TYPES).forEach(([k,v])=>{
- if(Q.l==='2.2'&&k!=='contract')return;
+Object.entries(TYPES).forEach(([k,v])=>{
  const count=bank(Q.l,k).length;
  const o=el('option',count?v:v+' — ไม่มีข้อในบทนี้',null,s);
  o.value=k;o.disabled=!count;
@@ -1667,21 +1646,16 @@ Object.entries(Q.l==='2.2'?{contract:TYPES.contract}:TYPES).forEach(([k,v])=>{
 s.value=Q.type;s.onchange=()=>{Q.type=s.value;quiz()};
 el('p',MODE_HELP[Q.type],'m');
 const b=bank(Q.l,Q.type),r=el('div',null,'r');
-if(Q.l==='2.2'){
- const countButton=btn('10 ข้อ',()=>{Q.n=10;quiz()},r,true);
- countButton.disabled=b.length<10;
-}else{
- [10,20,40].forEach(n=>{
-  const available=b.length>=n;
-  const button=btn(n+' ข้อ',()=>{Q.n=n;quiz()},r,Q.n===n&&available);
-  button.disabled=!available;
- });
-}
+[10,20,40].forEach(n=>{
+ const available=b.length>=n;
+ const button=btn(n+' ข้อ',()=>{Q.n=n;quiz()},r,Q.n===n&&available);
+ button.disabled=!available;
+});
 el('p','มีคำถาม '+b.length+' ข้อ','m');
 if(!b.length){
  el('p','บทหรือโหมดนี้ไม่มีคำถามให้ฝึก กรุณาเลือกบทหรือโหมดอื่น','m');
 }else{
- btn('เริ่มทำ '+Math.min(Q.n,b.length)+' ข้อ',()=>run(mix(b).slice(0,Math.min(Q.n,b.length)),quiz));
+ btn('เริ่มทำ '+Math.min(Q.n,b.length)+' ข้อ',()=>{const selected=mix(b).slice(0,Math.min(Q.n,b.length));if(Q.type==='order')runFridaySentencePractice(selected.map(x=>x.question),quiz);else run(selected,quiz)});
 }}
 function run(qs,back,i=0,wrong=[]){page('แบบทดสอบ',home);const q=qs[i];
 if(!q){el('h3','ได้ '+(qs.length-wrong.length)+' / '+qs.length);wrong.forEach(w=>{const b=el('div',null,'box',box);zhWithPinyin(w.q,null,b);el('p','— เฉลย: '+w.a,null,b)});
@@ -1706,7 +1680,7 @@ const FRIDAY_FULL_EXAM_KEYS={
  history:'friday-full-exam-history-v1'
 };
 const FRIDAY_FULL_EXAM_DURATION=60*60*1000;
-let FE={draft:null,questions:null,index:0,answers:{},submitted:false,startedAt:null,deadline:null,showAnswers:false};
+let FE={questions:null,index:0,answers:{},submitted:false,startedAt:null,deadline:null,showAnswers:false};
 let FE_TIMER=null;
 
 function safeJsonRead(key,fallback){
@@ -1715,28 +1689,123 @@ function safeJsonRead(key,fallback){
 function safeJsonWrite(key,value){
  try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}
 }
-function splitChineseSegments(text){
- const chunks=text.match(/[^，、。！？；：]+[，、。！？；：]?/g)||[text];
- const normalized=chunks.map(text=>text.trim()).filter(Boolean);
- if(normalized.length===1&&normalized[0].length>12){
-  const text=normalized[0];
-  const mid=Math.floor(text.length/2);
-  normalized.splice(0,1,text.slice(0,mid),text.slice(mid));
- }
- return normalized.map((text,index)=>({id:'s'+index,text:text.trim()})).filter(x=>x.text);
-}
-function buildFridaySentenceQuestions(){
- const source=[
-  {id:'fe-s-1',lessonId:'1.1',text:'招标方要先对有投标意向的厂商或供应商进行资格预审。'},
-  {id:'fe-s-2',lessonId:'1.1',text:'投标人购买标书，向招标人提供投标的文件，同时交纳投标保证金。'},
-  {id:'fe-s-3',lessonId:'1.2',text:'定价确实重要，投标时是不能讨价还价的。'},
-  {id:'fe-s-4',lessonId:'2.1',text:'这样吧，完成销售定额后，每销售20万元，佣金率提高0.5个百分点，最高不超过8%。'},
-  {id:'fe-s-5',lessonId:'2.1',text:'贵公司不能在上海经销、分销或促销与我们的商品相竞争或类似的商品，也不能招揽或接受到上海以外地区销售的订单。'}
- ];
- return source.map(q=>{
-  const segments=splitChineseSegments(q.text);
-  return {type:'sentence',section:'Sentence Ordering and Punctuation',lessonId:q.lessonId,id:q.id,prompt:'เรียงประโยคและวางเครื่องหมายจุลภาคให้ถูกต้อง',segments,answer:segments.map(s=>s.id),maximumPoints:2};
+const FRIDAY_SENTENCE_PUNCTUATION=['，','、','。','？','！','“','”','；'];
+const FRIDAY_SENTENCE_SOURCE=[
+ {id:'fe-s-1',lessonId:'1.1',text:'招标方要先对有投标意向的厂商或供应商进行资格预审。',chunks:[['招标方','zhāobiāofāng'],['要先对','yào xiān duì'],['有投标意向的','yǒu tóubiāo yìxiàng de'],['厂商或供应商','chǎngshāng huò gōngyìngshāng'],['进行资格预审','jìnxíng zīgé yùshěn']],explanation:'招标方是主语；要先对…进行资格预审说明先进行哪项程序。'},
+ {id:'fe-s-2',lessonId:'1.1',text:'投标人购买标书，向招标人提供投标的文件，同时交纳投标保证金。',chunks:[['投标人购买标书','tóubiāorén gòumǎi biāoshū'],['向招标人提供投标的文件','xiàng zhāobiāorén tígōng tóubiāo de wénjiàn'],['同时交纳投标保证金','tóngshí jiāonà tóubiāo bǎozhèngjīn']],explanation:'动作按原文顺序排列：购买标书、提供投标文件、同时交纳保证金。'},
+ {id:'fe-s-3',lessonId:'1.2',text:'定价确实重要，投标时是不能讨价还价的。',chunks:[['定价确实重要','dìngjià quèshí zhòngyào'],['投标时是不能','tóubiāo shí shì bùnéng'],['讨价还价的','tǎojiàhuánjià de']],explanation:'先说明定价的重要性，再说明投标时不能讨价还价。'},
+ {id:'fe-s-4',lessonId:'2.1',text:'这样吧，完成销售定额后，每销售20万元，佣金率提高0.5个百分点，最高不超过8%。',chunks:[['这样吧','zhèyàng ba'],['完成销售定额后','wánchéng xiāoshòu dìng’é hòu'],['每销售20万元','měi xiāoshòu 20 wànyuán'],['佣金率提高0.5个百分点','yòngjīnlǜ tígāo 0.5 gè bǎifēndiǎn'],['最高不超过8%','zuìgāo bù chāoguò 8%']],explanation:'先提出方案，再给出完成定额后的计算条件，最后说明佣金率上限。'},
+ {id:'fe-s-5',lessonId:'2.1',text:'贵公司不能在上海经销、分销或促销与我们的商品相竞争或类似的商品，也不能招揽或接受到上海以外地区销售的订单。',chunks:[['贵公司不能在上海','guìgōngsī bùnéng zài Shànghǎi'],['经销','jīngxiāo'],['分销或促销','fēnxiāo huò cùxiāo'],['与我们的商品相竞争或类似的商品','yǔ wǒmen de shāngpǐn xiāng jìngzhēng huò lèisì de shāngpǐn'],['也不能招揽或接受','yě bùnéng zhāolǎn huò jiēshòu'],['到上海以外地区销售的订单','dào Shànghǎi yǐwài dìqū xiāoshòu de dìngdān']],explanation:'前半句说明上海的销售限制；也不能引出后续不能招揽或接受的订单。'},
+ {id:'fe-s-6',lessonId:'1.1',text:'先还不能投标。',chunks:[['先还不能','xiān hái bùnéng'],['投标','tóubiāo']],explanation:'先还不能说明当前阶段尚未允许，投标是尚不能进行的动作。'},
+ {id:'fe-s-7',lessonId:'1.1',text:'获得资格后，参加投标的厂商要做什么？',chunks:[['获得资格后','huòdé zīgé hòu'],['参加投标的厂商','cānjiā tóubiāo de chǎngshāng'],['要做什么','yào zuò shénme']],explanation:'获得资格后是时间条件，参加投标的厂商是提问对象，最后询问要做什么。'},
+ {id:'fe-s-8',lessonId:'1.1',text:'应标函、投标者资格文件、资信证明、投标项目方案说明和投标设备数量价目表等。',chunks:[['应标函','yìngbiāo hán'],['投标者资格文件','tóubiāo zhě zīgé wénjiàn'],['资信证明','zīxìn zhèngmíng'],['投标项目方案说明','tóubiāo xiàngmù fāng’àn shuōmíng'],['和投标设备数量价目表等','hé tóubiāo shèbèi shùliàng jiàmùbiǎo děng']],explanation:'这是并列文件清单；、连接前三项，和连接最后一项，等表示列举未尽。'},
+ {id:'fe-s-9',lessonId:'1.2',text:'我今天来就是要告诉你，我们公司中标了！',chunks:[['我今天来','wǒ jīntiān lái'],['就是要告诉你','jiùshì yào gàosu nǐ'],['我们公司','wǒmen gōngsī'],['中标了','zhòngbiāo le']],explanation:'先说明来意，再由我们公司作主语，最后说出中标这一结果。'},
+ {id:'fe-s-10',lessonId:'1.2',text:'定高了，没戏；定低了，赔本。',chunks:[['定高了','dìng gāo le'],['没戏','méixì'],['定低了','dìng dī le'],['赔本','péiběn']],explanation:'两组条件和结果成对：定价高对应没戏，定价低对应赔本；；分隔两组。'},
+ {id:'fe-s-11',lessonId:'1.2',text:'投标时是不能讨价还价的。',chunks:[['投标时','tóubiāo shí'],['是不能','shì bùnéng'],['讨价还价的','tǎojiàhuánjià de']],explanation:'投标时限定情境，是不能引出限制，讨价还价是被限制的动作。'},
+ {id:'fe-s-12',lessonId:'2.1',text:'您希望的最低销售额是多少？',chunks:[['您希望的','nín xīwàng de'],['最低销售额','zuìdī xiāoshòu’é'],['是多少','shì duōshǎo']],explanation:'您希望的修饰最低销售额，是多少构成对金额的疑问。'},
+ {id:'fe-s-13',lessonId:'2.1',text:'这对我们来说太高了。',chunks:[['这对我们来说','zhè duì wǒmen láishuō'],['太高了','tài gāo le']],explanation:'这对我们来说交代评价角度，太高了说明具体判断。'},
+ {id:'fe-s-14',lessonId:'2.1',text:'通常我们都是按每笔成交额的10%收取佣金。',chunks:[['通常我们都是','tōngcháng wǒmen dōu shì'],['按每笔成交额的10%','àn měibǐ chéngjiāo’é de 10%'],['收取佣金','shōuqǔ yòngjīn']],explanation:'通常引出惯例，按…说明计算依据，收取佣金说明具体做法。'},
+ {id:'fe-s-15',lessonId:'2.1',text:'奖励佣金年终结算后一次汇付。',chunks:[['奖励佣金','jiǎnglì yòngjīn'],['年终结算后','niánzhōng jiésuàn hòu'],['一次汇付','yícì huìfù']],explanation:'奖励佣金是主题，年终结算后说明时间，一次汇付说明支付方式。'},
+ {id:'fe-s-16',lessonId:'1.1',text:'我刚看到一则采购电脑的招标公告。',chunks:[['我刚看到一则','wǒ gāng kàndào yì zé'],['采购电脑的','cǎigòu diànnǎo de'],['招标公告','zhāobiāo gōnggào']],explanation:'我刚看到说明动作和时间，一则是量词结构，采购电脑的修饰招标公告。'},
+ {id:'fe-s-17',lessonId:'1.1',text:'想投标的公司一定不少。',chunks:[['想投标的公司','xiǎng tóubiāo de gōngsī'],['一定不少','yídìng bùshǎo']],explanation:'想投标的修饰公司，一定不少是对公司数量的判断。'},
+ {id:'fe-s-18',lessonId:'1.1',text:'我想你们老板一定会参加投标的。',chunks:[['我想你们老板','wǒ xiǎng nǐmen lǎobǎn'],['一定会参加投标的','yídìng huì cānjiā tóubiāo de']],explanation:'我想引出判断，老板是主语，一定会参加投标说明预计行动。'},
+ {id:'fe-s-19',lessonId:'2.1',text:'我们会为贵公司开拓上海市场，打响知名度，确立“圣兰”品牌在行业中的地位。',chunks:[['我们会为贵公司开拓上海市场','wǒmen huì wèi guìgōngsī kāituò Shànghǎi shìchǎng'],['打响知名度','dǎxiǎng zhīmíngdù'],['确立','quèlì'],['圣兰','Shènglán'],['品牌在行业中的地位','pǐnpái zài hángyè zhōng de dìwèi']],explanation:'三个并列动作依次说明开拓市场、提高知名度和确立品牌地位；引号标出品牌名称。'},
+ {id:'fe-s-20',lessonId:'1.2',text:'我们公司参加了一个招标项目，由我负责。',chunks:[['我们公司参加了一个招标项目','wǒmen gōngsī cānjiā le yí ge zhāobiāo xiàngmù'],['由我负责','yóu wǒ fùzé']],explanation:'先说明公司参加项目，再用由我负责补充负责人。'},
+ {id:'fe-s-21',lessonId:'1.2',text:'这次多亏卡尔提供了招标信息。',chunks:[['这次多亏卡尔','zhècì duōkuī Kǎ’ěr'],['提供了招标信息','tígōng le zhāobiāo xìnxī']],explanation:'这次多亏引出原因，卡尔提供了招标信息说明受益的原因。'},
+ {id:'fe-s-22',lessonId:'1.2',text:'时间不早了，我们去吃饭，边吃边聊，怎么样？',chunks:[['时间不早了','shíjiān bùzǎole'],['我们去吃饭','wǒmen qù chīfàn'],['边吃边聊','biān chī biān liáo'],['怎么样','zěnmeyàng']],explanation:'先交代时间，再提出一起吃饭的建议，边吃边聊说明方式，怎么样征求意见。'},
+ {id:'fe-s-23',lessonId:'2.1',text:'完成定额，按发票净售价的5%付佣金。',chunks:[['完成定额','wánchéng dìng’é'],['按发票净售价的5%','àn fāpiào jìngshòujià de 5%'],['付佣金','fù yòngjīn']],explanation:'完成定额是条件，按…说明计算依据，付佣金说明后续动作。'},
+ {id:'fe-s-24',lessonId:'2.1',text:'我们在收到每笔订单的全部货款后，每个季度汇付一次。',chunks:[['我们在收到','wǒmen zài shōudào'],['每笔订单的全部货款后','měibǐ dìngdān de quánbù huòkuǎn hòu'],['每个季度汇付一次','měigè jìdù huìfù yícì']],explanation:'在…后标记收款条件，每个季度说明频率，汇付一次说明执行动作。'},
+ {id:'fe-s-25',lessonId:'2.1',text:'希望贵方每个季度能提供一份市场报告。',chunks:[['希望贵方','xīwàng guìfāng'],['每个季度能提供','měigè jìdù néng tígōng'],['一份市场报告','yífèn shìchǎng bàogào']],explanation:'希望引出请求，贵方是对象，每个季度限定频率，最后给出报告内容。'}
+];
+function punctuationKey(text,segments){
+ let cursor=0;const key={};
+ segments.forEach((segment,index)=>{
+  const start=text.indexOf(segment.text,cursor);
+  if(start<0)throw new Error('Sentence chunk does not match its source: '+segment.text);
+  if(index&&start>cursor)key[segments[index-1].id]=text.slice(cursor,start);
+  cursor=start+segment.text.length;
  });
+ if(cursor<text.length)key[segments[segments.length-1].id]=(key[segments[segments.length-1].id]||'')+text.slice(cursor);
+ return key;
+}
+function buildFridaySentenceQuestions(limit=25){
+ if(FRIDAY_SENTENCE_SOURCE.length!==25||FRIDAY_SENTENCE_SOURCE.some(q=>!isAllowedFridayLesson(q.lessonId))||new Set(FRIDAY_SENTENCE_SOURCE.map(q=>q.id)).size!==25)throw new Error('Friday sentence bank must contain 25 unique, allowlisted items');
+ return mix(FRIDAY_SENTENCE_SOURCE.filter(q=>isAllowedFridayLesson(q.lessonId))).slice(0,limit).map(q=>{
+  const segments=q.chunks.map(([text,pinyin],index)=>({id:q.id+'-c'+index,text,pinyin}));
+  const answerIds=segments.map(s=>s.id);
+  const punctuation=punctuationKey(q.text,segments);
+  if(segments.map(s=>s.text).join('')!==q.text.replace(/[，、。？！；“”]/g,''))throw new Error('Sentence chunks do not preserve source text: '+q.id);
+  if(segments.some(s=>!s.pinyin)||Object.values(punctuation).some(mark=>!FRIDAY_SENTENCE_PUNCTUATION.includes(mark)))throw new Error('Invalid Friday sentence metadata: '+q.id);
+  return {type:'sentence',section:'Sentence Ordering and Punctuation',lessonId:q.lessonId,id:q.id,prompt:'เรียงชิ้นส่วนประโยคและใส่เครื่องหมายวรรคตอน',text:q.text,explanation:q.explanation,segments,answer:answerIds,answerIds,punctuationKey:punctuation,availableOrder:mix(answerIds),maximumPoints:2};
+ });
+}
+function sentenceAnswerText(q,answer){
+ const punctuation=answer&&answer.punctuation||{};
+ return (answer&&answer.order||[]).map(id=>{
+  const segment=q.segments.find(s=>s.id===id);
+  return segment?segment.text+(punctuation[id]||''):'';
+ }).join('');
+}
+function runFridaySentencePractice(questions,back,index=0){
+ if(index>=questions.length){page('ฝึกเรียงประโยคครบแล้ว',back);btn('กลับไปเลือกแบบฝึก',back);return}
+ const q=questions[index];page('เรียงประโยค · '+(index+1)+' / '+questions.length,back);
+ el('p','บท '+q.lessonId+' · เลือกชิ้นส่วนเพื่อเติมช่องคำตอบ แล้วเรียงหรือเอาออกได้','m');
+ let showPinyin=true,checked=false,target=null;
+ const order=[],punctuation={},main=el('div',null,null);
+ const pinyinButton=btn('ซ่อนพินอิน',()=>{showPinyin=!showPinyin;pinyinButton.textContent=showPinyin?'ซ่อนพินอิน':'แสดงพินอิน';render()},box);
+ function check(){
+  checked=true;
+  render();
+ }
+ function render(){
+  main.textContent='';
+  const answerArea=el('section',null,'fr-order-area',main);
+  el('h3','คำตอบของคุณ','',answerArea);
+  const slots=el('div',null,'fr-order-slots',answerArea);
+  q.segments.forEach((_,indexInSentence)=>{
+   const id=order[indexInSentence],segment=q.segments.find(s=>s.id===id),row=el('div',null,'fr-order-slot'+(id?' filled':'')+(id===target?' active':''),slots);
+   el('span',String(indexInSentence+1),null,row);
+   if(id){
+    const content=el('div',null,null,row);el('span',segment.text,'chunk-text',content);
+    if(showPinyin)el('span',segment.pinyin,'chunk-pinyin',content);
+    if(punctuation[id])el('span',punctuation[id],'chunk-text',content);
+    const actions=el('div',null,'fr-order-actions',row);
+    btn('วางเครื่องหมาย',()=>{target=id;render()},actions,id===target);
+    if(indexInSentence>0)btn('↑',()=>{[order[indexInSentence-1],order[indexInSentence]]=[order[indexInSentence],order[indexInSentence-1]];checked=false;render()},actions).setAttribute('aria-label','ย้ายชิ้นส่วนขึ้น');
+    if(indexInSentence<order.length-1)btn('↓',()=>{[order[indexInSentence+1],order[indexInSentence]]=[order[indexInSentence],order[indexInSentence+1]];checked=false;render()},actions).setAttribute('aria-label','ย้ายชิ้นส่วนลง');
+    btn('×',()=>{order.splice(indexInSentence,1);delete punctuation[id];if(target===id)target=null;checked=false;render()},actions).setAttribute('aria-label','นำชิ้นส่วนนี้ออก');
+   }else el('span','แตะชิ้นส่วนด้านล่าง','m',row);
+  });
+  const punctArea=el('div',null,'fr-order-area',main);
+  el('h3','เครื่องหมายวรรคตอน','',punctArea);
+  el('p',target?'ตำแหน่งที่เลือก: หลังชิ้นส่วน '+(order.indexOf(target)+1):'เลือก “วางเครื่องหมาย” ในช่องคำตอบก่อน','m',punctArea);
+  const marks=el('div',null,'fr-order-punctuation',punctArea);
+  FRIDAY_SENTENCE_PUNCTUATION.forEach(mark=>btn(mark,()=>{
+   if(!target)return;
+   if(punctuation[target]===mark)delete punctuation[target];else punctuation[target]=mark;
+   checked=false;render();
+  },marks,punctuation[target]===mark).disabled=!target);
+  const available=el('section',null,'fr-order-area',main);
+  el('h3','ชิ้นส่วนที่เลือกได้','',available);
+  const chunks=el('div',null,'fr-order-bank',available);
+  q.availableOrder.filter(id=>!order.includes(id)).forEach(id=>{
+   const segment=q.segments.find(s=>s.id===id);
+   const chip=btn('',()=>{
+    order.push(id);target=id;checked=false;render();
+   },chunks);
+   el('span',segment.text,null,chip);
+   if(showPinyin)el('span',segment.pinyin,'chunk-pinyin',chip);
+  });
+  if(checked){
+   const correct=order.length===q.answerIds.length&&JSON.stringify(order)===JSON.stringify(q.answerIds)&&sentenceAnswerText(q,{order,punctuation})===q.text;
+   const feedback=el('div',correct?'คำตอบถูกต้อง':'คำตอบยังไม่ถูกต้อง','box fr-order-feedback '+(correct?'correct':'incorrect'),main);
+   feedback.setAttribute('aria-live','polite');
+   el('p','เฉลย: '+q.text,null,feedback);
+   el('p',q.explanation,null,feedback);
+   btn(index===questions.length-1?'จบการฝึก':'ข้อต่อไป',()=>runFridaySentencePractice(questions,back,index+1),main);
+  }else btn('ตรวจคำตอบ',check,main);
+ }
+ render();
 }
 function buildFridayTranslationQuestions(){
  return [
@@ -1802,13 +1871,13 @@ function buildFridayFullExamQuestions(){
   prompt:'เขียนคำภาษาจีนที่หมายถึง “'+w.th+'”',
   answerZh:w.zh,pinyin:w.py,thai:w.th,maximumPoints:1
  }));
- const sentence=buildFridaySentenceQuestions();
+ const sentence=buildFridaySentenceQuestions(5);
  const translation=buildFridayTranslationQuestions();
  const reading=mix(buildFridayReadingQuestions());
  return {vocabulary,sentence,translation,reading,flat:[...vocabulary,...sentence,...translation,...reading]};
 }
 function normalizeThai(text){
- return String(text||'').replace(/\s+/g,'').replace(/[。．.!!]/g,'').trim();
+ return String(text||'').replace(/\s+/g,'').replace(/[。．.!]/g,'');
 }
 function evaluateFridayTranslation(q,submitted){
  if(!submitted||!submitted.trim())return {status:'unanswered',score:0};
@@ -1828,8 +1897,7 @@ function evaluateFridayTranslation(q,submitted){
 }
 function feSaveDraft(){
  if(!FE.startedAt||FE.submitted)return;
- FE.draft={questions:FE.questions&&FE.questions.flat,index:FE.index,answers:FE.answers,startedAt:FE.startedAt,deadline:FE.deadline,submitted:false};
- safeJsonWrite(FRIDAY_FULL_EXAM_KEYS.draft,FE.draft);
+ safeJsonWrite(FRIDAY_FULL_EXAM_KEYS.draft,{questions:FE.questions&&FE.questions.flat,index:FE.index,answers:FE.answers,startedAt:FE.startedAt,deadline:FE.deadline,submitted:false});
 }
 function feStopTimer(){if(FE_TIMER){clearInterval(FE_TIMER);FE_TIMER=null}}
 function feStartTimer(){
@@ -1846,7 +1914,7 @@ function feStartTimer(){
  },1000);
 }
 function fullExam(){
- page('สอบจำลองเต็มรูปแบบ · 50 ข้อ / 60 คะแนน',fullExamBack);
+ page('สอบจำลองเต็มรูปแบบ · 50 ข้อ / 60 คะแนน',home);
  el('p','โครงสร้างข้อสอบ · Vocabulary 30 ข้อ · Sentence 5 ข้อ · Chinese→Thai 5 ข้อ · Reading T/F 10 ข้อ','m');
  el('p','ระยะเวลา 60 นาที · คะแนนดิบ 60 คะแนน · คะแนนสุดท้าย = คะแนนดิบ ÷ 6','m');
  const draft=safeJsonRead(FRIDAY_FULL_EXAM_KEYS.draft,null);
@@ -1857,14 +1925,31 @@ function fullExam(){
  btn('เริ่มสอบชุดใหม่',()=>feStart(),r);
  btn('ประวัติการสอบ',()=>feHistory(),r);
 }
-function fullExamBack(){home()}
 function feResume(draft){
- FE={draft,questions:{flat:draft.questions},index:draft.index||0,answers:draft.answers||{},submitted:false,startedAt:draft.startedAt,deadline:draft.deadline,showAnswers:false};
+ draft.questions=draft.questions.map(q=>{
+  if(q.type!=='sentence'||q.answerIds)return q;
+  const originalSegments=q.segments,answerIds=q.answer||[];
+  const text=answerIds.map(id=>originalSegments.find(s=>s.id===id)?.text||'').join('');
+  const segments=originalSegments.map(s=>({id:s.id,text:s.text.replace(/[，、。？！；“”]+$/g,''),pinyin:''}));
+  const migrated={...q,prompt:'เรียงชิ้นส่วนประโยคและใส่เครื่องหมายวรรคตอน',text,segments,answerIds,answer:answerIds,availableOrder:mix(answerIds),explanation:'ลำดับคำตอบอ้างอิงจากประโยคต้นฉบับของแบบร่างเดิม'};
+  migrated.punctuationKey=punctuationKey(text,segments);
+  const saved=draft.answers&&draft.answers[q.id];
+  if(saved&&Array.isArray(saved.order)){
+   const punctuation={...(saved.punctuation||{})};
+   saved.order.forEach(id=>{
+    const old=originalSegments.find(s=>s.id===id),marks=old&&old.text.match(/[，、。？！；“”]+$/);
+    if(marks)punctuation[id]=marks[0];
+   });
+   draft.answers[q.id]={...saved,punctuation};
+  }
+  return migrated;
+ });
+ FE={questions:{flat:draft.questions},index:draft.index||0,answers:draft.answers||{},submitted:false,startedAt:draft.startedAt,deadline:draft.deadline,showAnswers:false};
  feStartTimer();feRenderQuestion();
 }
 function feStart(){
  const questions=buildFridayFullExamQuestions();
- FE={draft:null,questions,index:0,answers:{},submitted:false,startedAt:Date.now(),deadline:Date.now()+FRIDAY_FULL_EXAM_DURATION,showAnswers:false};
+ FE={questions,index:0,answers:{},submitted:false,startedAt:Date.now(),deadline:Date.now()+FRIDAY_FULL_EXAM_DURATION,showAnswers:false};
  feSaveDraft();feStartTimer();feRenderQuestion();
 }
 function feSetAnswer(q,value){
@@ -1879,8 +1964,7 @@ function feRenderQuestion(){
  const timer=el('div','', 'fr-timer');timer.id='fr-exam-timer';el('span','',null,timer);
  const remaining=Math.max(0,FE.deadline-Date.now());
  const m=Math.floor(remaining/60000),s=Math.floor((remaining%60000)/1000);timer.textContent='เหลือเวลา '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
- const sectionIndex=FE.index+1;
- el('p',q.section+' · '+FE.index+'/'+FE.questions.flat.length,'m');
+ el('p',q.section+' · '+(FE.index+1)+'/'+FE.questions.flat.length,'m');
  el('div','', 'fr-progress',box).innerHTML='<span style="width:'+((FE.index+1)/FE.questions.flat.length*100)+'%"></span>';
 
  if(q.type==='vocabulary'){
@@ -1894,63 +1978,46 @@ function feRenderQuestion(){
  }
  if(q.type==='sentence'){
   el('h3',q.prompt,'',box);
-  const answer=(FE.answers[q.id]&&FE.answers[q.id].order)||mix(q.segments.map(s=>s.id));
-  FE.answers[q.id]={order:answer};
-  const shell=el('div',null,'fr-segments',box);
-  const moveSegment=(from,to)=>{
-   if(from===to||from<0||to<0||from>=answer.length||to>=answer.length)return;
-   const [moved]=answer.splice(from,1);
-   answer.splice(to,0,moved);
-   FE.answers[q.id]={order:answer};
-   feSaveDraft();
-   render();
-  };
+  el('p','แตะชิ้นส่วนเพื่อเติมช่องคำตอบ เลือกช่องคำตอบเพื่อใส่เครื่องหมายวรรคตอน','m',box);
+  const saved=FE.answers[q.id]||{},order=Array.isArray(saved.order)?saved.order.slice():[],punctuation={...(saved.punctuation||{})};
+  const availableOrder=q.availableOrder||mix(q.segments.map(s=>s.id));
+  let target=null;
+  const shell=el('div',null,null,box);
+  const save=()=>{FE.answers[q.id]={order:order.slice(),punctuation:{...punctuation}};feSaveDraft()};
   const render=()=>{
    shell.textContent='';
-   answer.forEach((id,pos)=>{
+   const answerArea=el('section',null,'fr-order-area',shell);
+   el('h3','คำตอบของคุณ','',answerArea);
+   const slots=el('div',null,'fr-order-slots',answerArea);
+   q.segments.forEach((_,pos)=>{
+    const id=order[pos],seg=q.segments.find(s=>s.id===id),row=el('div',null,'fr-order-slot'+(id?' filled':'')+(id===target?' active':''),slots);
+    el('span',String(pos+1),null,row);
+    if(id){
+     const content=el('div',null,null,row);el('span',seg.text,'chunk-text',content);
+     if(punctuation[id])el('span',punctuation[id],'chunk-text',content);
+     const actions=el('div',null,'fr-order-actions',row);
+     btn('วางเครื่องหมาย',()=>{target=id;render()},actions,id===target);
+     if(pos>0)btn('↑',()=>{[order[pos-1],order[pos]]=[order[pos],order[pos-1]];save();render()},actions).setAttribute('aria-label','ย้ายชิ้นส่วนขึ้น');
+     if(pos<order.length-1)btn('↓',()=>{[order[pos+1],order[pos]]=[order[pos],order[pos+1]];save();render()},actions).setAttribute('aria-label','ย้ายชิ้นส่วนลง');
+     btn('×',()=>{order.splice(pos,1);delete punctuation[id];if(target===id)target=null;save();render()},actions).setAttribute('aria-label','นำชิ้นส่วนนี้ออก');
+    }else el('span','แตะชิ้นส่วนด้านล่าง','m',row);
+   });
+   const punctArea=el('div',null,'fr-order-area',shell);
+   el('h3','เครื่องหมายวรรคตอน','',punctArea);
+   el('p',target?'ตำแหน่งที่เลือก: หลังช่อง '+(order.indexOf(target)+1):'เลือก “วางเครื่องหมาย” ในช่องคำตอบก่อน','m',punctArea);
+   const marks=el('div',null,'fr-order-punctuation',punctArea);
+   FRIDAY_SENTENCE_PUNCTUATION.forEach(mark=>btn(mark,()=>{
+    if(!target)return;
+    if(punctuation[target]===mark)delete punctuation[target];else punctuation[target]=mark;
+    save();render();
+   },marks,punctuation[target]===mark).disabled=!target);
+   const bankArea=el('section',null,'fr-order-area',shell);
+   el('h3','ชิ้นส่วนที่เลือกได้','',bankArea);
+   const chunks=el('div',null,'fr-order-bank',bankArea);
+   availableOrder.filter(id=>!order.includes(id)).forEach(id=>{
     const seg=q.segments.find(s=>s.id===id);
-    const wrap=el('div',null,'fr-segment',shell);
-    wrap.draggable=true;
-    wrap.dataset.position=String(pos);
-    el('span',seg.text,null,wrap);
-    wrap.addEventListener('dragstart',event=>{
-     wrap.classList.add('dragging');
-     event.dataTransfer.effectAllowed='move';
-     event.dataTransfer.setData('text/plain',String(pos));
-    });
-    wrap.addEventListener('dragover',event=>event.preventDefault());
-    wrap.addEventListener('dragend',()=>wrap.classList.remove('dragging'));
-    wrap.addEventListener('drop',event=>{
-     event.preventDefault();
-     const from=Number(event.dataTransfer.getData('text/plain'));
-     moveSegment(from,pos);
-    });
-    wrap.addEventListener('pointerdown',event=>{
-     if(event.target.closest('button'))return;
-     wrap.setPointerCapture(event.pointerId);
-     wrap.classList.add('dragging');
-     wrap.dataset.dragFrom=String(pos);
-    });
-    wrap.addEventListener('pointermove',event=>{
-     if(wrap.dataset.dragFrom===undefined)return;
-     const target=document.elementFromPoint(event.clientX,event.clientY);
-     const targetWrap=target&&target.closest('.fr-segment');
-     if(!targetWrap||targetWrap===wrap||!shell.contains(targetWrap))return;
-     const from=Number(wrap.dataset.dragFrom);
-     const to=Number(targetWrap.dataset.position);
-     if(from!==to){
-      moveSegment(from,to);
-      wrap.dataset.dragFrom=String(to);
-     }
-    });
-    wrap.addEventListener('pointerup',()=>{
-     wrap.classList.remove('dragging');
-     delete wrap.dataset.dragFrom;
-    });
-    wrap.addEventListener('pointercancel',()=>{
-     wrap.classList.remove('dragging');
-     delete wrap.dataset.dragFrom;
-    });
+    const chip=btn('',()=>{order.push(id);target=id;save();render()},chunks);
+    el('span',seg.text,null,chip);
    });
   };
   render();
@@ -2019,13 +2086,10 @@ function feSubmit(expired){
    if(status==='correct'){score=1;sectionScores.vocabulary+=1}
   }
   if(q.type==='sentence'){
-   if(a&&Array.isArray(a.order)){
-    const correctOrder=JSON.stringify(a.order)==JSON.stringify(q.answer);
-    if(correctOrder){
-     const reconstructed=a.order.map(id=>q.segments.find(s=>s.id===id).text).join('');
-     if(reconstructed===q.answer.map(id=>q.segments.find(s=>s.id===id).text).join('')){score=2;status='correct'}
-     else{score=1.5;status='incorrect'} // provisional pending final 0.5 rule
-    }else status='incorrect';
+   if(a&&Array.isArray(a.order)&&a.order.length){
+    const answerIds=q.answerIds||q.answer;
+    score=a.order.length===answerIds.length&&JSON.stringify(a.order)===JSON.stringify(answerIds)&&sentenceAnswerText(q,a)===q.text?2:0;
+    status=score?'correct':'incorrect';
     sectionScores.sentence+=score;
    }
   }
@@ -2073,8 +2137,11 @@ function feShowAnswers(){
    el('p','คำถาม: '+q.prompt,null,card);el('p','คำตอบของผู้สอบ: '+((d.answer&&d.answer.value)||'ไม่ได้ตอบ'),null,card);el('p','เฉลย: '+q.answerZh,null,card);el('p','พินอิน: '+q.pinyin,null,card);
   }
   if(q.type==='sentence'){
-   el('p','ประโยคต้นฉบับ: '+q.answer.map(id=>q.segments.find(s=>s.id===id).text).join(''),null,card);
-   el('p','คำตอบของผู้สอบ: '+((d.answer&&d.answer.order)||[]).map(id=>q.segments.find(s=>s.id===id).text).join(''),null,card);
+   const expected=q.text||q.answer.map(id=>q.segments.find(s=>s.id===id).text).join('');
+   el('p','ประโยคต้นฉบับ: '+expected,null,card);
+   el('p','คำตอบของผู้สอบ: '+(d.answer&&d.answer.order&&d.answer.order.length?sentenceAnswerText(q,d.answer):'ไม่ได้ตอบ'),null,card);
+   el('p','คะแนน: '+d.score+' / 2',null,card);
+   if(q.explanation)el('p','คำอธิบาย: '+q.explanation,null,card);
    el('p','หมายเหตุ: กฎการนับข้อผิดพลาดตัวอักษรและเครื่องหมายวรรคตอนยังรอการยืนยันจาก OWNER','m',card);
   }
   if(q.type==='translation'){
